@@ -396,6 +396,16 @@ def _deck_to_comp(
         else:
             components_hint[item_key] = None
 
+    # v3.1: 기물별 실제 슬롯 아이템/성급 보존 (캐리별 3신기 · 초밥 조각 · 하위캐리 이행용)
+    #  - slots[].items 원문 순서·중복을 그대로 유지한다 (예: 키아나 정의의 손길×2)
+    unit_items: dict[str, list[str]] = {}
+    unit_stars: dict[str, int] = {}
+    for c in candidates:
+        if c["items"]:
+            unit_items[c["champ"]] = list(c["items"])
+        if c["star"] > 0:
+            unit_stars[c["champ"]] = c["star"]
+
     name = str(deck.get("name") or "").strip() or f"롤체지지 덱 {index + 1}"
     tier_raw = str(deck.get("tier") or "").strip().upper()
     tier = tier_raw if tier_raw in TIER_ORDER else TIER_FALLBACK
@@ -437,6 +447,8 @@ def _deck_to_comp(
         "all_units": ordered_units,
         "core_items": core_items,
         "components_hint": components_hint,
+        "unit_items": unit_items,
+        "unit_stars": unit_stars,
         "notes_ko": " · ".join(note_bits),
         "source_id": str(deck.get("teamBuilderKey") or "") or None,
     }

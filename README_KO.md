@@ -293,7 +293,7 @@ tft-helper-android/
 
 ### v3.1 데이터 출처와 정직한 한계
 
-- **기물별 슬롯 아이템(`unit_items`/`unit_stars`)**: `meta_comps_cache.json` 41덱 중 40덱에 lolchess guideDeck `slots[].items`/`star` 원문을 보존했습니다(중복 아이템도 순서 그대로, 예: 키아나 정의의 손길×2). 2026-12-23 조회 시 라이브 로테이션에서 빠진 1덱(`lc_f3899d5ee4`, 레넥톤 레나타 리롤)은 기물별 배정이 없어 **덱 단위 `core_items` 폴백 + 노트 표시**로 처리합니다. `MetaUpdater` 가 매일 갱신할 때도 `unit_items`/`unit_stars` 를 함께 생성합니다(기존 스키마/점수 불변 — v1 골든 점수 테스트 유지).
+- **기물별 슬롯 아이템(`unit_items`/`unit_stars`)**: `meta_comps_cache.json` 41덱 중 40덱에 lolchess guideDeck `slots[].items`/`star` 원문을 보존했습니다(중복 아이템도 순서 그대로, 예: 키아나 정의의 손길×2). 2026-12-23 조회 시 라이브 로테이션에서 빠진 1덱(`lc_f3899d5ee4`, 레넥톤 레나타 리롤)은 기물별 배정이 없어 **덱 단위 `core_items` 폴백 + 노트 표시**로 처리합니다. `MetaUpdater` 가 매일 앱 내에서 갱신할 때도, GitHub 일일 워크플로우의 `scripts/fetch_meta.py` 도 `unit_items`/`unit_stars` 를 함께 생성합니다(기존 스키마/점수 불변 — v1 골든 점수 테스트 유지).
 - **`item_catalog_19_2.json`**: 2026-12-23 lolchess.gg `/meta` `__NEXT_DATA__` `itemRefs` 에서 추출한 **실제 데이터** — 일반 완성 39(제작 조각 `compositions`), 유물(`isArtifact`) 32, 빛나는 아이템(`isRadiant`) 36(원본 일반 아이템 `base_key` 100% 매칭), 조각 10, `MasterworkUpgrade` 설명. 능력치는 `fromDesc` 원문 수치를 파싱했습니다. **lolchess 는 유물/빛나는 아이템 승률·픽률 통계를 제공하지 않으므로 적합도는 순수 능력치 가중 규칙 점수(0~99)이며 Riot 공식 통계가 아닙니다.**
 - **메인 캐리/탱커 분류**: lolchess `core_units` 순서(롤체지지가 캐리 아이템을 많이 든 기물 우선으로 매긴 순서)를 1차 기준, 아이템 능력치 점수를 2차 기준으로 분류합니다.
 - **초밥(조각) 우선순위**: 목표 아이템을 실제 제작 조각으로 분해하고 보유 완성 아이템·조각을 역할 우선순위(메인 캐리 > 탱커 > 서브 캐리)대로 먼저 차감한 **남은 수요**입니다. 조합 조각 정보가 없는 아이템(도적의 장갑 등)은 "조각 정보 없음/제작 불가"로 표시합니다.
