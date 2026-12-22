@@ -1,9 +1,13 @@
-# 📱 TFT 메타 도우미 v3.4 — Android Kotlin 앱
+# 📱 TFT 메타 도우미 v3.5 — Android Kotlin 앱
 
 롤토체스(TFT) 모바일 화면을 Android 공식 화면 캡처(`MediaProjection`)로 읽어,
 **메타 덱 Top 3 · 캐리별 템/초밥 조각 · 하위 캐리 이행 · 해금 징검다리 · 특수 아이템/모루 선택 · 증강 집기/리롤 루트 · 운영 한 줄 힌트 · 빈집 우회/카운터 팁**을 떠 있는 오버레이 카드로 보여주는
 개인용 도우미입니다.
 
+- **v3.5 (versionCode 8 / versionName "3.5")** — 접힌 알약이 게임 인식 ROI 를 가리면 **경고 + 1탭 안전 복귀**
+  - ⚠️ **ROI 가림 경고**(`OverlayOverlapGuard`, 순수 Kotlin · JVM 테스트): 접힌 알약이 항상 쓰는 인식 ROI 8종(`stage_round`·`item_bench`·`damage_left`·`damage_right`·`synergy_panel`·`unit_info_panel`·`gold_value`·`shop_cards`)을 의미 있게(겹친 폭·높이 ≥8px·면적 ≥150px², 2048×945 기준) 덮으면 접힌 알약 테두리가 **호박색(1곳) · 빨간색(2곳 이상)** 으로 바뀌고 같은 줄에 `⚠ 아이템 창 가림` · `⚠ 스테이지 가림` · `⚠ 피해량 창 가림` · `⚠ 피해량 창·상점 가림` 태그가 붙는다 (1~2px 스침은 무시 · `item_bench`/`synergy_panel` 좌측 창 박스는 아이템 창 하나로, `damage_left`/`damage_right` 는 피해량 창 하나로 합침)
+  - ⌂ **1탭 복귀 버튼**: 접힌 알약 오른쪽에 항상 작게 있는 `⌂` 를 누르면 `PillDodgePlanner.defaultSpot`(v3.4 바닥-중앙 스위트 스팟 왼쪽 0.346·위 0.614)으로 즉시 돌아가고 경고가 지워진다 (모달 중이면 v3.4 자동 비킴 자리로 바로 비켜 가 경고가 남지 않음)
+  - 🧩 **모달 ROI 는 모달 중에만**: `augment_cards`·`anvil_cards` 는 증강 3장/모루 모달이 떠 있을 때만 검사한다 — 기본 스위트 스팟은 항상 쓰는 8개 ROI 와 **겹침 0** (실측 464×112 · ⌂ 여유 폭 520 · 실기기 3120×1440 환산까지 테스트). `PillDodgePlanner` 의 드래그·자동 비킴·화면 클램프(v3.4)는 그대로 유지
 - **v3.4 (versionCode 7 / versionName "3.4")** — 실기기 v3.3 스크린샷 65287/65289/65291 + 65278/65271/65273/65284 로 **자기글자 읽기 사고·골드 97 오독 수정 + 접힌 3줄 미니 HUD + 필수 증강·장착템·구매/판매·홀더 타이밍·조합 장착·1/2루트 전환 IF**
   - 🛑 **펼치면 분석 완전 정지(자기글자 읽기 차단)**: `isExpanded` 동안 프레임 분석·캡처를 멈추고(컨트롤러도 일시정지), 접으면 400ms 뒤 다시 시작 · 증강 모달 판정에 자기 UI 라벨(`추천·증강·빌드업·우회·카운터·체크리스트·TFT 메타`) 2차 차단 가드
   - 💰 **골드 97 → 7**: `gold_value` ROI 를 숫자 영역만 남기도록 재보정(x 0.9493~0.977, 동전 주머니 아이콘 제외) + `GoldMisreadGuard`(7→97 같은 9 접두 점프 보정)
@@ -46,6 +50,12 @@
 - **매일 자동 메타 수집**: GitHub Actions 워크플로 포함 (`.github/workflows/daily-meta-update.yml` · 매일 05:00 KST + 수동 Run workflow)
 - TFT를 켜지 않아도 **"데모 추천 보기"** 로 8개 시나리오(겹침·빈집·증강 3장·카운터 팁 + v3.1 하위캐리 이행·모루 3지선다)를 바로 테스트 가능
 
+> ✅ **v3.5 빌드 검증 완료** (2026-12-23)
+> - `gradle clean testDebugUnitTest assembleDebug` (JDK 17 + Gradle 8.2 + Android SDK 34) → **BUILD SUCCESSFUL, 경고 0**
+> - APK `/workspace/downloads/tft-helper-v3.5-debug.apk` = **24,488,278 bytes (약 24.49MB)** · sha256 `7446480a6a0899c4935411c6de2f9dab84a8d866dc52344d8ca493cd370e2966`
+> - `aapt2 dump badging`: `package=com.tfthelper`, **versionCode=8 / versionName=3.5**, `sdkVersion=26`, `targetSdkVersion=34`, `native-code: arm64-v8a, armeabi-v7a`, 라벨 `TFT 메타 도우미`
+> - JVM 단위 테스트 **121개 중 120개 통과, 0개 실패, 1개 skip** — v2 14 + v3 19 + v3.1 14 + v3.2 25 + v3.3 18 + v3.4 23 유지 + **v3.5 `OverlapGuardV35Test` 8개 신규**
+
 > ✅ **v3.4 빌드 검증 완료** (2026-12-23)
 > - `gradle clean testDebugUnitTest assembleDebug` (JDK 17 + Gradle 8.2 + Android SDK 34) → **BUILD SUCCESSFUL, 경고 0**
 > - APK `/workspace/downloads/tft-helper-v3.4-debug.apk` = **24,478,300 bytes (약 24.48MB)** · sha256 `a81cdb3b086ac0285ac5651a7c357e9ed42a13297fa796f3297d7944918f3eb6`
@@ -74,6 +84,43 @@
 >   `native-code: arm64-v8a, armeabi-v7a`, 라벨 `TFT 메타 도우미`
 > - JVM 단위 테스트 **47개 중 46개 통과, 0개 실패, 1개 skip**(v2 라이브 HTML 스냅샷 비교 1건은 스냅샷 파일이 없을 때만 자동 skip) —
 >   v2 `V2LogicTest` 14개 유지 + v3 `IconMatchingV3Test` 19개 유지 + v3.1 `TransitionV31Test` 14개
+
+---
+
+## 0-v35. v3.5: 접힌 알약 ROI 가림 경고 · 1탭 안전 복귀
+
+### 왜 필요했나
+접힌 알약은 `MediaProjection` 캡처 화면 위에 떠 있으므로, 사용자가 알약을 잘못된 자리(예: 왼쪽 아이템 창·상단 스테이지·오른쪽 피해량 창)로 옮겨 두면 그 ROI 가 알약 글자에 가려 OCR·아이콘 매칭이 끊긴다. v3.5 는 이를 **드래그해서 떨어뜨린 순간** 감지해 경고하고, `⌂` 한 번으로 안전한 기본 자리로 돌려보낸다.
+
+### 동작
+1. **가림 판정 (`OverlayOverlapGuard.kt`, 순수 Kotlin · JVM 테스트 가능)**
+   - 접힌 알약의 정규화 사각형 `[x1,y1,x2,y2]` 와 `RoiProfile` ROI 박스로 겹침을 계산한다(2048×945 기준 픽셀).
+   - **항상 쓰는 ROI 8종**: `stage_round`(스테이지) · `item_bench`(아이템 창) · `damage_left`/`damage_right`(피해량 창) · `synergy_panel`(시너지 창) · `unit_info_panel`(기물 정보창) · `gold_value`(골드) · `shop_cards`(상점)
+   - **모달 ROI 2종**: `augment_cards`(증강 카드) · `anvil_cards`(모루 선택창) — 증강/모루 모달이 떠 있을 때만(`includeModalRois = currentModalKind != null`) 검사
+   - **무시 기준**: 겹친 폭 < 8px 또는 높이 < 8px 또는 면적 < 150px² 이면 1~2px 스침으로 보고 안 침으로 처리
+   - **라벨**: `⚠ 아이템 창 가림` · `⚠ 스테이지 가림` · `⚠ 피해량 창 가림` · `⚠ 상점 가림` · `⚠ 골드 가림` · `⚠ 기물 정보창 가림` · `⚠ 시너지 창 가림` · `⚠ 증강 카드 가림` · `⚠ 모루 선택창 가림`. 두 라벨 이상이면 `⚠ 피해량 창·상점 가림` + 빨간 테두리(위험), 한 라벨이면 호박색 테두리.
+   - `item_bench` 와 `synergy_panel` 은 같은 좌측 창 자리(아이템 탭/시너지 탭)라 박스가 겹쳐 있어, 둘 다 걸리면 `아이템 창` 하나로 표시한다. `damage_left`/`damage_right` 는 같은 `피해량 창` 라벨로 합친다.
+2. **접힌 알약 UI (`OverlayService.kt` + `overlay_panel.xml`)**
+   - 같은 줄(티어·점수·덱명·상태칩 뒤)에 경고 태그 `tvBadgeOverlapWarn` 과 1탭 복귀 버튼 `btnBadgeHome`(`⌂`) — 줄 높이는 그대로라 알약 높이가 늘지 않는다.
+   - 경고 시 배경이 `bg_overlay_badge_warn.xml`(2dp 호박 테두리) / `bg_overlay_badge_danger.xml`(2dp 빨간 테두리)로 바뀌고 `⌂` 도 같은 색으로 강조된다.
+   - `⌂` 탭 → `returnPillToSafeSpot()`: `PillDodgePlanner.defaultSpot`(v3.4 스위트 스팟)으로 즉시 이동, `savedSpot` 갱신, `dodgeSuppressed` 해제, 경고 제거. 모달 중이면 곧바로 v3.4 자동 비킴 자리로 비켜 간다.
+   - 갱신 시점: 드래그 드롭 · 자동 비킴 이동 · 프레임 분석 결과 반영 · 접힘 전환 · 화면 회전/해상도 변경 · `⌂` 탭. 같은 경고 키는 다시 칠하지 않는다.
+   - **v3.4 동작 불변**: `PillDodgePlanner`(기본 위치·드래그·자동 비킴·화면 클램프)와 펼침 중 분석 정지(자기글자 방지)는 건드리지 않았다.
+
+### v3.5 검증 (JVM 단위 테스트 `OverlapGuardV35Test`, 8개)
+- 기본 바닥-중앙 스위트 스팟(708,580 · 464×112, ⌂ 여유 폭 520 포함) → **항상 쓰는 ROI 8종과 겹침 0**
+- 실기기 3120×1440 환산(766×170 · 1079,884) → **겹침 0**
+- `item_bench` → `⚠ 아이템 창 가림` / `stage_round` → `⚠ 스테이지 가림` / `damage_right` → `⚠ 피해량 창 가림` / `shop_cards` → `⚠ 상점 가림` / `gold_value` → `⚠ 골드 가림`
+- 피해량 창 좌·우 + 상점 동시 → `⚠ 피해량 창·상점 가림` · `DANGER`(빨강)
+- 1.6px 스침은 무시, 15px 이상 겹치면 경고
+- `⌂` 1탭 복귀 대상(`PillDodgePlanner.defaultSpot`) → **겹침 0** · 모달 중 자동 비킴 자리도 모달 ROI 포함 **겹침 0** · 기본 자리는 모달이 떠 있을 때만 `augment_cards`(`⚠ 증강 카드 가림`)로 잡힘
+
+### v3.5 정직한 한계
+- 실기기에서 v3.5 앱을 직접 실행해 경고 테두리·태그·`⌂` 버튼을 눈으로 확인하지 못했다(테스트는 JVM 단위 테스트와 실기기 픽스처 ROI 좌표 기준).
+- 알약 경고 태그가 붙으면 알약 폭이 조금 넓어진다(테두리 2dp·태그·`⌂` 포함). 기본 자리에서는 태그가 없고 `⌂` 폭 여유까지 테스트로 0 가림을 확인했다.
+- 좌측 창은 `item_bench` 와 `synergy_panel` 박스가 겹쳐 있어 어느 탭이 보이는지 구분하지 않고 `아이템 창` 으로 표시한다.
+- 가림 판정은 알약이 화면에서 어디에 있는지(레이아웃 사각형)만 본다 — 실제로 그 ROI 가 이번 프레임에 활성인지(상점 열림/닫힘 등)는 구분하지 않는다.
+- 경고는 `⌂` 1탭 복귀를 돕는 안내이며, 가림 상태에서 자동으로 알약을 옮기지는 않는다(사용자가 드래그한 위치를 존중).
 
 ---
 

@@ -59,6 +59,9 @@ import com.tfthelper.guide.NextActionHint
 import com.tfthelper.guide.PickChecklist
 import com.tfthelper.guide.PillActionFormatter
 import com.tfthelper.guide.PillDodgePlanner
+import com.tfthelper.guide.OverlapReport
+import com.tfthelper.guide.OverlapSeverity
+import com.tfthelper.guide.OverlayOverlapGuard
 import com.tfthelper.guide.PivotRouteAdvisor
 import com.tfthelper.guide.PillSpot
 import com.tfthelper.guide.PositioningGrid
@@ -163,6 +166,12 @@ class OverlayService : Service() {
     private var tvBadgeAction: TextView? = null
     /** v3.4: 접힌 배지 세 번째 줄 — 초밥·홀더 이행·조합 장착·해금 초압축 요약 */
     private var tvBadgeSummary: TextView? = null
+    /** v3.5: 접힌 알약이 인식 ROI 를 가리면 같은 줄에 뜨는 경고 태그 (`⚠ 아이템 창 가림`) */
+    private var tvBadgeOverlapWarn: TextView? = null
+    /** v3.5: 접힌 알약 1탭 복귀(⌂) — 기본 바닥-중앙 스위트 스팟으로 즉시 되돌린다 */
+    private var btnBadgeHome: TextView? = null
+    /** v3.5: 마지막 가림 경고 키(같은 경고로 매 프레임 배경·태그를 다시 칠하지 않는다) */
+    private var lastOverlapWarningKey: String = ""
     /** v3.2: 추천 탭 상단 — 상점/모루/증강 "뭘 집을지" 배너 */
     private var tvPickBanner: TextView? = null
     private var headerDrag: View? = null
@@ -356,6 +365,7 @@ class OverlayService : Service() {
             clampOverlayToScreen()
             if (isCollapsed) applyPillDodge(currentModalKind)
             refreshOverlayOcclusion()
+            refreshPillOverlapWarning()
         }
     }
 
@@ -693,6 +703,8 @@ class OverlayService : Service() {
         tvBadgeContest = root.findViewById(R.id.tvBadgeContest)
         tvBadgeAction = root.findViewById(R.id.tvBadgeAction)
         tvBadgeSummary = root.findViewById(R.id.tvBadgeSummary)
+        tvBadgeOverlapWarn = root.findViewById(R.id.tvBadgeOverlapWarn)
+        btnBadgeHome = root.findViewById<TextView>(R.id.btnBadgeHome)
         tvPickBanner = root.findViewById(R.id.tvPickBanner)
         headerDrag = root.findViewById(R.id.headerDrag)
         tvHeaderTitle = root.findViewById(R.id.tvHeaderTitle)
@@ -776,6 +788,8 @@ class OverlayService : Service() {
         btnTabCounter?.setOnClickListener { selectTab(Tab.COUNTER) }
         tvContestBadge?.setOnClickListener { resetMatch() }
         tvContestReset?.setOnClickListener { resetMatch() }
+        // v3.5: 1탭 복귀(⌂) — 접힌 알약이 ROI 를 가릴 때 한 번에 기본 바닥-중앙 안전 자리로 되돌린다
+        btnBadgeHome?.setOnClickListener { returnPillToSafeSpot() }
         tvPenaltyToggle?.setOnClickListener {
             penaltyEnabled = !penaltyEnabled
             getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
@@ -866,7 +880,7 @@ class OverlayService : Service() {
             if (currentModalKind != null && !dodgeSuppressed) {
                 dodgeActive = false
             }
-            root.post { applyPillDodge(currentModalKind) }
+            root.post { applyPillDodge(currentModalKind); refreshPillOverlapWarning() }
         }
         root.post { refreshOverlayOcclusion() }
         refreshOverlayOcclusion()
@@ -938,7 +952,87 @@ class OverlayService : Service() {
             params.y = spot.y.coerceIn(0, (sh - ph).coerceAtLeast(0))
             safeUpdateOverlayLayout(root, params)
             refreshOverlayOcclusion()
+            refreshPillOverlapWarning()
         }
+    }
+
+    // -------------------------------------------------------------------------
+    // v3.5: 접힌 알약 ROI 가림 경고 · 1탭 안전 자리 복귀
+    // -------------------------------------------------------------------------
+
+    /**
+     * v3.5: 접힌 알약의 현재 사각형이 게임 인식 ROI 를 가리는지 판정해 경고 테두리·태그·⌂ 색을 갱신한다.
+     * (알약을 잘못된 자리로 옮겨 아이템 창·스테이지 등을 덮으면 OCR/아이콘 매칭이 끊기므로 바로 알린다)
+     */
+    private fun refreshPillOverlapWarning() {
+        if (!isCollapsed || overlayRoot == null) {
+            applyOverlapWarningUi(OverlapReport.CLEAR)
+            return
+        }
+        val root = overlayRoot ?: return
+        val params = overlayParams ?: return
+        val profile = roiProfile ?: return
+        val (sw, sh) = screenSizePx()
+        if (sw <= 0 || sh <= 0) return
+        val w = if (root.width > 0) root.width else root.measuredWidth
+        val h = if (root.height > 0) root.height else root.measuredHeight
+        if (w <= 0 || h <= 0) return
+        val pill = OverlayOverlapGuard.normalizedPill(params.x, params.y, w, h, sw, sh) ?: return
+        // 모달(증강 카드 · 모루 선택창)이 떠 있을 때만 모달 ROI 도 확인한다
+        val report = OverlayOverlapGuard.check(pill, profile, includeModalRois = currentModalKind != null)
+        applyOverlapWarningUi(report)
+    }
+
+    /** v3.5: 경고 상태를 접힌 알약 배경(호박/빨강 테두리) + 태그 + ⌂ 버튼 색에 반영한다. */
+    private fun applyOverlapWarningUi(report: OverlapReport) {
+        val collapsed = collapsedView ?: return
+        val key = "${report.severity}:${report.warningTextKo.orEmpty()}"
+        if (key == lastOverlapWarningKey) return
+        lastOverlapWarningKey = key
+        val warn = tvBadgeOverlapWarn
+        val home = btnBadgeHome
+        if (report.isClear) {
+            collapsed.setBackgroundResource(R.drawable.bg_overlay_badge)
+            warn?.visibility = View.GONE
+            warn?.text = ""
+            home?.setTextColor(getColor(R.color.text_secondary))
+            home?.backgroundTintList = null
+        } else {
+            val danger = report.severity == OverlapSeverity.DANGER
+            collapsed.setBackgroundResource(
+                if (danger) R.drawable.bg_overlay_badge_danger else R.drawable.bg_overlay_badge_warn
+            )
+            val warnColor = getColor(if (danger) R.color.status_denied else R.color.status_warn)
+            warn?.visibility = View.VISIBLE
+            warn?.text = report.warningTextKo.orEmpty()
+            warn?.setTextColor(warnColor)
+            home?.setTextColor(getColor(R.color.tier_badge_text))
+            home?.backgroundTintList = ColorStateList.valueOf(warnColor)
+        }
+        collapsed.requestLayout()
+    }
+
+    /** v3.5: 1탭 복귀(⌂) — 알약을 기본 바닥-중앙 스위트 스팟으로 되돌리고 가림 경고를 지운다. */
+    private fun returnPillToSafeSpot() {
+        val root = overlayRoot ?: return
+        val params = overlayParams ?: return
+        val (sw, sh) = screenSizePx()
+        if (sw <= 0 || sh <= 0) return
+        val pw = if (root.width > 0) root.width else root.measuredWidth
+        val ph = if (root.height > 0) root.height else root.measuredHeight
+        val safe = PillDodgePlanner.defaultSpot(sw, sh, pw, ph)
+        params.x = safe.x
+        params.y = safe.y
+        savedSpot = safe
+        dodgeActive = false
+        dodgeSuppressed = false
+        safeUpdateOverlayLayout(root, params)
+        // 모달이 떠 있으면 v3.4 자동 비킴 자리로 바로 비켜 가 경고가 남지 않게 한다
+        applyPillDodge(currentModalKind)
+        refreshOverlayOcclusion()
+        refreshPillOverlapWarning()
+        // 경고 태그가 사라지며 폭이 줄면 레이아웃 뒤 기준으로 한 번 더 확인한다
+        root.post { refreshPillOverlapWarning() }
     }
 
     private fun modalKindOf(state: DetectedGameState): HudModalKind? =
@@ -1033,6 +1127,8 @@ class OverlayService : Service() {
                         if (dodgeActive) dodgeActive = false
                         if (currentModalKind != null) dodgeSuppressed = true
                         refreshOverlayOcclusion()
+                        // v3.5: 떨어뜨린 자리가 인식 ROI 를 가리면 바로 경고한다
+                        refreshPillOverlapWarning()
                     } else {
                         onClick()
                     }
@@ -1375,6 +1471,8 @@ class OverlayService : Service() {
         updateContentScrollHeight()
         // 12) v3.4: 증강 3장 모달 / 상단 하프 모루 모달이 뜨면 접힌 알약을 자동으로 비켜 준다
         applyPillDodge(modalKindOf(state))
+        // 13) v3.5: 접힌 알약이 인식 ROI 를 가리고 있는지 다시 판정 (폭 변경은 레이아웃 뒤에 반영)
+        overlayRoot?.post { refreshPillOverlapWarning() }
     }
 
     private fun bindChips(result: MatchResult, state: DetectedGameState, top: ScoredComp?, tracker: ContestTracker?) {

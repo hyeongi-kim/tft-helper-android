@@ -71,6 +71,40 @@
                 android:textSize="9sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
+
+            <!-- v3.5: 알약이 인식 ROI(아이템 창·스테이지 등)를 가리면 같은 줄에 뜨는 경고 태그 -->
+            <TextView
+                android:id="@+id/tvBadgeOverlapWarn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:ellipsize="end"
+                android:maxWidth="128dp"
+                android:singleLine="true"
+                android:textColor="@color/status_warn"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- v3.5: 1탭 안전 자리 복귀(⌂) — 기본 바닥-중앙 스위트 스팟으로 즉시 되돌린다 -->
+            <TextView
+                android:id="@+id/btnBadgeHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_icon_button"
+                android:contentDescription="@string/overlay_home_button_desc"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:paddingStart="5dp"
+                android:paddingTop="1dp"
+                android:paddingEnd="5dp"
+                android:paddingBottom="1dp"
+                android:singleLine="true"
+                android:text="⌂"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- v3.2: 지금 뭘 집을지 — ✨ 증강: #1 … / 🧰 모루: … / 🛒 상점: … / 🎯 노릴 기물: … -->
