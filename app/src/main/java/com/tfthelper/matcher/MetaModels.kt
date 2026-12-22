@@ -14,6 +14,8 @@ data class PlayerState(
     val components: List<String> = emptyList(),
     val stage: String? = null,
     val level: Int? = null,
+    /** v3.4: 이미 선택/보유한 증강 이름 목록(한글 표시명 또는 key). 덱의 필수 증강 충족 판정에 쓴다. */
+    val ownedAugments: List<String> = emptyList(),
 )
 
 /** 덱 하나의 정의 (`meta_comps_*.json` 의 `comps[i]`). */
@@ -40,6 +42,16 @@ data class CompDefinition(
     val unitStars: Map<String, Int> = emptyMap(),
     val notesKo: String = "",
     val sourceId: String? = null,
+    /** v3.4: 롤체지지 guideDeck data.augments 실제 추천 증강 key 목록(영문 key). */
+    val augmentKeys: List<String> = emptyList(),
+    /** v3.4: 추천 증강 한국어 이름(같은 순서, 해석 실패 시 key). */
+    val recommendedAugmentsKo: List<String> = emptyList(),
+    /** v3.4: 이 덱이 사실상 필수로 요구하는 증강 key(lolchess 가이드 덱 이름 [증강명] · HeroAugment · [상징] 근거). 없으면 null. */
+    val requiredAugmentKey: String? = null,
+    /** v3.4: 필수 증강 한국어 표시명. */
+    val requiredAugmentNameKo: String? = null,
+    /** v3.4: 필수 증강 판정 근거(데이터 출처 문장). */
+    val requiredAugmentBasisKo: String = "",
 )
 
 /** 별칭 섹션: 대표(canonical) 이름 → 한글/약칭 별칭 목록. */
@@ -133,7 +145,22 @@ data class ScoredComp(
     val sourceId: String? = null,
     val reasonKo: String = "",
     val pivotHintKo: String = "",
-)
+    /** v3.4: 이 덱의 필수 증강(없으면 null). */
+    val requiredAugmentNameKo: String? = null,
+    /** v3.4: 필수 증강을 이미 보유/선택했는지(필수 증강이 없는 덱은 true 로 본다). */
+    val requiredAugmentOwned: Boolean = true,
+    /** v3.4: 필수 증강이 있는데 아직 없어서 경고 대상인지. */
+    val missingRequiredAugment: Boolean = false,
+    /** v3.4: 필수 증강 미보유로 깎인 점수(0 이면 없음). */
+    val augmentPenalty: Double = 0.0,
+    /** v3.4: 필수 증강 보유로 더한 보너스(0 이면 없음). */
+    val augmentBonus: Double = 0.0,
+    /** v3.4: 화면에 보여줄 추천 증강(한글) 목록. */
+    val recommendedAugmentsKo: List<String> = emptyList(),
+) {
+    /** v3.4: 화면/정렬에 쓰는 실효 점수 = 원점수 - 필수 증강 미보유 페널티 + 보유 보너스. */
+    val effectiveScore: Double get() = score - augmentPenalty + augmentBonus
+}
 
 /** `MetaMatcher.recommend()` 의 최종 결과. */
 data class MatchResult(

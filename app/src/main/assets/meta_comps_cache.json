@@ -577,7 +577,17 @@
         "Gragas": 3,
         "Graves": 2,
         "Aurora": 2
-      }
+      },
+      "augments": [
+        "HighRolling",
+        "CyberneticImplants2",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "간 큰 도박",
+        "사이버네틱 이식술",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_f989a09ce9",
@@ -651,7 +661,17 @@
         "Draven": 3,
         "TwistedFate": 2,
         "Vayne": 2
-      }
+      },
+      "augments": [
+        "BackupBows",
+        "GachaAddict",
+        "CyberneticImplants2"
+      ],
+      "augments_ko": [
+        "예비 활",
+        "프리즘 티켓",
+        "사이버네틱 이식술"
+      ]
     },
     {
       "id": "lc_9ad9e2d801",
@@ -735,7 +755,17 @@
         "Smeech": 2,
         "Mel": 2,
         "Bard": 2
-      }
+      },
+      "augments": [
+        "SpeedyDoubleKill",
+        "EpicRolldown",
+        "Commander_Ascension"
+      ],
+      "augments_ko": [
+        "재빠른 더블 킬",
+        "서사적 새로고침",
+        "초월"
+      ]
     },
     {
       "id": "lc_8c5d66f780",
@@ -817,7 +847,17 @@
         "InfernalIdol": 1,
         "TwistedFate": 2,
         "Vayne": 2
-      }
+      },
+      "augments": [
+        "SpeedyDoubleKill",
+        "AdvancedLoanPlus",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "재빠른 더블 킬",
+        "대출 선지급+",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_a2aa4a8111",
@@ -893,7 +933,17 @@
         "Kennen": 3,
         "Jax": 3,
         "Seraphine": 3
-      }
+      },
+      "augments": [
+        "TradeSector",
+        "PortableForge",
+        "JeweledLotus"
+      ],
+      "augments_ko": [
+        "교환의 장",
+        "휴대용 대장간",
+        "보석 연꽃"
+      ]
     },
     {
       "id": "lc_2de13f9d96",
@@ -966,7 +1016,17 @@
         "Ashe": 3,
         "Lulu": 3,
         "Ziggs": 2
-      }
+      },
+      "augments": [
+        "DeathbyaThousandCuts",
+        "TradeSectorPlus",
+        "CyberneticUplink2"
+      ],
+      "augments_ko": [
+        "난도질",
+        "교환의 장+",
+        "사이버네틱 통신"
+      ]
     },
     {
       "id": "lc_760131acc9",
@@ -1046,7 +1106,17 @@
         "Alune": 2,
         "Janna": 2,
         "Xayah": 2
-      }
+      },
+      "augments": [
+        "BodyguardTraining",
+        "EpicRolldown",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "경호대 훈련",
+        "서사적 새로고침",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_7f017db2aa",
@@ -1126,7 +1196,17 @@
         "Mel": 2,
         "Smeech": 2,
         "Jhin": 2
-      }
+      },
+      "augments": [
+        "ImmortalizedinTheater",
+        "EpicRolldown",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "불멸로 남을 무대",
+        "서사적 새로고침",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_98271c2420",
@@ -1209,7 +1289,17 @@
         "Yuumi": 2,
         "Smeech": 2,
         "Ahri": 2
-      }
+      },
+      "augments": [
+        "CasterApprentice",
+        "CyberneticUplink2",
+        "GlassCannonII"
+      ],
+      "augments_ko": [
+        "마법사 수습생",
+        "사이버네틱 통신",
+        "유리 대포 II"
+      ]
     },
     {
       "id": "lc_f3899d5ee4",
@@ -1255,7 +1345,9 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 69 · 주력 캐리: RenataGlasc, Renekton, Illaoi · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "f3899d5ee4109921a7321f41ae4721b2df3b6a52"
+      "source_id": "f3899d5ee4109921a7321f41ae4721b2df3b6a52",
+      "augments": [],
+      "augments_ko": []
     },
     {
       "id": "lc_80cc4da8e3",
@@ -1335,7 +1427,17 @@
         "Smeech": 2,
         "Mel": 2,
         "Sona": 2
-      }
+      },
+      "augments": [
+        "MaxLevel10",
+        "InvestedPlus",
+        "KnowledgeDownloadII"
+      ],
+      "augments_ko": [
+        "레벨 업!",
+        "투자+",
+        "지식 다운로드 II"
+      ]
     },
     {
       "id": "lc_91a7bcef7a",
@@ -1415,7 +1517,17 @@
         "NunuWillump": 2,
         "Bard": 2,
         "Zeri": 2
-      }
+      },
+      "augments": [
+        "MaxLevel10",
+        "BirthdayReunion",
+        "LateGameScaling"
+      ],
+      "augments_ko": [
+        "레벨 업!",
+        "생일 모임",
+        "후반 성장"
+      ]
     },
     {
       "id": "lc_1b68cebd10",
@@ -1492,7 +1604,17 @@
         "Bard": 2,
         "Mel": 2,
         "Aurora": 2
-      }
+      },
+      "augments": [
+        "MoneyHungry",
+        "PromisedProtection",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "돈독",
+        "약속된 보호",
+        "지팡이 제작자 II"
+      ]
     },
     {
       "id": "lc_748b7f15a8",
@@ -1572,6 +1694,22 @@
         "Alune": 2,
         "Yone": 2,
         "Aphelios": 2
+      },
+      "augments": [
+        "BigSolo",
+        "HeartsteelCirclet",
+        "HeartsteelPrismaticTourPlus"
+      ],
+      "augments_ko": [
+        "위대한 솔로",
+        "HEARTSTEEL 머리띠",
+        "HEARTSTEEL 프리즘 투어+"
+      ],
+      "required_augment": {
+        "key": "HeartsteelCirclet",
+        "name_ko": "HEARTSTEEL 머리띠",
+        "kind": "emblem",
+        "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
       }
     },
     {
@@ -1655,6 +1793,22 @@
         "Renekton": 2,
         "Taliyah": 2,
         "Yuumi": 2
+      },
+      "augments": [
+        "BodyguardTraining",
+        "EpicRolldown",
+        "BeachPopCirclet"
+      ],
+      "augments_ko": [
+        "경호대 훈련",
+        "서사적 새로고침",
+        "비치 팝 머리띠"
+      ],
+      "required_augment": {
+        "key": "BeachPopCirclet",
+        "name_ko": "비치 팝 머리띠",
+        "kind": "emblem",
+        "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
       }
     },
     {
@@ -1734,6 +1888,22 @@
         "Viego": 2,
         "Kayle": 2,
         "Karthus": 2
+      },
+      "augments": [
+        "PentakillCrown",
+        "Verticality2",
+        "BaronsLair"
+      ],
+      "augments_ko": [
+        "펜타킬 왕관",
+        "고단수 II",
+        "남작의 소굴"
+      ],
+      "required_augment": {
+        "key": "PentakillCrown",
+        "name_ko": "펜타킬 왕관",
+        "kind": "emblem",
+        "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
       }
     },
     {
@@ -1814,7 +1984,17 @@
         "Mel": 2,
         "Smeech": 2,
         "Jinx": 2
-      }
+      },
+      "augments": [
+        "LearningFromExperience2",
+        "EpicRolldown",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "끈질긴 연구",
+        "서사적 새로고침",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_a75926b6c3",
@@ -1894,7 +2074,17 @@
         "Tibbers": 2,
         "MissFortune": 2,
         "Jinx": 2
-      }
+      },
+      "augments": [
+        "ForeverBurningBrighter",
+        "EpicRolldown",
+        "Verticality2"
+      ],
+      "augments_ko": [
+        "영원히 불타는 빛",
+        "서사적 새로고침",
+        "고단수 II"
+      ]
     },
     {
       "id": "lc_ba97be94f9",
@@ -1973,7 +2163,17 @@
         "Draven": 2,
         "TwistedFate": 2,
         "Vayne": 2
-      }
+      },
+      "augments": [
+        "BodyguardTraining",
+        "Espresso",
+        "Commander_Ascension"
+      ],
+      "augments_ko": [
+        "경호대 훈련",
+        "에스프레소",
+        "초월"
+      ]
     },
     {
       "id": "lc_504ce7eb27",
@@ -2055,7 +2255,17 @@
         "Alune": 2,
         "Malzahar": 2,
         "Ahri": 2
-      }
+      },
+      "augments": [
+        "CasterApprentice",
+        "CyberneticUplink2",
+        "GlassCannonII"
+      ],
+      "augments_ko": [
+        "마법사 수습생",
+        "사이버네틱 통신",
+        "유리 대포 II"
+      ]
     },
     {
       "id": "lc_6fb00f0924",
@@ -2131,7 +2341,17 @@
         "Evelynn": 2,
         "Seraphine": 3,
         "Neeko": 3
-      }
+      },
+      "augments": [
+        "GachaAddict",
+        "CyberneticUplink2",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "프리즘 티켓",
+        "사이버네틱 통신",
+        "지팡이 제작자 II"
+      ]
     },
     {
       "id": "lc_6210a52e05",
@@ -2209,7 +2429,17 @@
         "Yone": 2,
         "TwistedFate": 2,
         "Draven": 3
-      }
+      },
+      "augments": [
+        "LegionOfThrees",
+        "SwordsmithII",
+        "CyberneticImplants2"
+      ],
+      "augments_ko": [
+        "3단계 군단",
+        "검 제작자 II",
+        "사이버네틱 이식술"
+      ]
     },
     {
       "id": "lc_66368b098e",
@@ -2282,7 +2512,17 @@
         "Yone": 2,
         "Briar": 3,
         "Viego": 3
-      }
+      },
+      "augments": [
+        "CarveaPath",
+        "HeroicGrabBagPlus",
+        "CyberneticImplants2"
+      ],
+      "augments_ko": [
+        "길을 내라",
+        "영웅 꾸러미+",
+        "사이버네틱 이식술"
+      ]
     },
     {
       "id": "lc_78372d7b53",
@@ -2358,7 +2598,17 @@
         "Lux": 2,
         "Alune": 2,
         "Malzahar": 3
-      }
+      },
+      "augments": [
+        "Staffsmith",
+        "HeroicGrabBagPlus",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "지팡이 제작자",
+        "영웅 꾸러미+",
+        "지팡이 제작자 II"
+      ]
     },
     {
       "id": "lc_81777acba1",
@@ -2436,7 +2686,17 @@
         "Teemo": 2,
         "Lulu": 3,
         "Tristana": 3
-      }
+      },
+      "augments": [
+        "rerollexe",
+        "SoloPlate",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "새로고침.exe",
+        "고독한 방패",
+        "지팡이 제작자 II"
+      ]
     },
     {
       "id": "lc_79f437336a",
@@ -2519,7 +2779,17 @@
         "Karthus": 2,
         "Viego": 2,
         "Mel": 2
-      }
+      },
+      "augments": [
+        "LearningFromExperience2",
+        "EpicRolldown",
+        "Commander_Ascension"
+      ],
+      "augments_ko": [
+        "끈질긴 연구",
+        "서사적 새로고침",
+        "초월"
+      ]
     },
     {
       "id": "lc_ada999833d",
@@ -2599,7 +2869,17 @@
         "Yuumi": 2,
         "Smeech": 2,
         "Xayah": 2
-      }
+      },
+      "augments": [
+        "BodyguardTraining",
+        "EpicRolldown",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "경호대 훈련",
+        "서사적 새로고침",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_ff6f176da9",
@@ -2679,7 +2959,17 @@
         "Bard": 2,
         "Smeech": 2,
         "Zeri": 2
-      }
+      },
+      "augments": [
+        "MaxLevel10",
+        "BirthdayReunion",
+        "LateGameScaling"
+      ],
+      "augments_ko": [
+        "레벨 업!",
+        "생일 모임",
+        "후반 성장"
+      ]
     },
     {
       "id": "lc_e2f6add78f",
@@ -2765,7 +3055,17 @@
         "Yasuo": 2,
         "Yone": 2,
         "Kennen": 2
-      }
+      },
+      "augments": [
+        "PainintoPassion",
+        "HeroicGrabBagPlus",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "고통을 열정으로",
+        "영웅 꾸러미+",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_2ad386aaed",
@@ -2838,7 +3138,17 @@
         "Garen": 2,
         "Jax": 3,
         "RenataGlasc": 3
-      }
+      },
+      "augments": [
+        "SeraphimsStaff",
+        "CyberneticUplink2",
+        "BaronsLair"
+      ],
+      "augments_ko": [
+        "고위천사의 지팡이",
+        "사이버네틱 통신",
+        "남작의 소굴"
+      ]
     },
     {
       "id": "lc_33c95566a7",
@@ -2918,7 +3228,17 @@
         "Samira": 2,
         "Evelynn": 2,
         "Taric": 2
-      }
+      },
+      "augments": [
+        "LearningFromExperience2",
+        "EpicRolldown",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "끈질긴 연구",
+        "서사적 새로고침",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_e6a1447186",
@@ -2991,7 +3311,17 @@
         "Lucian": 3,
         "Jhin": 2,
         "Yuumi": 2
-      }
+      },
+      "augments": [
+        "CarveaPath",
+        "GachaAddict",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "길을 내라",
+        "프리즘 티켓",
+        "검 제작자 II"
+      ]
     },
     {
       "id": "lc_fe93f034c6",
@@ -3072,7 +3402,17 @@
         "Varus": 2,
         "Gnar": 2,
         "Vayne": 2
-      }
+      },
+      "augments": [
+        "MoneyHungry",
+        "AdvancedLoanPlus",
+        "RockAllNite"
+      ],
+      "augments_ko": [
+        "돈독",
+        "대출 선지급+",
+        "밤새도록 락"
+      ]
     },
     {
       "id": "lc_748914af14",
@@ -3143,7 +3483,17 @@
         "Jax": 2,
         "Mel": 2,
         "Bard": 3
-      }
+      },
+      "augments": [
+        "LegionOfThrees",
+        "DigonThis",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "3단계 군단",
+        "이거나 들어봐",
+        "지팡이 제작자 II"
+      ]
     },
     {
       "id": "lc_16291c63c9",
@@ -3221,6 +3571,22 @@
         "Ashe": 3,
         "Jax": 3,
         "Bard": 2
+      },
+      "augments": [
+        "Renekton19HeroAugment",
+        "HeroicGrabBagPlus",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "안전 요원 근무 중",
+        "영웅 꾸러미+",
+        "검 제작자 II"
+      ],
+      "required_augment": {
+        "key": "Renekton19HeroAugment",
+        "name_ko": "안전 요원 근무 중",
+        "kind": "hero",
+        "basis": "lolchess guideDeck 이름 \"[안전요원 근무중] …\" + data.augments[0] (전용 증강)"
       }
     },
     {
@@ -3294,6 +3660,22 @@
         "Graves": 2,
         "Karthus": 2,
         "Olaf": 3
+      },
+      "augments": [
+        "Olaf19HeroAugment",
+        "Espresso",
+        "Commander_Ascension"
+      ],
+      "augments_ko": [
+        "도끼 크레센도",
+        "에스프레소",
+        "초월"
+      ],
+      "required_augment": {
+        "key": "Olaf19HeroAugment",
+        "name_ko": "도끼 크레센도",
+        "kind": "hero",
+        "basis": "lolchess guideDeck 이름 \"[도끼 크레센도] …\" + data.augments[0] (전용 증강)"
       }
     },
     {
@@ -3372,6 +3754,22 @@
         "Tibbers": 2,
         "Aurora": 2,
         "Jinx": 2
+      },
+      "augments": [
+        "BiteMarks",
+        "CyberneticUplink2",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "물린 자국",
+        "사이버네틱 통신",
+        "지팡이 제작자 II"
+      ],
+      "required_augment": {
+        "key": "BiteMarks",
+        "name_ko": "물린 자국",
+        "kind": "hero",
+        "basis": "lolchess guideDeck 이름 \"[물린 자국] …\" + data.augments[0] (전용 증강)"
       }
     },
     {
@@ -3450,6 +3848,22 @@
         "Ahri": 2,
         "Seraphine": 3,
         "Neeko": 3
+      },
+      "augments": [
+        "Lillia19HeroAugment",
+        "CyberneticUplink2",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "춤추고 뛰놀기",
+        "사이버네틱 통신",
+        "지팡이 제작자 II"
+      ],
+      "required_augment": {
+        "key": "Lillia19HeroAugment",
+        "name_ko": "춤추고 뛰놀기",
+        "kind": "hero",
+        "basis": "lolchess guideDeck 이름 \"[춤추고 뛰놀기] …\" + data.augments[0] (전용 증강)"
       }
     },
     {
@@ -3523,6 +3937,22 @@
         "Lillia": 2,
         "Nasus": 2,
         "KSante": 2
+      },
+      "augments": [
+        "Kennen19HeroAugment",
+        "Commander_Ascension",
+        "TheDropII"
+      ],
+      "augments_ko": [
+        "짜릿한 사나이",
+        "초월",
+        "절정 II"
+      ],
+      "required_augment": {
+        "key": "Kennen19HeroAugment",
+        "name_ko": "짜릿한 사나이",
+        "kind": "hero",
+        "basis": "lolchess guideDeck 이름 \"[짜릿한 사나이] …\" + data.augments[0] (전용 증강)"
       }
     },
     {
@@ -3596,6 +4026,22 @@
         "Yone": 2,
         "Aphelios": 2,
         "Sett": 3
+      },
+      "augments": [
+        "Sett19HeroAugment",
+        "BigGrabBag",
+        "Commander_Ascension"
+      ],
+      "augments_ko": [
+        "펀치라인",
+        "큰 꾸러미",
+        "초월"
+      ],
+      "required_augment": {
+        "key": "Sett19HeroAugment",
+        "name_ko": "펀치라인",
+        "kind": "hero",
+        "basis": "lolchess guideDeck 이름 \"[펀치라인] …\" + data.augments[0] (전용 증강)"
       }
     },
     {
@@ -3671,7 +4117,24 @@
         "Aurora": 2,
         "Lux": 2,
         "Mel": 2
+      },
+      "augments": [
+        "Annie19HeroAugment",
+        "CyberneticUplink2",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "티버! 무대가 안 보여",
+        "사이버네틱 통신",
+        "지팡이 제작자 II"
+      ],
+      "required_augment": {
+        "key": "Annie19HeroAugment",
+        "name_ko": "티버! 무대가 안 보여",
+        "kind": "hero",
+        "basis": "lolchess data.augments[0] = 전용(Hero) 증강"
       }
     }
-  ]
+  ],
+  "augment_data_note_ko": "augments/augments_ko/required_augment 는 lolchess.gg/meta getGuideDecks data.augments(2026-12-23) + lolchess.gg/augments 한국어 이름에서 추출. required_augment 는 가이드 덱 이름 [증강명] 또는 전용(HeroAugment)/[상징] 덱의 첫 증강으로, 실제 필수 증강 근거가 있는 덱에만 표시."
 }

@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.graphics.Typeface
@@ -50,9 +51,16 @@ import com.tfthelper.contest.ContestReport
 import com.tfthelper.contest.ContestTracker
 import com.tfthelper.contest.ExternalCompStat
 import com.tfthelper.guide.BuildGuide
+import com.tfthelper.guide.CraftableEquipAdvisor
+import com.tfthelper.guide.CraftableEquipPlan
+import com.tfthelper.guide.HudModalKind
+import com.tfthelper.guide.MiniHudFormatter
 import com.tfthelper.guide.NextActionHint
 import com.tfthelper.guide.PickChecklist
 import com.tfthelper.guide.PillActionFormatter
+import com.tfthelper.guide.PillDodgePlanner
+import com.tfthelper.guide.PivotRouteAdvisor
+import com.tfthelper.guide.PillSpot
 import com.tfthelper.guide.PositioningGrid
 import com.tfthelper.guide.UnitChecklistAdvisor
 import com.tfthelper.guide.ShopPickAdvisor
@@ -82,6 +90,7 @@ import com.tfthelper.matcher.MetaMatcher
 import com.tfthelper.matcher.MetaRepository
 import com.tfthelper.matcher.PlayerState
 import com.tfthelper.matcher.ScoredComp
+import com.tfthelper.shop.UnitCopyStars
 import com.tfthelper.vision.AndroidIconHooks
 import com.tfthelper.vision.AndroidIconTemplates
 import com.tfthelper.vision.BoardIconExtractor
@@ -93,6 +102,7 @@ import com.tfthelper.vision.KoreanMlKitOcrHooks
 import com.tfthelper.vision.MlKitFrameAnalyzer
 import com.tfthelper.vision.NormalizedRect
 import com.tfthelper.vision.MlKitOcrEngine
+import com.tfthelper.vision.OverlayCaptureGate
 import com.tfthelper.vision.PanelOwnershipResolver
 import com.tfthelper.vision.PortraitHooks
 import com.tfthelper.vision.RoiProfile
@@ -131,6 +141,7 @@ class OverlayService : Service() {
         val craftable: TextView,
         val externalStat: TextView,
         val nextAction: TextView,
+        val augmentReq: TextView,
     )
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -150,6 +161,8 @@ class OverlayService : Service() {
     private var tvBadgeContest: TextView? = null
     /** v3.2: 접힌 배지 두 번째 줄 — 지금 뭘 집을지 1줄 액션 */
     private var tvBadgeAction: TextView? = null
+    /** v3.4: 접힌 배지 세 번째 줄 — 초밥·홀더 이행·조합 장착·해금 초압축 요약 */
+    private var tvBadgeSummary: TextView? = null
     /** v3.2: 추천 탭 상단 — 상점/모루/증강 "뭘 집을지" 배너 */
     private var tvPickBanner: TextView? = null
     private var headerDrag: View? = null
@@ -163,6 +176,17 @@ class OverlayService : Service() {
     private var tvDiagLine: TextView? = null
     /** v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기/2.해금/3.배치 */
     private var tvChecklist: TextView? = null
+    /** v3.4: 임시 착용 / 넘길 타이밍 카드 (추천 탭) */
+    private var tvTransitionCard: TextView? = null
+    private var ownedChipScroll: HorizontalScrollView? = null
+    private var ownedChipContainer: LinearLayout? = null
+    private var ownedAugmentScroll: HorizontalScrollView? = null
+    private var ownedAugmentContainer: LinearLayout? = null
+    /** v3.4: 빌드업·해금 탭 필수/핵심 증강 줄 */
+    private var tvBuildAugments: TextView? = null
+    /** v3.4: 1루트 vs 2루트 전환/판매 IF 조건 (추천 탭) */
+    private var tvPivotRoute: TextView? = null
+    private var lastPivotAdvice: PivotRouteAdvisor.Advice? = null
     private var tvBuildPosition: TextView? = null
     private var positionGridContainer: LinearLayout? = null
     private var chipScroll: HorizontalScrollView? = null
@@ -227,11 +251,22 @@ class OverlayService : Service() {
     private var lastAugmentKey: String = ""
     private var currentIntervalMs: Long = ScreenCaptureController.DEFAULT_INTERVAL_MS
 
-    /** v3.2: 프레임 간 상태 유지(스티키) + 모달 TTL + 탭 기물 누적 */
-    private val stateStabilizer = StateStabilizer()
+    /** v3.2: 프레임 간 상태 유지(스티키) + 모달 TTL + 탭 기물 누적 (v3.4: 골드 보정·구매/판매·장착/증강 추적) */
+    private val stateStabilizer = StateStabilizer(costLookup = { name ->
+        val g = guide
+        if (g == null) 0 else g.data.champions.values.firstOrNull { BuildGuide.normalize(it.nameKo) == BuildGuide.normalize(name) }?.cost ?: 0
+    })
 
     /** v3.2: 1위 덱 전환 히스테리시스(한 프레임 소음에 갈아타지 않음) */
     private val compHysteresis = CompHysteresis()
+
+    /** v3.4: 접힌 알약의 사용자 저장 위치 + 스마트 자동 비킴 상태 */
+    private var savedSpot: PillSpot? = null
+    private var dodgeActive: Boolean = false
+    private var dodgeSuppressed: Boolean = false
+    private var currentModalKind: HudModalKind? = null
+    /** v3.4: 오버레이를 접은 뒤 닫힘 애니메이션을 피하기 위해 다시 분석을 시작할 시각(ms) */
+    private var expandResumeAtMs: Long = 0L
 
     override fun onCreate() {
         super.onCreate()
@@ -303,6 +338,26 @@ class OverlayService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /**
+     * v3.4 크래시 안전: 화면이 회전/해상도 변경되면(예: 헬퍼 세로 → TFT 가로) 저장 위치·현재 창이
+     * 새 화면 밖으로 나갈 수 있다. 새 화면 크기 안으로 다시 클램프하고 모달 상태에 맞게 위치를 재적용한다.
+     */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        mainHandler.post {
+            val (sw, sh) = screenSizePx()
+            if (sw <= 0 || sh <= 0) return@post
+            // 저장 위치가 새 화면 밖이면 기본 스위트 스팟으로 되돌린다
+            val saved = savedSpot
+            if (saved != null && (saved.x < 0 || saved.y < 0 || saved.x > sw || saved.y > sh)) {
+                savedSpot = PillDodgePlanner.defaultSpot(sw, sh)
+            }
+            clampOverlayToScreen()
+            if (isCollapsed) applyPillDodge(currentModalKind)
+            refreshOverlayOcclusion()
+        }
+    }
 
     override fun onDestroy() {
         isRunning = false
@@ -544,14 +599,18 @@ class OverlayService : Service() {
                 }
                 applyDetectedState(state)
             }
-            Mode.CAPTURE -> captureController?.requestImmediateCapture()
+            // v3.4: 펼친 상태에서는 캡처 요청도 하지 않는다 (오버레이 자기 글자 캡처 방지)
+            Mode.CAPTURE -> if (isCollapsed) captureController?.requestImmediateCapture()
             Mode.NONE -> Unit
         }
     }
 
     /** 캡처 스레드에서 호출된다. 분석은 작업 스레드에서 하고 UI 반영은 메인 스레드로 넘긴다. */
     private fun runAnalysis(bitmap: Bitmap) {
-        if (isPaused) {
+        // v3.4: 오버레이가 펼쳐져 있으면(isExpanded) 분석을 완전히 멈춘다 — 우리 패널 글자를 게임 OCR 로
+        //       다시 읽는 자기 참조(65287 `#1 추천/#2 증강/#3 우회·카운터`)를 원천 차단.
+        //       접은 직후에는 닫힘 애니메이션을 피하도록 OverlayCaptureGate.SETTLE_MS(400ms) 기다린다.
+        if (isPaused || !OverlayCaptureGate.canAnalyze(!isCollapsed, SystemClock.elapsedRealtime(), expandResumeAtMs)) {
             bitmap.recycle()
             return
         }
@@ -633,6 +692,7 @@ class OverlayService : Service() {
         tvBadgeLabel = root.findViewById(R.id.tvBadgeLabel)
         tvBadgeContest = root.findViewById(R.id.tvBadgeContest)
         tvBadgeAction = root.findViewById(R.id.tvBadgeAction)
+        tvBadgeSummary = root.findViewById(R.id.tvBadgeSummary)
         tvPickBanner = root.findViewById(R.id.tvPickBanner)
         headerDrag = root.findViewById(R.id.headerDrag)
         tvHeaderTitle = root.findViewById(R.id.tvHeaderTitle)
@@ -643,6 +703,13 @@ class OverlayService : Service() {
         tvStateLine = root.findViewById(R.id.tvStateLine)
         tvDiagLine = root.findViewById(R.id.tvDiagLine)
         tvChecklist = root.findViewById(R.id.tvChecklist)
+        tvTransitionCard = root.findViewById(R.id.tvTransitionCard)
+        ownedChipScroll = root.findViewById(R.id.ownedChipScroll)
+        ownedChipContainer = root.findViewById(R.id.ownedChipContainer)
+        ownedAugmentScroll = root.findViewById(R.id.ownedAugmentScroll)
+        ownedAugmentContainer = root.findViewById(R.id.ownedAugmentContainer)
+        tvBuildAugments = root.findViewById(R.id.tvBuildAugments)
+        tvPivotRoute = root.findViewById(R.id.tvPivotRoute)
         tvBuildPosition = root.findViewById(R.id.tvBuildPosition)
         positionGridContainer = root.findViewById(R.id.positionGridContainer)
         chipScroll = root.findViewById(R.id.chipScroll)
@@ -692,6 +759,7 @@ class OverlayService : Service() {
                 craftable = row.findViewById(R.id.tvCraftable),
                 externalStat = row.findViewById(R.id.tvExternalStat),
                 nextAction = row.findViewById(R.id.tvNextAction),
+                augmentReq = row.findViewById(R.id.tvAugmentReq),
             )
             container.addView(row)
             views
@@ -729,8 +797,12 @@ class OverlayService : Service() {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = dp(12)
-            y = dp(72)
+            // v3.4: 기본 위치 = 65291 에서 측정한 바닥-중앙 스위트 스팟(왼쪽 0.346 · 위 0.614)
+            val (sw, sh) = screenSizePx()
+            val start = PillDodgePlanner.defaultSpot(sw, sh)
+            x = start.x
+            y = start.y
+            savedSpot = start
         }
         overlayParams = params
 
@@ -775,13 +847,105 @@ class OverlayService : Service() {
         val root = overlayRoot ?: return
         val params = overlayParams ?: return
         root.requestLayout()
-        try {
-            windowManager.updateViewLayout(root, params)
-        } catch (_: Exception) {
+        safeUpdateOverlayLayout(root, params)
+        // v3.4: 접힘/펼침 전환 시 캡처 분석 게이트
+        if (!collapsed) {
+            // 펼침 = 분석 완전 정지(상태는 동결). 컨트롤러도 일시정지해 프레임 자체를 만들지 않는다.
+            if (serviceMode == Mode.CAPTURE) captureController?.setPaused(true)
+        } else {
+            // 접힘 = 닫힘 애니메이션이 끝날 때까지 400ms 쉬었다가 한 프레임 분석 재개
+            expandResumeAtMs = OverlayCaptureGate.resumeAtAfterCollapse(SystemClock.elapsedRealtime())
+            if (serviceMode == Mode.CAPTURE && !isPaused) {
+                mainHandler.postDelayed({
+                    if (isCollapsed && !isPaused && serviceMode == Mode.CAPTURE && overlayRoot != null) {
+                        captureController?.requestImmediateCapture()
+                    }
+                }, OverlayCaptureGate.SETTLE_MS)
+            }
+            // 모달이 떠 있는 동안 펼쳤다가 접으면 다시 비켜줘야 할 수 있다
+            if (currentModalKind != null && !dodgeSuppressed) {
+                dodgeActive = false
+            }
+            root.post { applyPillDodge(currentModalKind) }
         }
         root.post { refreshOverlayOcclusion() }
         refreshOverlayOcclusion()
     }
+
+    /** v3.4 크래시 안전: 창이 화면 안에 있도록 좌표를 클램프하고, 붙어 있을 때만 updateViewLayout. */
+    private fun clampOverlayToScreen() {
+        val root = overlayRoot ?: return
+        val params = overlayParams ?: return
+        val (sw, sh) = screenSizePx()
+        if (sw <= 0 || sh <= 0) return
+        val w = if (root.width > 0) root.width else root.measuredWidth
+        val h = if (root.height > 0) root.height else root.measuredHeight
+        val maxX = (sw - w).coerceAtLeast(0)
+        val maxY = (sh - h).coerceAtLeast(0)
+        val nx = params.x.coerceIn(0, maxX)
+        val ny = params.y.coerceIn(0, maxY)
+        if (nx != params.x || ny != params.y) {
+            params.x = nx
+            params.y = ny
+            if (root.isAttachedToWindow) {
+                try {
+                    windowManager.updateViewLayout(root, params)
+                } catch (_: Exception) {
+                }
+            }
+        }
+    }
+
+    private fun safeUpdateOverlayLayout(root: View, params: WindowManager.LayoutParams) {
+        if (!root.isAttachedToWindow) return
+        try {
+            windowManager.updateViewLayout(root, params)
+        } catch (_: Exception) {
+        }
+    }
+
+    /** v3.4: 모달(증강 3장 카드 / 상단 하프 모루)이 떴을 때 접힌 알약을 자동으로 비켜 주고 닫히면 복귀. */
+    private fun applyPillDodge(kind: HudModalKind?) {
+        currentModalKind = kind
+        if (!isCollapsed) return
+        val params = overlayParams ?: return
+        val root = overlayRoot ?: return
+        val (sw, sh) = screenSizePx()
+        if (sw <= 0 || sh <= 0) return
+        val cur = PillSpot(params.x, params.y)
+        val saved = savedSpot ?: cur
+        val pillW = collapsedView?.width ?: 0
+        val pillH = collapsedView?.height ?: 0
+        val decision = PillDodgePlanner.transition(
+            current = cur,
+            savedSpot = saved,
+            dodgeActive = dodgeActive,
+            suppressed = dodgeSuppressed,
+            modal = kind,
+            screenW = sw,
+            screenH = sh,
+            pillW = pillW,
+            pillH = pillH,
+        )
+        savedSpot = decision.savedSpot
+        dodgeActive = decision.dodgeActive
+        dodgeSuppressed = decision.suppressed
+        val spot = decision.spot
+        if (decision.changed && spot != null) {
+            val pw = if (root.width > 0) root.width else root.measuredWidth
+            val ph = if (root.height > 0) root.height else root.measuredHeight
+            params.x = spot.x.coerceIn(0, (sw - pw).coerceAtLeast(0))
+            params.y = spot.y.coerceIn(0, (sh - ph).coerceAtLeast(0))
+            safeUpdateOverlayLayout(root, params)
+            refreshOverlayOcclusion()
+        }
+    }
+
+    private fun modalKindOf(state: DetectedGameState): HudModalKind? =
+        PillDodgePlanner.modalKind(
+            augmentModalVisible = state.augmentModalVisible && state.augmentOffers.isNotEmpty(),
+            anvilVisible = state.anvilOffers.isNotEmpty() || state.componentAnvilOffers.isNotEmpty(),
+        )
 
     /**
      * v3.3: 펼친 오버레이가 화면의 어디를 가리고 있는지 분석기에 알려준다.
@@ -849,20 +1013,25 @@ class OverlayService : Service() {
                     val dy = event.rawY - downRawY
                     if (!dragging && (abs(dx) > slop || abs(dy) > slop)) dragging = true
                     if (dragging) {
-                        params.x = (startX + dx).toInt().coerceAtLeast(0)
-                        params.y = (startY + dy).toInt().coerceAtLeast(0)
-                        overlayRoot?.let {
-                            try {
-                                windowManager.updateViewLayout(it, params)
-                            } catch (_: Exception) {
-                            }
-                        }
+                        val (sw, sh) = screenSizePx()
+                        val rootView = overlayRoot
+                        val w = if (rootView != null && rootView.width > 0) rootView.width else rootView?.measuredWidth ?: 0
+                        val h = if (rootView != null && rootView.height > 0) rootView.height else rootView?.measuredHeight ?: 0
+                        val maxX = (sw - w).coerceAtLeast(0)
+                        val maxY = (sh - h).coerceAtLeast(0)
+                        params.x = (startX + dx).toInt().coerceIn(0, maxX)
+                        params.y = (startY + dy).toInt().coerceIn(0, maxY)
+                        if (rootView != null) safeUpdateOverlayLayout(rootView, params)
                     }
                     true
                 }
                 MotionEvent.ACTION_UP -> {
                     if (dragging) {
                         dragging = false
+                        // v3.4: 사용자가 직접 옮긴 자리를 저장 위치로 기록. 모달이 떠 있어도 다시 강제로 비키지 않는다.
+                        savedSpot = PillSpot(params.x, params.y)
+                        if (dodgeActive) dodgeActive = false
+                        if (currentModalKind != null) dodgeSuppressed = true
                         refreshOverlayOcclusion()
                     } else {
                         onClick()
@@ -900,6 +1069,12 @@ class OverlayService : Service() {
         val pickChecklist: PickChecklist? = null,
         /** v3.3: 미니 배치도 */
         val positioning: PositioningGrid? = null,
+        /** v3.4: 지금 조합 가능 아이템 → 바로 끼울 대상(최종/홀더) */
+        val craftableEquip: List<CraftableEquipPlan> = emptyList(),
+        /** v3.4: 접힌 알약 Line 3 초압축 요약 */
+        val miniLine3: String? = null,
+        /** v3.4: 추천 탭 임시 착용/넘길 타이밍 카드 */
+        val transitionCardKo: String? = null,
     )
 
     private fun computeV31Reports(
@@ -944,8 +1119,13 @@ class OverlayService : Service() {
         // v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기/2.해금/3.배치 + 미니 배치도
         val checklist = if (topComp != null && g != null) runCatching {
             (unitChecklistAdvisor ?: UnitChecklistAdvisor(g).also { unitChecklistAdvisor = it })
-                .build(topComp, canonical, transition, unlock, itemReport)
+                .build(topComp, canonical, transition, unlock, itemReport, state.ownedCountsByUnit)
         }.getOrNull() else null
+
+        // v3.4: 지금 조합 가능 아이템 → 바로 끼울 대상(최종 보유 시 최종, 아니면 홀더)
+        val craftableEquip = runCatching {
+            CraftableEquipAdvisor.build(itemReport, transition, result.input.units.toSet(), state.units.toSet())
+        }.getOrDefault(emptyList())
 
         // v3.3: 증강 3장 — 화면 위치 1/2/3 고정 · DB 미등록 [추정] 차선 추천 · 리롤 즉시 반영
         val arch = topComp?.let { if (it.archetype.isNotBlank()) it.archetype else MetaMatcher.compArchetype(it) }
@@ -966,9 +1146,21 @@ class OverlayService : Service() {
             state, augment, anvil, componentAnvil, shop, next, pickLine = checklist?.pillLineKo,
         )
         val pickBanner = composePickBanner(state, augment, anvil, componentAnvil, shop)
+        // v3.4: Line 3 초압축 요약 + 임시 착용/넘길 타이밍 카드
+        val miniLine3 = runCatching {
+            MiniHudFormatter.composeLine3(
+                item = itemReport,
+                transition = transition,
+                unlock = unlock,
+                positioning = checklist?.positioning,
+                craftable = craftableEquip,
+            )
+        }.getOrNull()
+        val transitionCard = runCatching { composeTransitionCard(transition) }.getOrNull()
         return V31Reports(
             itemReport, special, transition, unlock, anvil, componentAnvil, shop, augment, next, pillLine, pickBanner,
             pickChecklist = checklist, positioning = checklist?.positioning,
+            craftableEquip = craftableEquip, miniLine3 = miniLine3, transitionCardKo = transitionCard,
         )
     }
 
@@ -998,6 +1190,23 @@ class OverlayService : Service() {
         return null
     }
 
+    /** v3.4: 추천 탭 카드 — 누가 어떤 템을 임시로 끼고 언제 누구에게 넘기는지. */
+    private fun composeTransitionCard(transition: TransitionReport?): String? {
+        val p = transition?.mainPlan ?: return null
+        val sb = StringBuilder()
+        val items = p.holderItemsKo
+        if (p.holder != null && items.isNotEmpty()) {
+            sb.append("🔄 임시 착용: ${p.holder.nameKo} ← [").append(items.joinToString(" · ")).append("]")
+        } else if (p.targetOwned && items.isNotEmpty()) {
+            sb.append("🔄 바로 착용: ${p.targetNameKo} ← [").append(items.joinToString(" · ")).append("]")
+        }
+        if (sb.isNotEmpty()) sb.append("\n")
+        if (p.timingDetailKo.isNotBlank()) {
+            sb.append("⏱ 넘길 타이밍: ").append(p.timingDetailKo)
+        }
+        return sb.toString().trimEnd().ifEmpty { null }
+    }
+
     private fun bindResult(result: MatchResult, state: DetectedGameState, meta: LoadedMeta) {
         val top = result.recommendations.firstOrNull()
         val compById = meta.document.comps.associateBy { it.id }
@@ -1020,21 +1229,32 @@ class OverlayService : Service() {
         if (top != null) {
             tvBadgeTier?.text = top.tier?.uppercase(Locale.ROOT) ?: "-"
             tvBadgeTier?.backgroundTintList = ColorStateList.valueOf(colorForTier(top.tier))
-            tvBadgeScore?.text = getString(R.string.overlay_score_fmt, formatScore(top.score))
+            // v3.4: 필수 증강 페널티/보너스를 반영한 실효 점수(effectiveScore)로 표시
+            tvBadgeScore?.text = getString(R.string.overlay_score_fmt, formatScore(top.effectiveScore))
             tvBadgeLabel?.text = top.nameKo.take(12)
         } else {
             tvBadgeScore?.text = getString(R.string.overlay_badge_placeholder)
             tvBadgeLabel?.text = getString(R.string.overlay_badge_label)
         }
-        if (topContest != null && topContest.opponentCount > 0) {
+        // v3.4: Line 1 상태 칩 — 필수 증강 미보유(⚠ 필수증강)가 최우선, 없으면 겹침 배지
+        val contestChip: String? = when {
+            topContest == null || topContest.opponentCount <= 0 -> null
+            topContest.isUncontested -> "✅ 빈집"
+            else -> "⚠${topContest.contestCount}"
+        }
+        val statusChip = MiniHudFormatter.statusChip(top?.missingRequiredAugment == true, contestChip)
+        if (statusChip != null) {
             tvBadgeContest?.visibility = View.VISIBLE
-            if (topContest.isUncontested) {
-                tvBadgeContest?.text = "✅ 빈집"
-                tvBadgeContest?.setTextColor(getColor(R.color.contest_ok))
-            } else {
-                tvBadgeContest?.text = "⚠${topContest.contestCount}"
-                tvBadgeContest?.setTextColor(getColor(R.color.contest_warn))
-            }
+            tvBadgeContest?.text = statusChip
+            tvBadgeContest?.setTextColor(
+                getColor(
+                    when {
+                        top?.missingRequiredAugment == true -> getColor(R.color.status_warn)
+                        topContest?.isUncontested == true -> getColor(R.color.contest_ok)
+                        else -> getColor(R.color.contest_warn)
+                    }
+                )
+            )
         } else {
             tvBadgeContest?.visibility = View.GONE
         }
@@ -1042,6 +1262,9 @@ class OverlayService : Service() {
         // v3.2: 접힌 배지 두 번째 줄 — 지금 뭘 집을지 1줄 액션(증강 / 모루 / 조각 모루 / 상점 / 기본 초밥·템홀더·해금)
         tvBadgeAction?.text = v31.pillLine ?: ""
         tvBadgeAction?.visibility = if (v31.pillLine.isNullOrBlank()) View.GONE else View.VISIBLE
+        // v3.4: 세 번째 줄 — 초밥 · 홀더 이행 · 지금 조합 가능 장착 · 해금 초압축 요약 (없으면 숨김)
+        tvBadgeSummary?.text = v31.miniLine3 ?: ""
+        tvBadgeSummary?.visibility = if (v31.miniLine3.isNullOrBlank()) View.GONE else View.VISIBLE
 
         // 2) 헤더/상태줄 + v3.3 진단줄
         tvHeaderTitle?.text = getString(R.string.overlay_title)
@@ -1072,6 +1295,12 @@ class OverlayService : Service() {
         tvChecklist?.text = checklist?.checklistLinesKo?.joinToString("\n") ?: ""
         tvChecklist?.visibility = if (checklist == null || checklist.checklistLinesKo.isEmpty()) View.GONE else View.VISIBLE
 
+        // v3.4: 임시 착용(누가 어떤 템) / 넘길 타이밍(언제 누구에게) 카드 + 보유 기물 1탭 × 칩
+        tvTransitionCard?.text = v31.transitionCardKo ?: ""
+        tvTransitionCard?.visibility = if (v31.transitionCardKo.isNullOrBlank()) View.GONE else View.VISIBLE
+        bindOwnedUnitChips(state)
+        bindOwnedAugmentChips(state, top)
+
         // 4) 운영 한 줄 힌트
         val tempo = TempoAdvisor.tip(state.stage, state.level, state.gold, top?.archetype)
         tvTempoTip?.text = if (isPaused) getString(R.string.overlay_state_paused) else tempo.text
@@ -1098,7 +1327,11 @@ class OverlayService : Service() {
             val contest = rec?.let { r -> topContest.takeIf { i == 0 } ?: tracker?.let { tr ->
                 compById[r.compId]?.let { c -> tr.analyze(c, koUnitMap(meta)) }
             } }
-            bindCompRow(compRows[i], rec, contest, externalStats[rec?.compId ?: ""], if (i == 0) v31.nextAction else null)
+            bindCompRow(
+                compRows[i], rec, contest, externalStats[rec?.compId ?: ""],
+                nextAction = if (i == 0) v31.nextAction else null,
+                craftableEquipLine = if (i == 0) CraftableEquipAdvisor.composeLine(v31.craftableEquip) else null,
+            )
         }
 
         // 7) 푸터
@@ -1110,6 +1343,26 @@ class OverlayService : Service() {
         }
         tvFooter?.text = if (footerParts.isEmpty()) getString(R.string.overlay_no_recommendations) else footerParts.joinToString("\n")
 
+        // 7b) v3.4: 1루트 vs 2루트 전환/판매 IF 조건 (킵 공통 · 틀 때 판매 후보 · IF 전환)
+        val second = result.recommendations.getOrNull(1)
+        val secondComp = second?.let { compById[it.compId] }
+        val pivotAdvice = runCatching {
+            PivotRouteAdvisor.build(
+                guide = guide,
+                ownedUnits = state.units,
+                ownedCounts = state.ownedCountsByUnit,
+                route1 = topComp,
+                route1Score = top?.effectiveScore ?: 0.0,
+                route1MissingRequiredAugment = top?.missingRequiredAugment == true,
+                route1Contested = topContest != null && topContest.opponentCount > 0 && !topContest.isUncontested,
+                route2 = secondComp,
+                route2Score = second?.effectiveScore ?: 0.0,
+            )
+        }.getOrNull()
+        lastPivotAdvice = pivotAdvice
+        tvPivotRoute?.text = pivotAdvice?.linesKo?.joinToString("\n") ?: ""
+        tvPivotRoute?.visibility = if (pivotAdvice == null || pivotAdvice.linesKo.isEmpty()) View.GONE else View.VISIBLE
+
         // 8) 증강 탭
         bindAugmentTab(state, top, v31.augment)
         // 9) 빌드업/해금 탭
@@ -1120,6 +1373,8 @@ class OverlayService : Service() {
         // 11) 증강 감지 시 자동으로 증강 탭 전환
         maybeAutoSwitchForAugments(state)
         updateContentScrollHeight()
+        // 12) v3.4: 증강 3장 모달 / 상단 하프 모루 모달이 뜨면 접힌 알약을 자동으로 비켜 준다
+        applyPillDodge(modalKindOf(state))
     }
 
     private fun bindChips(result: MatchResult, state: DetectedGameState, top: ScoredComp?, tracker: ContestTracker?) {
@@ -1159,12 +1414,91 @@ class OverlayService : Service() {
         chipScroll?.visibility = if (container.childCount == 0) View.GONE else View.VISIBLE
     }
 
+    /** v3.4: 추천 탭 보유/탭 기물 1탭 × 제거 칩 (장착템·복사 장수 추적). */
+    private fun bindOwnedUnitChips(state: DetectedGameState) {
+        val container = ownedChipContainer ?: return
+        container.removeAllViews()
+        val counts = state.ownedCountsByUnit
+        if (counts.isEmpty()) {
+            ownedChipScroll?.visibility = View.GONE
+            return
+        }
+        for ((unit, count) in counts) {
+            val chip = TextView(this).apply {
+                text = "${UnitCopyStars.badgeKo(unit, count)} ×"
+                textSize = 8.5f
+                setTextColor(getColor(R.color.text_secondary))
+                setBackgroundResource(R.drawable.bg_icon_button)
+                setPadding(dp(6), dp(2), dp(6), dp(2))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { marginEnd = dp(4) }
+                setOnClickListener { onManualRemove(unit) }
+            }
+            container.addView(chip)
+        }
+        ownedChipScroll?.visibility = View.VISIBLE
+    }
+
+    /** v3.4: 수동 × — 기물 1장 제거 후 즉시 재계산. */
+    private fun onManualRemove(unit: String) {
+        val updated = stateStabilizer.removeOneCopy(unit)
+        val meta = loadedMeta
+        if (updated != null && meta != null) {
+            lastState = updated
+            recomputeAndBind(updated, meta)
+        }
+    }
+
+    /** v3.4: 증강 탭 1탭 체크 칩 — 필수/핵심 증강을 눌러 ownedAugments 에 반영. */
+    private fun bindOwnedAugmentChips(state: DetectedGameState, top: ScoredComp?) {
+        val container = ownedAugmentContainer ?: return
+        container.removeAllViews()
+        val names = LinkedHashSet<String>()
+        top?.requiredAugmentNameKo?.takeIf { it.isNotBlank() }?.let { names.add(it) }
+        top?.recommendedAugmentsKo?.forEach { if (it.isNotBlank()) names.add(it) }
+        state.ownedAugments.forEach { names.add(it) }
+        if (names.isEmpty()) {
+            ownedAugmentScroll?.visibility = View.GONE
+            return
+        }
+        for (name in names) {
+            val owned = state.ownedAugments.any { BuildGuide.normalize(it) == BuildGuide.normalize(name) || it == name }
+            val isRequired = top?.requiredAugmentNameKo == name
+            val chip = TextView(this).apply {
+                text = (if (owned) "☑ " else "☐ ") + name + if (isRequired) " (필수)" else ""
+                textSize = 8.5f
+                setTextColor(getColor(if (owned) R.color.status_ok else R.color.text_secondary))
+                setBackgroundResource(R.drawable.bg_icon_button)
+                setPadding(dp(6), dp(2), dp(6), dp(2))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { marginEnd = dp(4) }
+                setOnClickListener { onToggleOwnedAugment(name) }
+            }
+            container.addView(chip)
+        }
+        ownedAugmentScroll?.visibility = View.VISIBLE
+    }
+
+    private fun onToggleOwnedAugment(name: String) {
+        stateStabilizer.toggleOwnedAugment(name)
+        val meta = loadedMeta ?: return
+        val base = stateStabilizer.currentState() ?: lastState ?: return
+        val updated = base.copy(ownedAugments = stateStabilizer.ownedAugments())
+        lastState = updated
+        recomputeAndBind(updated, meta)
+    }
+
     private fun bindCompRow(
         row: CompRowViews,
         comp: ScoredComp?,
         contest: ContestReport?,
         external: ExternalCompStat?,
         nextAction: String? = null,
+        craftableEquipLine: String? = null,
     ) {
         if (comp == null) {
             row.root.visibility = View.GONE
@@ -1176,10 +1510,13 @@ class OverlayService : Service() {
         row.tier.text = comp.tier?.uppercase(Locale.ROOT) ?: "-"
         row.tier.backgroundTintList = ColorStateList.valueOf(colorForTier(comp.tier))
         val scoreText = if (contest != null && contest.penalty > 0.0) {
-            val adjusted = comp.score - contest.penalty
-            getString(R.string.overlay_score_fmt, formatScore(adjusted)) + " (${formatFixed(-contest.penalty)})"
+            // v3.4: 실효 점수(필수 증강 페널티 반영) - 겹침 페널티
+            val adjusted = comp.effectiveScore - contest.penalty
+            val penNote = if (comp.augmentPenalty > 0.0) " 필수증강-${formatFixed(comp.augmentPenalty)}" else ""
+            getString(R.string.overlay_score_fmt, formatScore(adjusted)) + " (${formatFixed(-contest.penalty)}$penNote)"
         } else {
-            getString(R.string.overlay_score_fmt, formatScore(comp.score))
+            val penNote = if (comp.augmentPenalty > 0.0) " (필수증강 -${formatFixed(comp.augmentPenalty)})" else ""
+            getString(R.string.overlay_score_fmt, formatScore(comp.effectiveScore)) + penNote
         }
         row.score.text = scoreText
         row.name.text = comp.nameKo
@@ -1215,7 +1552,11 @@ class OverlayService : Service() {
                 missingParts.joinToString(getString(R.string.overlay_missing_separator))
         }
 
-        if (comp.craftableItemsKo.isNotEmpty()) {
+        // v3.4: 지금 조합 가능 → 누구에게 바로 끼우는지(최종 보유/홀더)까지 연결
+        if (!craftableEquipLine.isNullOrBlank()) {
+            row.craftable.visibility = View.VISIBLE
+            row.craftable.text = craftableEquipLine
+        } else if (comp.craftableItemsKo.isNotEmpty()) {
             row.craftable.visibility = View.VISIBLE
             row.craftable.text = getString(
                 R.string.overlay_craftable_fmt,
@@ -1223,6 +1564,27 @@ class OverlayService : Service() {
             )
         } else {
             row.craftable.visibility = View.GONE
+        }
+
+        // v3.4: 필수 증강 경고 / 핵심(추천) 증강 줄
+        val reqName = comp.requiredAugmentNameKo
+        when {
+            comp.missingRequiredAugment && !reqName.isNullOrBlank() -> {
+                row.augmentReq.visibility = View.VISIBLE
+                row.augmentReq.text = "⚠ 필수 증강 필요: $reqName (미보유 — 이 덱의 핵심 전제)"
+                row.augmentReq.setTextColor(getColor(R.color.status_warn))
+            }
+            !reqName.isNullOrBlank() && comp.requiredAugmentOwned -> {
+                row.augmentReq.visibility = View.VISIBLE
+                row.augmentReq.text = "✅ 필수 증강 보유: $reqName"
+                row.augmentReq.setTextColor(getColor(R.color.status_ok))
+            }
+            comp.recommendedAugmentsKo.isNotEmpty() -> {
+                row.augmentReq.visibility = View.VISIBLE
+                row.augmentReq.text = "핵심 증강: " + comp.recommendedAugmentsKo.take(3).joinToString(" · ")
+                row.augmentReq.setTextColor(getColor(R.color.text_muted))
+            }
+            else -> row.augmentReq.visibility = View.GONE
         }
 
         if (external != null) {
@@ -1404,6 +1766,7 @@ class OverlayService : Service() {
             specialView?.text = ""
             transitionView?.text = ""
             unlockBridgeView?.text = ""
+            tvBuildAugments?.text = ""
             tvBuildPosition?.text = ""
             positionGridContainer?.removeAllViews()
             noteView?.text = getString(R.string.build_source_note)
@@ -1419,6 +1782,22 @@ class OverlayService : Service() {
         } else {
             tvBuildPosition?.text = ""
             positionGridContainer?.removeAllViews()
+        }
+
+        // v3.4: 필수/핵심 증강 줄 (lolchess guideDeck data.augments 실데이터)
+        val reqName = top.requiredAugmentNameKo
+        tvBuildAugments?.text = when {
+            !reqName.isNullOrBlank() -> {
+                val ownedTxt = if (top.requiredAugmentOwned) "보유 ✅" else "미보유 ⚠ — 이 덱의 전제 조건"
+                tvBuildAugments?.setTextColor(getColor(if (top.requiredAugmentOwned) R.color.status_ok else R.color.status_warn))
+                "⚠ 필수 증강: $reqName ($ownedTxt)" +
+                    if (top.recommendedAugmentsKo.isNotEmpty()) "\n핵심 증강: " + top.recommendedAugmentsKo.take(3).joinToString(" · ") else ""
+            }
+            top.recommendedAugmentsKo.isNotEmpty() -> {
+                tvBuildAugments?.setTextColor(getColor(R.color.text_secondary))
+                "✨ 핵심 증강(필수 아님): " + top.recommendedAugmentsKo.take(3).joinToString(" · ")
+            }
+            else -> ""
         }
 
         // v3.1: ① 캐리별 핵심 템 & 초밥 조각 1·2·3순위
@@ -1596,6 +1975,14 @@ class OverlayService : Service() {
                 sb.append(p.alternatives.joinToString(", ") { "${it.nameKo}(${it.cost}코${if (it.owned) ", 보유" else ""})" })
                 sb.append("\n")
             }
+            // v3.4: 누가 어떤 템을 임시로 끼고 언제 누구에게 넘기는지
+            if (p.holderItemsKo.isNotEmpty()) {
+                val wearer = p.holder?.nameKo ?: p.targetNameKo
+                sb.append("  임시 착용: $wearer ← [${p.holderItemsKo.joinToString(" · ")}]\n")
+            }
+            if (p.timingDetailKo.isNotBlank()) {
+                sb.append("  넘길 타이밍: ${p.timingDetailKo}\n")
+            }
             sb.append("  타이밍: ${p.timingKo}\n")
             sb.append("  교체: ${p.swapKo}\n")
         }
@@ -1661,6 +2048,9 @@ class OverlayService : Service() {
             addSimpleText(pivotBox, getString(R.string.counter_no_pivots), getColor(R.color.text_muted), 9f)
             addSimpleText(hintBox, getString(R.string.counter_no_hints), getColor(R.color.text_muted), 9f)
             return
+        }
+        lastPivotAdvice?.linesKo?.forEach { line ->
+            addSimpleText(pivotBox, line, getColor(R.color.accent), 9f)
         }
         if (report.pivots.isEmpty()) {
             addSimpleText(pivotBox, getString(R.string.counter_no_pivots), getColor(R.color.text_muted), 9f)

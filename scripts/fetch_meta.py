@@ -58,6 +58,58 @@ except Exception:  # pragma: no cover - matcher.py 없이 단독 실행하는 �
 SCHEMA_VERSION = 1
 DEFAULT_SOURCE_URL = "https://lolchess.gg/meta"
 DEFAULT_OUTPUT = BASE_DIR / "meta_comps_cache.json"
+
+# v3.4: 롤체지지 /augments 실제 한국어 이름 매핑(key → name). 있으면 추천/필수 증강 이름에 쓴다.
+AUGMENT_NAMES_PATH = BASE_DIR.parent / "app" / "src" / "main" / "assets" / "augment_names_19_2.json"
+
+
+def _load_augment_names() -> dict[str, str]:
+    try:
+        doc = json.loads(AUGMENT_NAMES_PATH.read_text(encoding="utf-8"))
+        names = doc.get("names") if isinstance(doc, dict) else None
+        if isinstance(names, dict):
+            return {str(k): str(v) for k, v in names.items() if isinstance(k, str) and isinstance(v, str)}
+    except Exception:
+        pass
+    return {}
+
+
+AUGMENT_NAMES: dict[str, str] = _load_augment_names()
+
+
+def _required_augment(deck_name: str, aug_keys: list[str], aug_names: Mapping[str, str]) -> Optional[dict]:
+    """가이드 덱 이름 [증강명] · 전용(HeroAugment) · [상징] 근거가 있을 때만 필수 증강을 표시한다."""
+    name = (deck_name or "").strip()
+    m = re.match(r"^\[([^\]]+)\]\s*(.*)$", name)
+    if m:
+        bracket = m.group(1).strip()
+        if bracket == "상징":
+            cand = [k for k in aug_keys if ("Circlet" in k or "Crown" in k or "Emblem" in k)]
+            key = cand[0] if cand else (aug_keys[0] if aug_keys else None)
+            if key:
+                return {
+                    "key": key,
+                    "name_ko": aug_names.get(key, key),
+                    "kind": "emblem",
+                    "basis": 'lolchess guideDeck 이름 "[상징] …" + data.augments의 상징(머리띠/왕관) 증강',
+                }
+        elif aug_keys:
+            key = aug_keys[0]
+            return {
+                "key": key,
+                "name_ko": aug_names.get(key, bracket),
+                "kind": "hero",
+                "basis": f'lolchess guideDeck 이름 "[{bracket}] …" + data.augments[0] (전용 증강)',
+            }
+    if aug_keys and "HeroAugment" in aug_keys[0]:
+        key = aug_keys[0]
+        return {
+            "key": key,
+            "name_ko": aug_names.get(key, key),
+            "kind": "hero",
+            "basis": "lolchess data.augments[0] = 전용(Hero) 증강",
+        }
+    return None
 DEFAULT_TIMEOUT = 20.0
 MIN_COMPS_DEFAULT = 1
 
@@ -434,7 +486,10 @@ def _deck_to_comp(
         note_bits.append(f"원본 티어 표기 없음 → {TIER_FALLBACK}로 처리")
     note_bits.append("운영 성향은 3성 기물 여부로 추정")
 
-    return {
+    # v3.4: lolchess guideDeck data.augments (추천 증강 key + 한국어 이름 + 필수 증강 근거)
+    aug_keys = [str(x).strip() for x in (data.get("augments") or []) if isinstance(x, str) and x.strip()]
+    aug_ko = [AUGMENT_NAMES.get(k, k) for k in aug_keys]
+    out = {
         "id": comp_id,
         "name_ko": name,
         "name_en": " / ".join(core_units),
@@ -449,9 +504,15 @@ def _deck_to_comp(
         "components_hint": components_hint,
         "unit_items": unit_items,
         "unit_stars": unit_stars,
+        "augments": aug_keys,
+        "augments_ko": aug_ko,
         "notes_ko": " · ".join(note_bits),
         "source_id": str(deck.get("teamBuilderKey") or "") or None,
     }
+    req = _required_augment(name, aug_keys, AUGMENT_NAMES)
+    if req is not None:
+        out["required_augment"] = req
+    return out
 
 
 def _build_aliases(champions: Sequence[Any], items: Sequence[Any], comps: Sequence[Mapping[str, Any]]) -> dict:

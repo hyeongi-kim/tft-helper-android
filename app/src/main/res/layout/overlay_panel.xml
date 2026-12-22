@@ -56,7 +56,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:ellipsize="end"
-                android:maxWidth="120dp"
+                android:maxWidth="150dp"
                 android:singleLine="true"
                 android:text="@string/overlay_badge_label"
                 android:textColor="@color/text_secondary"
@@ -80,11 +80,24 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:ellipsize="end"
-            android:maxWidth="250dp"
+            android:maxWidth="284dp"
             android:singleLine="true"
             android:textColor="@color/accent"
             android:textSize="10sp"
             android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- v3.4: Line 3 초압축 요약 — 초밥 · 홀더 이행 · 지금 조합 가능 장착 · 해금 -->
+        <TextView
+            android:id="@+id/tvBadgeSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxWidth="284dp"
+            android:singleLine="true"
+            android:textColor="@color/text_muted"
+            android:textSize="9sp"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -343,6 +356,54 @@
                 android:textSize="9sp"
                 android:visibility="gone" />
 
+            <!-- v3.4: 임시 착용 / 넘길 타이밍 (홀더가 누구에게 어떤 템을 언제 넘기는지) -->
+            <TextView
+                android:id="@+id/tvTransitionCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="1.5dp"
+                android:paddingStart="6dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/text_primary"
+                android:textSize="9sp"
+                android:visibility="gone" />
+
+            <!-- v3.4: 보유/탭 기물 1탭 × 제거 칩 (장착템·복사 장수 추적) -->
+            <HorizontalScrollView
+                android:id="@+id/ownedChipScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/ownedChipContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- v3.4: 1루트 vs 2루트 — 킵(공통) · 틀 때 판매 후보 · IF 전환 조건 -->
+            <TextView
+                android:id="@+id/tvPivotRoute"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="1.5dp"
+                android:paddingStart="6dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/text_primary"
+                android:textSize="8.5sp"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/compContainer"
                 android:layout_width="match_parent"
@@ -378,6 +439,22 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="9sp" />
 
+            <!-- v3.4: 보유/선택 증강 1탭 체크 칩 (팝업 OCR 자동 기록과 함께 ownedAugments 에 반영) -->
+            <HorizontalScrollView
+                android:id="@+id/ownedAugmentScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/ownedAugmentContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
             <LinearLayout
                 android:id="@+id/augmentContainer"
                 android:layout_width="match_parent"
@@ -402,6 +479,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:visibility="gone">
+            <!-- v3.4: 필수/핵심 증강 (lolchess guideDeck data.augments 실데이터) -->
+            <TextView
+                android:id="@+id/tvBuildAugments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/status_warn"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/tvBuildItems"
                 android:layout_width="match_parent"

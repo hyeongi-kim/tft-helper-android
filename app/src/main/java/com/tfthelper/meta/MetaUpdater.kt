@@ -143,7 +143,11 @@ object MetaUpdater {
         val fetchedAtIso = isoUtc(nowMs)
         return try {
             val html = fetchHtml(SOURCE_URL, DEFAULT_TIMEOUT_MS)
-            val jsonText = buildMetaJsonFromHtml(html, fetchedAtIso)
+            val augNames = runCatching {
+                val txt = app.assets.open("augment_names_19_2.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+                parseAugmentNames(txt)
+            }.getOrDefault(emptyMap())
+            val jsonText = buildMetaJsonFromHtml(html, fetchedAtIso, augmentNames = augNames)
             val doc = JSONObject(jsonText)
             val validation = MetaMatcher.validateMetaJson(doc)
             if (!validation.ok) {
@@ -420,12 +424,65 @@ object MetaUpdater {
         val order: Int,
     )
 
+    /** v3.4: `augment_names_19_2.json` (key → 실제 한국어 이름) 파싱. */
+    fun parseAugmentNames(jsonText: String): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        val names = JSONObject(jsonText).optJSONObject("names") ?: return out
+        val keys = names.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val v = names.optString(k)
+            if (k.isNotBlank() && v.isNotBlank()) out[k] = v
+        }
+        return out
+    }
+
+    /** v3.4: 가이드 덱 이름 [증강명] · 전용(HeroAugment) · [상징] 근거로 필수 증강을 판별. */
+    private fun requiredAugment(deckName: String, augKeys: List<String>, augNames: Map<String, String>): JSONObject? {
+        val name = deckName.trim()
+        val m = Pattern.compile("^\\[([^\\]]+)\\]\\s*(.*)$").matcher(name)
+        if (m.find()) {
+            val bracket = m.group(1)?.trim() ?: ""
+            if (bracket == "상징") {
+                val key = augKeys.firstOrNull { it.contains("Circlet") || it.contains("Crown") || it.contains("Emblem") }
+                    ?: augKeys.firstOrNull()
+                if (key != null) {
+                    return JSONObject().apply {
+                        put("key", key)
+                        put("name_ko", augNames[key] ?: key)
+                        put("kind", "emblem")
+                        put("basis", "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강")
+                    }
+                }
+            } else if (augKeys.isNotEmpty()) {
+                val key = augKeys[0]
+                return JSONObject().apply {
+                    put("key", key)
+                    put("name_ko", augNames[key] ?: bracket)
+                    put("kind", "hero")
+                    put("basis", "lolchess guideDeck 이름 \"[$bracket] …\" + data.augments[0] (전용 증강)")
+                }
+            }
+        }
+        if (augKeys.isNotEmpty() && augKeys[0].contains("HeroAugment")) {
+            val key = augKeys[0]
+            return JSONObject().apply {
+                put("key", key)
+                put("name_ko", augNames[key] ?: key)
+                put("kind", "hero")
+                put("basis", "lolchess data.augments[0] = 전용(Hero) 증강")
+            }
+        }
+        return null
+    }
+
     private fun deckToComp(
         deck: JSONObject,
         index: Int,
         champByKey: Map<String, JSONObject>,
         itemByKey: Map<String, JSONObject>,
         seenIds: MutableSet<String>,
+        augmentNames: Map<String, String> = emptyMap(),
     ): JSONObject? {
         val data = deck.optJSONObject("data") ?: JSONObject()
         val slots = data.optJSONArray("slots") ?: JSONArray()
@@ -568,6 +625,18 @@ object MetaUpdater {
             }
             put("unit_items", unitItemsJson)
             put("unit_stars", unitStarsJson)
+            // v3.4: lolchess guideDeck data.augments (추천 증강 key + 한국어 이름 + 필수 증강 근거)
+            val augKeys = ArrayList<String>()
+            val augArr = data.optJSONArray("augments")
+            if (augArr != null) {
+                for (k in 0 until augArr.length()) {
+                    val a = augArr.opt(k) as? String ?: continue
+                    if (a.isNotBlank()) augKeys.add(a.trim())
+                }
+            }
+            put("augments", JSONArray(augKeys))
+            put("augments_ko", JSONArray(augKeys.map { augmentNames[it] ?: it }))
+            requiredAugment(name, augKeys, augmentNames)?.let { put("required_augment", it) }
             put("notes_ko", noteBits.joinToString(" · "))
             put("source_id", deck.strOrNull("teamBuilderKey")?.takeIf { it.isNotEmpty() } ?: JSONObject.NULL)
         }
@@ -631,12 +700,22 @@ object MetaUpdater {
     // -------------------------------------------------------------------------
 
     /** HTML → meta_comps_cache.json 과 같은 스키마의 JSON 문자열. 실패 시 [MetaUpdateException]. */
-    fun buildMetaJsonFromHtml(html: String, fetchedAtIso: String, sourceUrl: String = SOURCE_URL): String {
+    fun buildMetaJsonFromHtml(
+        html: String,
+        fetchedAtIso: String,
+        sourceUrl: String = SOURCE_URL,
+        augmentNames: Map<String, String> = emptyMap(),
+    ): String {
         val nextData = extractNextData(html)
-        return buildMetaJsonFromNextData(nextData, fetchedAtIso, sourceUrl)
+        return buildMetaJsonFromNextData(nextData, fetchedAtIso, sourceUrl, augmentNames)
     }
 
-    fun buildMetaJsonFromNextData(nextData: JSONObject, fetchedAtIso: String, sourceUrl: String = SOURCE_URL): String {
+    fun buildMetaJsonFromNextData(
+        nextData: JSONObject,
+        fetchedAtIso: String,
+        sourceUrl: String = SOURCE_URL,
+        augmentNames: Map<String, String> = emptyMap(),
+    ): String {
         val queries = extractQueries(nextData)
 
         val championData = queries["championRefs"] as? JSONObject
@@ -676,7 +755,7 @@ object MetaUpdater {
         val seenIds = HashSet<String>()
         for (index in 0 until guideDecks.length()) {
             val deck = guideDecks.optJSONObject(index) ?: continue
-            val comp = deckToComp(deck, index, champByKey, itemByKey, seenIds)
+            val comp = deckToComp(deck, index, champByKey, itemByKey, seenIds, augmentNames)
             if (comp != null) comps.add(comp)
         }
         if (comps.isEmpty()) {

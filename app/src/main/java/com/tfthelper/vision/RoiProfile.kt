@@ -74,6 +74,17 @@ object RoiNames {
     /** v3.2: 우하단 골드 동전 숫자 (65255/65261/65271 실스샷에서 보정). */
     const val GOLD_VALUE = "gold_value"
 
+    /** v3.4: 우측 기물 정보창의 장착 아이템 3칸 (65271/65273/65278 실스샷에서 실측). */
+    const val UNIT_EQUIPPED_SLOT1 = "unit_equipped_slot1"
+    const val UNIT_EQUIPPED_SLOT2 = "unit_equipped_slot2"
+    const val UNIT_EQUIPPED_SLOT3 = "unit_equipped_slot3"
+
+    /** v3.4: 증강 선택 후 단일 `증강` 팝업(65284) — 이미 고른 증강 자동 추적용. */
+    const val AUGMENT_PICK_POPUP = "augment_pick_popup"
+
+    /** v3.4: 하단 판매 안내 `N골드`(65278/65276 판매 모드) — 판매 감지 보조. */
+    const val SELL_GOLD_CUE = "gold_cue"
+
     /** v3: 피해량 창 헤더(왼쪽 = 상대 닉네임 / 오른쪽 = 유저 닉네임) — 실스샷 2장에서 추정한 OCR용 ROI. */
     const val DAMAGE_HEADER_LEFT = "damage_header_left"
     const val DAMAGE_HEADER_RIGHT = "damage_header_right"
@@ -99,6 +110,11 @@ object RoiNames {
         UNIT_INFO_PANEL,
         LEVEL_BADGE,
         GOLD_VALUE,
+        UNIT_EQUIPPED_SLOT1,
+        UNIT_EQUIPPED_SLOT2,
+        UNIT_EQUIPPED_SLOT3,
+        AUGMENT_PICK_POPUP,
+        SELL_GOLD_CUE,
     )
 }
 

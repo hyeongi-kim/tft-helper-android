@@ -462,6 +462,22 @@ class ItemPriorityAdvisor(
             "FryingPan" to "Frying Pan",
         )
 
+        /** v3.4: 완성 아이템 이름의 짧은 표기 — "쇼진의 창" → "쇼진", "구인수의 격노검" → "구인수". */
+        fun shortItemKo(nameKo: String): String {
+            val n = nameKo.trim()
+            if (n.isEmpty()) return n
+            val idx = n.indexOf("의 ")
+            if (idx >= 2) return n.substring(0, idx)
+            return when (n) {
+                "모렐로노미콘" -> "모렐로"
+                "라바돈의 죽음모자" -> "라바돈"
+                "스태틱의 단검" -> "스태틱"
+                "루난의 허리케인" -> "루난"
+                "콰드라타" -> "콰드"
+                else -> if (n.length > 4) n.take(4) else n
+            }
+        }
+
         /** 한 줄 힌트용 초약어(예: 여신의 눈물 → 여눈). */
         fun shortKo(componentNameKo: String): String = when (componentNameKo) {
             "여신의 눈물" -> "여눈"

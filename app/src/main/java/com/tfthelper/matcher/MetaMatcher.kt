@@ -57,6 +57,11 @@ object MetaMatcher {
     )
     const val UNKNOWN_TIER_FACTOR = 0.25
 
+    /** v3.4: 필수 증강이 있는데 아직 없을 때 점수 페널티(실효 점수에서 뺀다). */
+    const val MISSING_REQUIRED_AUGMENT_PENALTY = 12.0
+    /** v3.4: 필수 증강을 이미 보유/선택했을 때 보너스. */
+    const val OWNED_REQUIRED_AUGMENT_BONUS = 3.0
+
     val ARCHETYPE_LABELS_KO: Map<String, String> = mapOf(
         "slowroll" to "슬로우 롤",
         "fast8" to "패스트 8",
@@ -249,6 +254,14 @@ object MetaMatcher {
                     if (star > 0) unitStars[unit] = star
                 }
             }
+            // v3.4: lolchess guideDeck data.augments (추천 증강 key + 한국어 이름)
+            val augKeys = o.optJSONArray("augments")?.toStringList()?.filter { it.isNotBlank() } ?: emptyList()
+            val augKoRaw = o.optJSONArray("augments_ko")?.toStringList()?.filter { it.isNotBlank() } ?: emptyList()
+            val augKo = if (augKoRaw.isNotEmpty()) augKoRaw else augKeys
+            val reqObj = o.optJSONObject("required_augment")
+            val reqKey = reqObj?.optText("key")?.takeIf { it.isNotBlank() }
+            val reqName = reqObj?.optText("name_ko")?.takeIf { it.isNotBlank() } ?: reqKey
+            val reqBasis = reqObj?.optText("basis") ?: ""
             out.add(
                 CompDefinition(
                     id = o.optText("id") ?: "",
@@ -267,6 +280,11 @@ object MetaMatcher {
                     unitStars = unitStars,
                     notesKo = o.optText("notes_ko") ?: "",
                     sourceId = o.optText("source_id"),
+                    augmentKeys = augKeys,
+                    recommendedAugmentsKo = augKo,
+                    requiredAugmentKey = reqKey,
+                    requiredAugmentNameKo = reqName,
+                    requiredAugmentBasisKo = reqBasis,
                 )
             )
         }
@@ -671,6 +689,7 @@ object MetaMatcher {
         weights: Map<String, Double>,
         koUnit: Map<String, String>,
         koItem: Map<String, String>,
+        ownedAugmentsNorm: Set<String>,
     ): ScoredComp {
         val coreUnits = comp.coreUnits
         val allUnits = comp.allUnits
@@ -701,6 +720,19 @@ object MetaMatcher {
         val stageScore = roundTo(weights.getValue("stage_fit") * sf, 2)
 
         val total = roundTo(unitScore + itemScore + metaScore + stageScore, 2)
+
+        // v3.4: 필수 증강(전용/상징 덱) 미보유 페널티 · 보유 보너스
+        val reqKey = comp.requiredAugmentKey
+        val reqName = comp.requiredAugmentNameKo
+        val hasRequired = !reqKey.isNullOrBlank() || !reqName.isNullOrBlank()
+        val reqOwned = if (!hasRequired) true else {
+            val reqNormName = normalizeName(reqName)
+            val reqNormKey = normalizeName(reqKey)
+            ownedAugmentsNorm.any { it.isNotEmpty() && (it == reqNormName || it == reqNormKey) }
+        }
+        val missingReq = hasRequired && !reqOwned
+        val penalty = if (missingReq) roundTo(MISSING_REQUIRED_AUGMENT_PENALTY, 2) else 0.0
+        val bonus = if (hasRequired && reqOwned) roundTo(OWNED_REQUIRED_AUGMENT_BONUS, 2) else 0.0
         val craftable = craftableItems(comp, neededItems, componentCounts)
 
         val matchedUnits = matchedCore + matchedFlex
@@ -742,6 +774,12 @@ object MetaMatcher {
             coreItemsKo = coreItems.map { koItem[it] ?: it },
             notesKo = comp.notesKo,
             sourceId = comp.sourceId,
+            requiredAugmentNameKo = if (hasRequired) reqName else null,
+            requiredAugmentOwned = reqOwned,
+            missingRequiredAugment = missingReq,
+            augmentPenalty = penalty,
+            augmentBonus = bonus,
+            recommendedAugmentsKo = comp.recommendedAugmentsKo,
         )
         val reason = buildReasonKo(comp, rec, phase, stageLabel, koUnit, koItem)
         val pivot = buildPivotHintKo(comp, rec, koUnit)
@@ -820,6 +858,8 @@ object MetaMatcher {
 
         val unitsSet = unitsList.toSet()
         val itemsSet = itemsList.toSet()
+        // v3.4: 보유/선택 증강 정규화 집합 (증강 이름·key 모두 허용)
+        val ownedAugmentsNorm = state.ownedAugments.map { normalizeName(it) }.filter { it.isNotEmpty() }.toSet()
         val componentCounts = HashMap<String, Int>()
         for (c in compsList) {
             val key = normalizeName(c)
@@ -842,10 +882,12 @@ object MetaMatcher {
                 weights = w,
                 koUnit = koUnit,
                 koItem = koItem,
+                ownedAugmentsNorm = ownedAugmentsNorm,
             )
         }
+        // v3.4: 필수 증강 미보유 덱은 페널티를 반영한 실효 점수(effectiveScore)로 정렬한다.
         scored = scored.sortedWith(
-            compareBy<ScoredComp> { -it.score }
+            compareBy<ScoredComp> { -it.effectiveScore }
                 .thenBy { -it.unitScore }
                 .thenBy { -it.itemScore }
                 .thenBy { -it.metaScore }

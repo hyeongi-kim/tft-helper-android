@@ -504,6 +504,83 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         return ItemBenchScanResult(slots, matches)
     }
 
+    // ------------------------------------------------------------------ v3.4 장착 아이템 3칸
+
+    /**
+     * v3.4: 우측 기물 정보창의 장착 슬롯 **1칸** 판독.
+     *
+     * 실기기 65278/65271/65273 의 빈 슬롯은 완전히 평평한 어두운 사각형(max RGB ≤ 31)이라
+     * [looksLikeEquippedIcon] 밝기/채도 게이트에서 먼저 걸러 **빈 슬롯 오탐 0** 을 보장한다.
+     * 아이콘이 있을 때만 템플릿 매칭(item/component)을 하고, `score ≥ 0.80` + 마진 통과분만 채택한다.
+     */
+    fun scanEquippedSlot(roi: RgbImage): IconMatch? {
+        val bounds = equippedIconBounds(roi) ?: return null
+        val crop = roi.crop(bounds[0], bounds[1], bounds[2], bounds[3])
+        val m = matcher.matchItem(crop) ?: return null
+        if (!m.accepted) return null
+        if (m.score < EQUIPPED_MIN_SCORE) return null
+        if (m.kind != IconKind.ITEM && m.kind != IconKind.COMPONENT) return null
+        return m
+    }
+
+    /**
+     * v3.4: 장착 슬롯 크롭에서 아이콘이 차지하는 **정사각형 영역**을 찾는다. (없으면 null = 빈 슬롯)
+     *
+     * 실기기 65278/65271/65273 빈 슬롯은 완전히 평평한 어두운 사각형(max RGB≤57 — 아래 통계 아이콘
+     * 경계 제외)이라 [EQUIPPED_BRIGHT_MIN] 게이트에서 즉시 걸러진다.
+     * 65299 올라프처럼 장착 아이템이 있으면 밝은 픽셀(max≥70)의 경계 상자를 정사각형으로 넓혀
+     * 아이콘만 정확히 잘라 템플릿과 비교한다(패널 높이 차이로 슬롯 y 가 달라도 동작).
+     */
+    fun equippedIconBounds(roi: RgbImage): IntArray? {
+        val w = roi.width
+        val h = roi.height
+        val n = w * h
+        if (w < 8 || h < 8 || n == 0) return null
+        var minX = w
+        var minY = h
+        var maxX = -1
+        var maxY = -1
+        var bright = 0
+        for (y in 0 until h) {
+            val base = y * w
+            for (x in 0 until w) {
+                val p = roi.pixels[base + x]
+                val r = (p shr 16) and 0xFF
+                val g = (p shr 8) and 0xFF
+                val b = p and 0xFF
+                if (maxOf(r, g, b) >= EQUIPPED_BRIGHT_MIN) {
+                    bright++
+                    if (x < minX) minX = x
+                    if (x > maxX) maxX = x
+                    if (y < minY) minY = y
+                    if (y > maxY) maxY = y
+                }
+            }
+        }
+        if (maxX < minX || maxY < minY) return null
+        if (bright.toFloat() / n < EQUIPPED_MIN_BRIGHT_FRACTION) return null
+        val bw = maxX - minX + 1
+        val bh = maxY - minY + 1
+        val side = maxOf(bw, bh) + EQUIPPED_CROP_PAD
+        val cx = (minX + maxX) / 2
+        val cy = (minY + maxY) / 2
+        var x1 = cx - side / 2
+        var y1 = cy - side / 2
+        if (x1 < 0) x1 = 0
+        if (y1 < 0) y1 = 0
+        var x2 = x1 + side
+        var y2 = y1 + side
+        if (x2 > w) { x2 = w; x1 = maxOf(0, w - side) }
+        if (y2 > h) { y2 = h; y1 = maxOf(0, h - side) }
+        val cw = x2 - x1
+        val ch = y2 - y1
+        if (cw < 8 || ch < 8) return null
+        return intArrayOf(x1, y1, cw, ch)
+    }
+
+    /** v3.4: 장착 슬롯 크롭에 아이콘이 보이는지(빈 어두운 슬롯 거르기). */
+    fun looksLikeEquippedIcon(roi: RgbImage): Boolean = equippedIconBounds(roi) != null
+
     // ------------------------------------------------------------------ 도우미
 
     private fun addDedup(list: ArrayList<PixelBox>, box: PixelBox) {
@@ -563,6 +640,15 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         const val HEADER_MASK_FRAC = 0.125f
         /** v3.2: 이 배율 미만이면 모달에 가려 어두워진 패널로 보고 내용 임계값을 낮춘다. */
         const val DIM_SCALE_THRESHOLD = 0.90f
+
+        /** v3.4: 장착 슬롯 아이템 채택 최소 코사인 유사도(빈 슬롯/오탐 방지). */
+        const val EQUIPPED_MIN_SCORE = 0.80f
+        /** v3.4: 장착 아이콘 픽셀 기준 — 빈 슬롯(최대 57) 제외, 실제 아이콘(150+)만. */
+        const val EQUIPPED_BRIGHT_MIN = 70
+        /** v3.4: 아이콘 밝은 픽셀 최소 비율(빈 슬롯/노이즈 차단). */
+        const val EQUIPPED_MIN_BRIGHT_FRACTION = 0.15f
+        /** v3.4: 아이콘 경계 상자에 더하는 정사각형 여백(px). */
+        const val EQUIPPED_CROP_PAD = 4
 
         /** 챔피언 초상화 세로 변형(시작 비율, 높이 비율) — `build_icon_templates.py` 의 CHAMPION_VARIANTS 와 동일 순서. */
         val CHAMPION_VARIANTS: List<VariantSpec> = listOf(

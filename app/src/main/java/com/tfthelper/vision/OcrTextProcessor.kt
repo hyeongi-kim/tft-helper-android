@@ -23,7 +23,8 @@ import java.util.concurrent.TimeUnit
  */
 object OcrTextParser {
 
-    private val STAGE_RE = Regex("(?<![0-9])([1-7])\\s*[-–—~]\\s*([1-7])(?![0-9])")
+    // v3.4: 65313 실스샷 `1-10` 처럼 두 자리 라운드(10)도 읽는다 (9-9 같은 잘못된 값은 여전히 제외)
+    private val STAGE_RE = Regex("(?<![0-9])([1-7])\\s*[-–—~]\\s*(10|[1-9])(?![0-9])")
     private val LEVEL_RE = Regex("(?:Lv\\.?|LV\\.?|레벨)\\s*([1-9]|10)")
     private val NUMBER_RE = Regex("([0-9]{1,3}(?:,[0-9]{3})*|[0-9]{1,3})")
     private val COUNT_RE = Regex("([0-9]{1,2})\\s*/?\\s*([0-9]{1,2})?")
@@ -197,6 +198,8 @@ object OcrTextParser {
         for (l in lines) {
             val t = l.text.trim()
             if (t.isEmpty()) continue
+            // v3.4: 오버레이 자기 글자(추천·증강·빌드업·우회·카운터·체크리스트·TFT 메타) 차단
+            if (OwnUiTextGuard.isOwnUiText(t)) continue
             val cx = l.centerX.coerceIn(0, cropWidth - 1)
             val col = (cx * 3 / cropWidth).coerceIn(0, 2)
             cols[col].add(l)
@@ -231,6 +234,72 @@ object OcrTextParser {
         // 제목이 하나도 없으면 이 크롭은 증강 모달이 아니다
         if (out.none { it.readable }) return emptyList()
         return out
+    }
+
+    /**
+     * v3.4: 증강 선택 후 단일 `증강` 팝업(65284)의 OCR 줄에서 **이미 고른 증강 제목**을 읽는다.
+     *  - 헤더 `증강` 줄이 반드시 있어야 한다(팝업 확인).
+     *  - 나머지 줄 중 DB 매칭되는 제목이 있으면 그 표시 이름, 없으면 2~16자 제목 원문을 그대로 반환.
+     *  - 우리 오버레이 UI 문구(추천·빌드업·체크리스트 등)는 제외한다.
+     */
+    fun parseChosenAugment(lines: List<String>, matcher: (String) -> String?): String? {
+        val headerIdx = lines.indexOfFirst { normalize(it) == "증강" }
+        if (headerIdx < 0) return null
+        val candidates = lines.filterIndexed { i, _ -> i != headerIdx }.map { it.trim() }.filter { it.isNotEmpty() }
+        for (t in candidates) {
+            if (OwnUiTextGuard.isOwnUiTitle(t)) continue
+            matcher(t)?.takeIf { it.isNotBlank() }?.let { return it }
+        }
+        return candidates.firstOrNull { t ->
+            val n = normalize(t)
+            n.length in 2..16 && !OwnUiTextGuard.isOwnUiTitle(t) && !isFooterLine(t)
+        }
+    }
+
+    /**
+     * v3.4: 하단 판매 안내 `N골드` OCR 줄에서 판매가 N 을 읽는다.
+     * 일반 화면의 `경험치 구매 4` 처럼 '골드' 글자가 없는 줄은 무시한다.
+     */
+    fun parseSellGold(lines: List<String>): Int? {
+        val re = Regex("([0-9]{1,2})\\s*골드")
+        for (line in lines) {
+            if (!line.contains("골드")) continue
+            val m = re.find(line) ?: continue
+            val v = m.groupValues[1].toIntOrNull() ?: continue
+            if (v in 1..99) return v
+        }
+        return null
+    }
+
+    /**
+     * v3.4: 상점 이름 스트립의 **위치 있는 OCR 줄**을 5칸(슬롯 0..4)으로 나눠 이름을 읽는다.
+     * 상점 카드 5장은 스트립 폭을 5등분한 위치에 있으므로 줄 중심 x 로 슬롯을 정한다.
+     * 한 줄에 여러 이름이 붙어 읽히는 경우도 공백 토큰 1~3개 묶음으로 찾아 같은 슬롯에 둔다.
+     */
+    fun parseShopSlots(
+        boxes: List<PositionedLine>,
+        cropWidth: Int,
+        nameIndex: List<Pair<String, String>>,
+    ): List<String?> {
+        if (cropWidth <= 0 || nameIndex.isEmpty()) return emptyList()
+        val slots = arrayOfNulls<String>(5)
+        var found = 0
+        for (b in boxes) {
+            val t = b.text.trim()
+            if (t.isEmpty()) continue
+            // boundingBox 가 없어 0,0,0,0 으로 들어온 줄은 슬롯을 잘못 배정하므로 버린다
+            if (b.right <= b.left || b.bottom <= b.top) continue
+            if (OwnUiTextGuard.isOwnUiText(t)) continue
+            val names = parseStrictNameOffers(listOf(t), nameIndex)
+            if (names.isEmpty()) continue
+            val cx = b.centerX.coerceIn(0, cropWidth - 1)
+            val col = (cx * 5 / cropWidth).coerceIn(0, 4)
+            if (slots[col] == null) {
+                slots[col] = names.first()
+                found++
+            }
+        }
+        return if (found == 0) emptyList() else slots.toList()
     }
 
     private fun isFooterLine(text: String): Boolean {
@@ -575,6 +644,29 @@ class KoreanMlKitOcrHooks(
         val c = itemCatalogProvider() ?: return emptyList()
         return c.components.map { com.tfthelper.item.ItemCatalog.normalize(it.nameKo) to it.nameKo }
             .filter { it.first.isNotEmpty() }
+    }
+
+    /** v3.4: 증강 선택 후 단일 `증강` 팝업(65284)에서 이미 고른 증강 제목. */
+    override fun readChosenAugment(crop: Bitmap): String? {
+        val res = recognizeUpscaled(crop, STRIP_MIN_WIDTH)
+        if (res.lines.isEmpty()) return null
+        return OcrTextParser.parseChosenAugment(res.lines) { raw -> augmentMatcher(raw) }
+    }
+
+    /** v3.4: 상점 5칸 이름 스트립을 위치별 5칸으로 읽는다. */
+    override fun readShopSlots(crop: Bitmap): List<String?> {
+        val idx = championDisplayIndex()
+        if (idx.isEmpty()) return emptyList()
+        val res = recognizeUpscaled(crop, STRIP_MIN_WIDTH)
+        if (res.boxes.isEmpty()) return emptyList()
+        val lines = res.boxes.map { OcrTextParser.PositionedLine(it.text, it.left, it.top, it.right, it.bottom) }
+        return OcrTextParser.parseShopSlots(lines, res.width, idx)
+    }
+
+    /** v3.4: 하단 판매 안내 `N골드`. */
+    override fun readSellGold(crop: Bitmap): Int? {
+        val lines = recognizeUpscaled(crop, BADGE_MIN_WIDTH).lines
+        return OcrTextParser.parseSellGold(lines)
     }
 
     /** v3: 피해량 창 헤더(닉네임 등) 한 줄 텍스트. 줄들을 공백으로 이어 돌려준다. */

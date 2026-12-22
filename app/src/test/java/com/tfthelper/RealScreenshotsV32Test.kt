@@ -108,7 +108,8 @@ class RealScreenshotsV32Test {
         assertEquals(listOf(0.335f, 0.32f, 0.995f, 0.362f), box(RoiNames.SHOP_CARDS))
         assertEquals(listOf(0.845f, 0.185f, 0.995f, 0.225f), box(RoiNames.UNIT_INFO_PANEL))
         assertEquals(listOf(0.11f, 0.9f, 0.145f, 0.97f), box(RoiNames.LEVEL_BADGE))
-        assertEquals(listOf(0.93f, 0.875f, 0.985f, 0.95f), box(RoiNames.GOLD_VALUE))
+        // v3.4: 우하단 골드 숫자만 남기도록 재보정(왼쪽 동전 주머니 아이콘 제외 — 65291 7→97 오독 수정)
+        assertEquals(listOf(0.9493f, 0.874f, 0.977f, 0.916f), box(RoiNames.GOLD_VALUE))
         // 새 ROI 들은 모두 verified 목록에 포함
         for (n in listOf(RoiNames.SHOP_CARDS, RoiNames.UNIT_INFO_PANEL, RoiNames.LEVEL_BADGE, RoiNames.GOLD_VALUE)) {
             assertTrue(n, roiProfile.verifiedNames.contains(n))

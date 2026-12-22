@@ -50,4 +50,11 @@ object VisionGates {
     /** 우측 기물 정보창 이름 스트립(어두운 패널 + 흰 이름 글자)인지. */
     fun looksLikeUnitInfoStrip(roi: RgbImage): Boolean =
         darkFraction(roi) >= 0.70f && brightFraction(roi) >= 0.015f
+
+    /**
+     * v3.4: 증강 선택 후 단일 `증강` 팝업(65284) 영역인지.
+     * 실측(65284 vs 65280/65291): 어둡고(max<45) 비율 0.838 vs 0.303/0.029, max<90 비율 0.915 vs 0.557/0.698.
+     */
+    fun looksLikeChosenAugmentPopup(roi: RgbImage): Boolean =
+        darkFraction(roi, 45) >= 0.70f && darkFraction(roi, 90) >= 0.80f && brightFraction(roi, 140) >= 0.002f
 }

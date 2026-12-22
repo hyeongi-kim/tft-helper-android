@@ -436,12 +436,23 @@ class V2LogicTest {
         val scenarios = DemoFrameAnalyzer.DEFAULT_SCENARIOS
         assertTrue(scenarios.size >= 5)
         for (i in 0 until 5) {
-            val res = MetaMatcher.recommend(scenarios[i].state.toPlayerState(), cacheDoc, topN = 3)
+            // v3.4: 필수 증강 미보유 페널티로 '순위'는 달라질 수 있으므로, 원점수·티어 골든은
+            //      전체 덱(topN=null)에서 이름으로 찾아 그대로 검증한다.
+            val res = MetaMatcher.recommend(scenarios[i].state.toPlayerState(), cacheDoc, topN = null)
             for (j in 0 until 3) {
-                val rec = res.recommendations[j]
-                assertEquals("시나리오 ${i + 1} #${j + 1} 이름", expected[i][j].first, rec.nameKo)
-                assertEquals("시나리오 ${i + 1} #${j + 1} 점수", expected[i][j].second, rec.score, 0.0001)
-                assertEquals("시나리오 ${i + 1} #${j + 1} 티어", expected[i][j].third, rec.tier)
+                val (name, score, tier) = expected[i][j]
+                val rec = res.recommendations.firstOrNull { it.nameKo == name }
+                assertNotNull("시나리오 ${i + 1}: $name 없음", rec)
+                assertEquals("시나리오 ${i + 1} $name 원점수", score, rec!!.score, 0.0001)
+                assertEquals("시나리오 ${i + 1} $name 티어", tier, rec.tier)
+            }
+            // v3.4 정렬은 실효 점수(effectiveScore = 원점수 - 필수증강 페널티 + 보너스) 내림차순
+            val ranked = res.recommendations.take(3)
+            for (k in 0 until ranked.size - 1) {
+                assertTrue(
+                    "시나리오 ${i + 1} 실효점수 정렬",
+                    ranked[k].effectiveScore >= ranked[k + 1].effectiveScore - 1e-9,
+                )
             }
         }
     }

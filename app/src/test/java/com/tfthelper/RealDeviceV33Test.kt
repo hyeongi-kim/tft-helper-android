@@ -444,13 +444,13 @@ class RealDeviceV33Test {
         val unlock = UnlockBridgeAdvisor(guide).build(kiana, PlayerState(units = listOf("Qiyana", "Ekko")), emptyList(), null)
         val checklist = UnitChecklistAdvisor(guide).build(kiana, PlayerState(units = listOf("Qiyana", "Ekko"), stage = "1-5", level = 4), transition, unlock, itemReport)
 
-        // 기본(준비/전투): 🎯 노릴 기물: … | 초밥: …
+        // 기본(준비/전투): v3.4 Line 2 = 순수 🎯 노릴 기물 (초밥은 Line 3 로 분리 — MiniHudFormatter)
         val pill = PillActionFormatter.compose(state, null, null, null, null, "초밥: 지팡이×3 > 허리띠×3 | 템홀더: 럭스 → 이블린", checklist.pillLineKo)
         assertNotNull(pill)
         assertTrue(pill!!, pill.startsWith("🎯 노릴 기물: "))
         assertTrue(pill, pill.length <= 30)
         assertFalse("단어 중간 잘림 없음: $pill", pill.contains("...") || pill.endsWith("…"))
-        assertTrue(pill, pill.contains("초밥:"))
+        assertFalse("v3.4: 초밥은 3번째 줄로 이동: $pill", pill.contains("초밥"))
 
         // 증강 모달 → 화면 위치 슬롯(#3)과 리롤 안내
         val plan = augmentAdvisor.planSlotsDetailed(slots65280Full(), "slowroll", "1-5", fallbackContext = fallbackContext(kiana))

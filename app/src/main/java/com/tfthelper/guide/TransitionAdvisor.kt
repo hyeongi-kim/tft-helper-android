@@ -40,6 +40,16 @@ data class TransitionPlan(
     val timingKo: String,
     val swapKo: String,
     val headlineKo: String,
+    /** v3.4: 홀더가 임시로 착용할 아이템(우선순위: 지금 조합 가능 → 보유 → 나머지 목표템, 최대 3개). */
+    val holderItemsKo: List<String> = emptyList(),
+    /** v3.4: 컴팩트 줄에 쓸 1순위 아이템 이름(가능하면 지금 조합 가능/보유). */
+    val holderTopItemKo: String? = null,
+    /** v3.4: 짧은 타이밍 표기 — "4-2(Lv.8)" / "3-2(Lv.6)" / "3-1(Lv.5)". */
+    val timingShortKo: String = "",
+    /** v3.4: 타이밍 스테이지 — "4-2". */
+    val timingStageKo: String = "",
+    /** v3.4: 펼친 카드용 타이밍 문장 — "4-2 / Lv.8 롤다운에서 룰루 확보 즉시 판매 후 이관". */
+    val timingDetailKo: String = "",
 )
 
 data class TransitionReport(
@@ -91,7 +101,7 @@ class TransitionAdvisor(private val guide: BuildGuide) {
         if (targets.isEmpty()) report.carries.take(1).forEach { targets.add(it) }
 
         val plans = targets.map { group ->
-            buildPlan(group, compUnits, boardUnits, boardTraits, compTraits, archetypeKey)
+            buildPlan(group, compUnits, boardUnits, boardTraits, compTraits, archetypeKey, report)
         }
         return TransitionReport(plans, DISCLAIMER_KO)
     }
@@ -103,6 +113,7 @@ class TransitionAdvisor(private val guide: BuildGuide) {
         boardTraits: Set<String>,
         compTraits: Set<String>,
         archetypeKey: String,
+        report: ItemPriorityReport? = null,
     ): TransitionPlan {
         val targetChamp = guide.champion(group.unitKey)
         val targetName = targetChamp?.nameKo ?: group.unitNameKo
@@ -133,6 +144,18 @@ class TransitionAdvisor(private val guide: BuildGuide) {
         }
 
         val timing = timingKo(archetypeKey, group.archetype, group.role)
+        // v3.4: 홀더 임시 착용 아이템 — 지금 조합 가능한 목표템 → 보유 → 나머지 순
+        val groupTargets = report?.targets.orEmpty()
+            .filter { it.unitKey == group.unitKey }
+            .sortedBy { it.slotIndex }
+        val orderedItems = ArrayList<String>()
+        groupTargets.filter { it.craftableNow }.forEach { orderedItems.add(it.nameKo) }
+        groupTargets.filter { it.held }.forEach { orderedItems.add(it.nameKo) }
+        groupTargets.filter { !it.held && !it.craftableNow }.forEach { orderedItems.add(it.nameKo) }
+        if (orderedItems.isEmpty()) orderedItems.addAll(group.itemNamesKo)
+        val holderItems = orderedItems.distinct().take(3)
+        val holderTopItem = holderItems.firstOrNull()
+        val (timingShort, timingStage, timingDetail) = timingCompact(archetypeKey, targetName)
         val swap = when {
             targetOwned -> "이미 보드에 있음 — 바로 ${targetName}에게 템을 몰아주면 됩니다."
             holder == null -> "후보 홀더 없음 — 리롤/상점에서 ${group.archetype.labelKo} 1~3코 기물을 확보하세요."
@@ -161,7 +184,44 @@ class TransitionAdvisor(private val guide: BuildGuide) {
             timingKo = timing,
             swapKo = swap,
             headlineKo = headline,
+            holderItemsKo = holderItems,
+            holderTopItemKo = holderTopItem,
+            timingShortKo = timingShort,
+            timingStageKo = timingStage,
+            timingDetailKo = timingDetail,
         )
+    }
+
+    /**
+     * v3.4: 아키타입별 실제 레벨 플랜(build_guides_19_2.json level_plans) 기준 타이밍.
+     *  - slowroll : 3-2 / Lv.6 리롤 구간
+     *  - hyperroll: 3-1 / Lv.5 저코 리롤 구간
+     *  - fast8    : 4-2 / Lv.8 롤다운 (5코스트 캐리는 5-3 / Lv.9 레전드리 구간까지)
+     *  - standard : 4-2 / Lv.8
+     */
+    private fun timingCompact(archetypeKey: String, targetName: String): Triple<String, String, String> {
+        val stage: String
+        val lv: Int
+        val detail: String
+        when (archetypeKey) {
+            "slowroll" -> {
+                stage = "3-2"; lv = 6
+                detail = "3-2 / Lv.6 리롤 중 ${targetName} 확보 즉시 판매 후 이관"
+            }
+            "hyperroll" -> {
+                stage = "3-1"; lv = 5
+                detail = "3-1 / Lv.5 저코 리롤 중 ${targetName} 3성 완성 즉시 판매 후 이관"
+            }
+            "fast8" -> {
+                stage = "4-2"; lv = 8
+                detail = "4-2 / Lv.8 롤다운에서 ${targetName} 확보 즉시 판매 후 이관"
+            }
+            else -> {
+                stage = "4-2"; lv = 8
+                detail = "4-2 / Lv.8에서 ${targetName} 확보 즉시 판매 후 이관"
+            }
+        }
+        return Triple("$stage(Lv.$lv)", stage, detail)
     }
 
     private fun rankHolders(

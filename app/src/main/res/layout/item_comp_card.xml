@@ -103,6 +103,18 @@
         android:textSize="8sp"
         android:visibility="gone" />
 
+    <!-- v3.4: 필수 증강 경고(⚠ 필수 증강 필요: …) / 핵심(추천) 증강 줄 -->
+    <TextView
+        android:id="@+id/tvAugmentReq"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:ellipsize="end"
+        android:lineSpacingExtra="1dp"
+        android:maxLines="2"
+        android:textSize="8.5sp"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/tvNextAction"
         android:layout_width="match_parent"

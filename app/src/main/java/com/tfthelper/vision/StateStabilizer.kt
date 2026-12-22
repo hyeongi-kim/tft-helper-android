@@ -1,7 +1,9 @@
 package com.tfthelper.vision
 
+import com.tfthelper.shop.ShopPurchaseTracker
+
 /**
- * v3.2: 프레임 간 상태 안정화기(스티키 상태 + 모달 TTL).
+ * v3.2 → v3.4: 프레임 간 상태 안정화기(스티키 상태 + 모달 TTL + 보유/장착/증강 추적).
  *
  * 왜 필요한가
  *  - v3.1 은 매 프레임 [MlKitFrameAnalyzer] 가 새로 만든 [DetectedGameState] 로 통째로 교체했다.
@@ -14,14 +16,40 @@ package com.tfthelper.vision
  *    모달이 닫힌 뒤에는 스스로 사라진다(한두 프레임 OCR 실패로 깜빡이지 않을 만큼의 여유).
  *  - 기물 정보창에서 탭해 읽은 기물([DetectedGameState.unitInfoName])은 **누적(sticky)** 되어
  *    대기석/보드 보유 목록 `units` 에 더해진다.
+ *
+ * v3.4 추가
+ *  - **골드 오독 보정**([GoldMisreadGuard]): 7 → 97 같은 '9 접두' 불가능 점프를 직전 값으로 되돌린다.
+ *  - **보유 장수/성급**([ownedCountsByUnit]): 정보창 탭은 idempotent(`max(count,1)` — 같은 정보창을
+ *    10프레임 봐도 1장), 상점 빈 칸 구매(±1골드 일치)만 +1, 판매/수동 × 는 -1.
+ *  - **장착 아이템 3칸**([equippedItemsByUnit]): 기물 정보창에서 읽은 기물별 장착 아이템을 (기물, 슬롯)
+ *    단위로 저장하고 `items` 에 합쳐 [com.tfthelper.item.ItemPriorityAdvisor] 가 이미 끼운 템을 차감하게 한다.
+ *  - **선택 증강**([ownedAugments]): 단일 `증강` 팝업 OCR + 사용자 1탭 체크로 누적, 필수 증강 판정에 쓴다.
+ *  - 새 판([reset])·스테이지 하락·명시적 제거에서 모두 초기화.
  */
 class StateStabilizer(
     private val modalHoldMs: Long = DEFAULT_MODAL_HOLD_MS,
+    /** 한글 기물 이름 → 코스트(골드 구매 ±1 판정용). 기본 0 = 판정 불가(보수적으로 구매 미기록). */
+    private val costLookup: (String) -> Int = { 0 },
 ) {
     private var merged: DetectedGameState? = null
 
-    /** 탭해서 읽은 기물(등록 순서 유지, 중복 없음). */
-    private val tapped = LinkedHashSet<String>()
+    /** 탭/구매로 확보한 기물(등록 순서 유지, 중복 없음). */
+    private val owned = LinkedHashSet<String>()
+
+    /** 기물별 보유 장수(한글 이름 → 장수). */
+    private val counts = LinkedHashMap<String, Int>()
+
+    /** 기물별 장착 아이템 3칸 (기물 이름 → [slot1, slot2, slot3], 빈 칸 null). */
+    private val equipped = LinkedHashMap<String, Array<String?>>()
+
+    /** 이미 선택/보유한 증강 이름(한글 표시명). */
+    private val augments = LinkedHashSet<String>()
+
+    /** 직전 프레임의 벤치 아이템(장착 아이템과 섞이지 않게 따로 보관). */
+    private var lastBenchItems: List<String> = emptyList()
+
+    /** v3.4: 상점 빈 칸 구매 + 판매 감지 */
+    private val shopTracker = ShopPurchaseTracker()
 
     private val modalSeenAt = HashMap<String, Long>()
     private val modalValues = HashMap<String, List<String>>()
@@ -29,14 +57,99 @@ class StateStabilizer(
     @Synchronized
     fun reset() {
         merged = null
-        tapped.clear()
+        owned.clear()
+        counts.clear()
+        equipped.clear()
+        augments.clear()
+        lastBenchItems = emptyList()
+        shopTracker.reset()
         modalSeenAt.clear()
         modalValues.clear()
     }
 
-    /** v3.2: 현재까지 누적된 탭 기물 목록(테스트/디버그용). */
+    /** v3.2: 현재까지 누적된 탭/구매 기물 목록(테스트/디버그용). */
     @Synchronized
-    fun tappedUnits(): List<String> = tapped.toList()
+    fun tappedUnits(): List<String> = owned.toList()
+
+    @Synchronized
+    fun ownedCounts(): Map<String, Int> = LinkedHashMap(counts)
+
+    /** v3.4: 기물별 장착 아이템(빈 슬롯 제외). */
+    @Synchronized
+    fun equippedItemsByUnit(): Map<String, List<String>> =
+        equipped.mapValues { (_, slots) -> slots.filterNotNull() }.filterValues { it.isNotEmpty() }
+
+    @Synchronized
+    fun ownedAugments(): List<String> = augments.toList()
+
+    /** v3.4: 증강 탭 1탭 체크 — 없으면 추가, 있으면 제거. 반환값 = 이제 보유 중인지. */
+    @Synchronized
+    fun toggleOwnedAugment(name: String): Boolean {
+        val n = name.trim()
+        if (n.isEmpty()) return false
+        val nowOwned: Boolean
+        if (augments.any { sameName(it, n) }) {
+            augments.removeAll { sameName(it, n) }
+            nowOwned = false
+        } else {
+            augments.add(n)
+            nowOwned = true
+        }
+        merged = merged?.copy(ownedAugments = augments.toList())
+        return nowOwned
+    }
+
+    @Synchronized
+    fun addOwnedAugment(name: String) {
+        val n = name.trim()
+        if (n.isEmpty()) return
+        if (augments.none { sameName(it, n) }) augments.add(n)
+        merged = merged?.copy(ownedAugments = augments.toList())
+    }
+
+    /** v3.4: 수동 × — 기물 1장 제거. 반환값 = 갱신된 상태(없으면 null). */
+    @Synchronized
+    fun removeOneCopy(unit: String): DetectedGameState? {
+        val exists = counts.keys.any { sameName(it, unit) || it == unit } || owned.any { sameName(it, unit) }
+        if (!exists) return null
+        removeOneCopyInternal(unit)
+        val m = merged ?: return null
+        val stillOwned = (counts[unit] ?: 0) > 0
+        val units = if (stillOwned) m.units else m.units.filter { !sameName(it, unit) }
+        val out = m.copy(units = units, ownedCountsByUnit = LinkedHashMap(counts))
+        merged = out
+        return out
+    }
+
+    /** v3.4: 현재 안정화 상태(수동 조작 후 UI 재계산용). */
+    @Synchronized
+    fun currentState(): DetectedGameState? = merged
+
+    private fun sameName(a: String, b: String): Boolean =
+        MetaNameNorm.normalize(a) == MetaNameNorm.normalize(b) && MetaNameNorm.normalize(a).isNotEmpty()
+
+    private fun addPurchase(unit: String) {
+        val n = unit.trim()
+        if (n.isEmpty()) return
+        val existing = counts.entries.firstOrNull { sameName(it.key, n) }?.key
+        val key = existing ?: n
+        counts[key] = (counts[key] ?: 0) + 1
+        owned.add(key)
+    }
+
+    private fun removeOneCopyInternal(unit: String) {
+        val key = counts.entries.firstOrNull { sameName(it.key, unit) || it.key == unit }?.key
+            ?: owned.firstOrNull { sameName(it, unit) }
+            ?: return
+        val cur = counts[key] ?: 1
+        if (cur <= 1) {
+            counts.remove(key)
+            owned.remove(key)
+            equipped.remove(key)
+        } else {
+            counts[key] = cur - 1
+        }
+    }
 
     @Synchronized
     fun merge(incoming: DetectedGameState, nowMs: Long): DetectedGameState {
@@ -49,17 +162,55 @@ class StateStabilizer(
         }
         val base = merged
 
-        // 2) 탭한 기물(정보창) 누적
+        // 2) 탭한 기물(정보창) 누적 — idempotent(max(count,1)): 같은 정보창을 여러 프레임 봐도 1장
         val infoName = incoming.unitInfoName?.trim()?.takeIf { it.isNotEmpty() }
         if (infoName != null) {
-            tapped.add(infoName)
+            val existingKey = counts.entries.firstOrNull { sameName(it.key, infoName) }?.key ?: infoName
+            owned.add(existingKey)
+            if ((counts[existingKey] ?: 0) < 1) counts[existingKey] = 1
+            // v3.4: 장착 아이템 3칸 — (기물, 슬롯) 단위로 교체 저장(같은 프레임 반복해도 1회)
+            if (incoming.equippedSlots.size == 3) {
+                equipped[existingKey] = arrayOf(
+                    incoming.equippedSlots[0]?.takeIf { it.isNotBlank() },
+                    incoming.equippedSlots[1]?.takeIf { it.isNotBlank() },
+                    incoming.equippedSlots[2]?.takeIf { it.isNotBlank() },
+                )
+            }
         }
+
+        // 2b) v3.4: 증강 팝업(65284)에서 이미 고른 증강 자동 기록
+        incoming.chosenAugmentName?.trim()?.takeIf { it.isNotEmpty() }?.let { name ->
+            if (augments.none { sameName(it, name) }) augments.add(name)
+        }
+
+        // 2c) v3.4: 골드 오독 보정 (7 → 97 같은 9 접두 점프)
+        val correctedGold = GoldMisreadGuard.correct(incoming.gold, base?.gold)
+        val goldCorrected = correctedGold != null && incoming.gold != null && correctedGold != incoming.gold
+        val goldForTracker = correctedGold ?: base?.gold
+
+        // 2d) v3.4: 상점 빈 칸 구매 추적 + 판매 감지
+        // v3.4: 위치별 5칸(shopSlots)만 사용한다. shopOffers 만 있고 shopSlots 가 없으면(구 훅/게이트 실패)
+        //       빈 칸 위치를 알 수 없으므로 구매 판정을 하지 않는다(보수적 · 오탐 방지).
+        val trackerSlots: List<String?> = incoming.shopSlots
+        val shopOutcome = try {
+            shopTracker.observe(
+                ShopPurchaseTracker.Observation(
+                    shopSlots = trackerSlots,
+                    gold = goldForTracker,
+                    sellGoldCue = incoming.sellGoldCue,
+                    tappedUnit = infoName,
+                    nowMs = nowMs,
+                ),
+                costLookup,
+            )
+        } catch (_: Throwable) {
+            ShopPurchaseTracker.Outcome()
+        }
+        shopOutcome.purchases.forEach { addPurchase(it) }
+        shopOutcome.soldUnit?.let { removeOneCopyInternal(it) }
 
         // 3) 모달성 신호 TTL
         // v3.3: 증강 3장 모달은 **화면 위치 1/2/3 슬롯**으로 즉시 교체한다.
-        //   - 리롤로 카드가 바뀌면(모달 확인됨) TTL 없이 그 프레임에서 바로 새 카드로 교체.
-        //   - 모달이 사라지면(선택 팝업 65284: 어두운 모달 배경 게이트 실패) 즉시 지운다 → 오탐 없음.
-        //   - 모달은 그대로인데 오버레이가 카드를 가려 확인이 부족한 프레임(65282)만 직전 3칸을 유지한다.
         val prevVisible = base?.augmentModalVisible == true
         val prevSlots = base?.augmentSlots ?: emptyList()
         val augmentSlots: List<AugmentSlotReading>
@@ -96,7 +247,6 @@ class StateStabilizer(
             }
             else -> {
                 // 슬롯 기반 모달이 아니면 TTL 잔여분(구 버전 호환)도 즉시 지운다.
-                // (선택 팝업 65284 에서 직전 모달의 증강이 남아 오탐하던 문제의 수정)
                 val sig = modalSignal(MODAL_AUGMENT, emptyList(), nowMs)
                 augmentSlots = emptyList()
                 augmentVisible = sig.isNotEmpty()
@@ -115,26 +265,38 @@ class StateStabilizer(
         }
 
         // 4) 일반 신호 스티키 병합(비어 있으면 직전 값 유지)
-        val detectedUnits = incoming.units.ifEmpty { base?.units ?: emptyList() }
-        val units = (detectedUnits + tapped).distinct()
-        val items = incoming.items.ifEmpty { base?.items ?: emptyList() }.distinct()
+        val detectedUnits = incoming.units.ifEmpty { base?.units?.filter { u -> owned.none { sameName(it, u) } } ?: emptyList() }
+        val units = (detectedUnits + owned).distinct()
+
+        // v3.4: 벤치 아이템(원본)과 장착 아이템을 분리해 합친다 — (기물, 슬롯)당 1회만 포함
+        val prevBench = lastBenchItems
+        val benchItems = if (incoming.items.isNotEmpty()) incoming.items.distinct() else lastBenchItems
+        lastBenchItems = benchItems
+        val equippedFlat = equipped.values.flatMap { arr -> arr.filterNotNull() }
+        val equippedMap = equippedItemsByUnitInternal()
+        val items = benchItems + equippedFlat
+
         val components = incoming.components.ifEmpty { base?.components ?: emptyList() }.distinct()
         val traits = incoming.traits.ifEmpty { base?.traits ?: emptyList() }.distinct()
         val stage = incoming.stage ?: base?.stage
         val level = incoming.level ?: base?.level
-        val gold = incoming.gold ?: base?.gold
+        val gold = correctedGold ?: base?.gold
 
         val stickyUsed = base != null && (
             (incoming.units.isEmpty() && base.units.isNotEmpty()) ||
-                (incoming.items.isEmpty() && base.items.isNotEmpty()) ||
+                (incoming.items.isEmpty() && prevBench.isNotEmpty()) ||
                 (incoming.components.isEmpty() && base.components.isNotEmpty()) ||
                 (incoming.traits.isEmpty() && base.traits.isNotEmpty())
             )
 
-        val notes = ArrayList<String>(incoming.notes.size + 2)
+        val notes = ArrayList<String>(incoming.notes.size + 4)
         notes.addAll(incoming.notes)
         if (stickyUsed) notes.add("직전 인식 유지(스티키)")
-        if (tapped.isNotEmpty()) notes.add("탭 등록 기물 ${tapped.size}명")
+        if (tappedAccountNote() != null) notes.add(tappedAccountNote()!!)
+        if (goldCorrected) notes.add("골드 오독 보정(${incoming.gold}→$correctedGold)")
+        if (shopOutcome.purchases.isNotEmpty()) notes.add("상점 구매: ${shopOutcome.purchases.joinToString(", ")}")
+        if (shopOutcome.rerollDetected) notes.add("상점 리롤 감지(구매 기록 없음)")
+        if (shopOutcome.soldUnit != null) notes.add("판매 감지: ${shopOutcome.soldUnit}")
 
         val out = incoming.copy(
             units = units,
@@ -153,10 +315,22 @@ class StateStabilizer(
             shopOffers = shop,
             unitInfoName = unitInfo,
             notes = notes,
+            equippedItemsByUnit = equippedMap,
+            ownedCountsByUnit = LinkedHashMap(counts),
+            ownedAugments = augments.toList(),
+            chosenAugmentName = incoming.chosenAugmentName,
+            sellGoldCue = incoming.sellGoldCue,
+            shopSlots = incoming.shopSlots,
         )
         merged = out
         return out
     }
+
+    private fun tappedAccountNote(): String? =
+        if (owned.isNotEmpty()) "탭/구매 기물 ${owned.size}명" else null
+
+    private fun equippedItemsByUnitInternal(): Map<String, List<String>> =
+        equipped.mapValues { (_, slots) -> slots.filterNotNull() }.filterValues { it.isNotEmpty() }
 
     /** 비어 있지 않으면 값+시각을 기록하고, 비어 오면 TTL 안에서만 직전 값을 돌려준다. */
     private fun mergeAugmentSlots(
@@ -203,5 +377,15 @@ class StateStabilizer(
         private const val MODAL_COMPONENT = "component_anvil"
         private const val MODAL_SHOP = "shop"
         private const val MODAL_UNIT_INFO = "unit_info"
+    }
+}
+
+/** v3.4: 이름 비교용 정규화(공백/기호 제거·소문자). */
+object MetaNameNorm {
+    fun normalize(text: String?): String {
+        if (text == null) return ""
+        val nfkc = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFKC)
+            .trim().lowercase(java.util.Locale.ROOT)
+        return Regex("[^0-9a-z가-힣]").replace(nfkc, "")
     }
 }

@@ -48,6 +48,22 @@ class AndroidIconHooks(
 
     override fun matchComponents(crop: Bitmap): List<String> = scanBench(crop).second
 
+    /** v3.4: 장착 슬롯 1칸 — 빈 어두운 슬롯은 null, 아이콘이면 0.80 이상 매칭만 이름 반환. */
+    override fun matchEquippedSlot(crop: Bitmap): String? {
+        return try {
+            val res = extractor.scanEquippedSlot(crop.toRgbImage())
+            if (res == null) {
+                summary = "장착 슬롯: 빈 슬롯/미달"
+            } else {
+                summary = "장착 슬롯 매칭: ${res.describe()}"
+            }
+            res?.nameKo
+        } catch (t: Throwable) {
+            summary = "장착 슬롯 매칭 오류: ${t.message ?: t.javaClass.simpleName}"
+            null
+        }
+    }
+
     override fun scanSummary(): String? = summary
 
     private fun scanPanel(crop: Bitmap, label: String): List<String> {

@@ -2,7 +2,9 @@ package com.tfthelper.guide
 
 import com.tfthelper.item.ItemPriorityReport
 import com.tfthelper.matcher.CompDefinition
+import com.tfthelper.matcher.MetaMatcher
 import com.tfthelper.matcher.PlayerState
+import com.tfthelper.shop.UnitCopyStars
 
 /**
  * v3.3: `추천` 탭 1위 카드와 접힌 알약에 바로 띄우는 **"지금 집어야 할 기물"** 체크리스트 결과.
@@ -26,6 +28,10 @@ data class PickChecklist(
     val placementSummaryKo: String,
     /** 3. 배치 미니 그리드 */
     val positioning: PositioningGrid,
+    /** v3.4: 보유 장수 배지가 붙은 보유 기물 줄(예: "키아나 2★ · 에코×2") */
+    val ownedBadgesKo: List<String> = emptyList(),
+    /** v3.4: 페어(2장 이상) 힌트 한 줄 — 없으면 null */
+    val pairHintKo: String? = null,
 )
 
 /**
@@ -42,7 +48,8 @@ class UnitChecklistAdvisor(private val guide: BuildGuide) {
         state: PlayerState,
         transition: TransitionReport?,
         unlock: UnlockBridgeReport?,
-        itemReport: ItemPriorityReport?,
+        @Suppress("UNUSED_PARAMETER") itemReport: ItemPriorityReport?,
+        ownedCounts: Map<String, Int> = emptyMap(),
     ): PickChecklist {
         val ownedKeys = state.units.toSet()
         val nameOf: (String) -> String = { key -> guide.champion(key)?.nameKo ?: key }
@@ -55,6 +62,32 @@ class UnitChecklistAdvisor(private val guide: BuildGuide) {
         val missingCore = core.filter { it !in ownedKeys }.sortedWith(compareByDescending<String> { costOf(it) }.thenBy { nameOf(it) })
         val missingFlex = flex.filter { it !in ownedKeys }.sortedWith(compareByDescending<String> { costOf(it) }.thenBy { nameOf(it) })
         val owned = all.filter { it in ownedKeys }.sortedWith(compareByDescending<String> { costOf(it) }.thenBy { nameOf(it) })
+
+        // v3.4: 보유 장수/성급 배지 (한글 이름 또는 key 로 조회)
+        fun countOf(key: String): Int {
+            val nm = nameOf(key)
+            return ownedCounts[nm] ?: ownedCounts[key] ?: 1
+        }
+        val ownedBadges = owned.map { key ->
+            val nm = nameOf(key)
+            UnitCopyStars.badgeKo(nm, countOf(key)) + " ✅"
+        }
+        // 리롤/페어 힌트: 목표 덱 기물 중 2장 이상 보유한 기물이 있으면 한 줄로 정직하게 알려준다
+        val archetype = MetaMatcher.compArchetype(comp)
+        val pairUnits = (core + flex).filter { countOf(it) >= 2 }
+        val pairHint = if (pairUnits.isEmpty()) null else {
+            val isReroll = archetype == "slowroll" || archetype == "hyperroll"
+            val first = pairUnits.maxByOrNull { countOf(it) }!!
+            val c = countOf(first)
+            val badge = UnitCopyStars.badgeKo(nameOf(first), c)
+            val next = UnitCopyStars.copiesToNextStar(c)
+            val tail = when {
+                next == null -> "3★ 완성"
+                isReroll -> "리롤 덱 — ${if (c < 3) "2★(3장)" else "3★(9장)"}까지 ${next}장"
+                else -> "${if (c < 3) "2★(3장)" else "3★(9장)"}까지 ${next}장"
+            }
+            "🧩 페어: $badge — $tail"
+        }
 
         // 임시 템 홀더 / 해금 징검다리
         val holderBridge = ArrayList<String>()
@@ -85,11 +118,12 @@ class UnitChecklistAdvisor(private val guide: BuildGuide) {
         )
         lines.add(
             if (owned.isEmpty()) "✅ 보유: 아직 없음 (기물 정보창을 탭하면 등록돼요)"
-            else "✅ 보유: " + owned.take(5).joinToString(" · ") { "${nameOf(it)} ✅" }
+            else "✅ 보유: " + ownedBadges.take(5).joinToString(" · ")
         )
         if (holderBridgeDistinct.isNotEmpty()) {
             lines.add("🔁 임시/징검다리: " + holderBridgeDistinct.joinToString(" · "))
         }
+        if (pairHint != null) lines.add(pairHint + " (장수는 정보창 탭·상점 구매·판매 기반 보수적 추정)")
 
         // 1. 집기
         val stepPick = if (missingCore.isNotEmpty()) {
@@ -112,8 +146,8 @@ class UnitChecklistAdvisor(private val guide: BuildGuide) {
         lines.add("")
         lines.addAll(steps)
 
-        // 접힌 알약용 짧은 줄 (단어 중간에서 잘리지 않게 길이를 지켜 조립)
-        val pill = composePillLine(missingAll.map { nameOf(it) }, itemReport)
+        // v3.4: Line 2 는 순수 "노릴 기물"만 — 초밥은 Line 3([MiniHudFormatter])로 분리
+        val pill = composePickLine(missingAll.map { nameOf(it) })
 
         return PickChecklist(
             missingCoreKo = missingCore.map(nameOf),
@@ -125,6 +159,8 @@ class UnitChecklistAdvisor(private val guide: BuildGuide) {
             pillLineKo = pill,
             placementSummaryKo = positioning.summaryLineKo,
             positioning = positioning,
+            ownedBadgesKo = ownedBadges,
+            pairHintKo = pairHint,
         )
     }
 
@@ -147,22 +183,20 @@ class UnitChecklistAdvisor(private val guide: BuildGuide) {
      * 접힌 알약 2번째 줄: `🎯 노릴 기물: 이블린·크산테·오로라 | 초밥: 여눈`
      * 길이 제한([MAX_PILL_CHARS]) 안에 들어오도록 이름 개수와 꼬리(초밥)를 조절해 **단어 경계에서** 줄인다.
      */
-    fun composePillLine(missingNamesKo: List<String>, itemReport: ItemPriorityReport?): String? {
-        if (missingNamesKo.isEmpty()) return null
-        val tail = itemReport?.componentRanks?.firstOrNull()?.labelKo?.let { " | 초밥: $it" } ?: ""
+    fun composePickLine(missingNamesKo: List<String>): String? {
+        if (missingNamesKo.isEmpty()) return "✅ 핵심 기물 완성 — 2성·레벨 투자"
         val prefix = "🎯 노릴 기물: "
-        // 이름 3~1개 + 꼬리(초밥) 조합을 길이 안에 들어오는 첫 후보로 채택 — 단어 중간은 절대 자르지 않는다.
+        // 이름 3~1개까지 길이 안에 들어오는 첫 후보로 채택 — 단어 중간은 절대 자르지 않는다.
         for (take in listOf(3, 2, 1)) {
-            val names = missingNamesKo.take(take).joinToString("·")
-            val full = prefix + names + tail
-            if (full.length <= MAX_PILL_CHARS) return full
-        }
-        for (take in listOf(3, 2, 1)) {
-            val noTail = prefix + missingNamesKo.take(take).joinToString("·")
-            if (noTail.length <= MAX_PILL_CHARS) return noTail
+            val line = prefix + missingNamesKo.take(take).joinToString("·")
+            if (line.length <= MAX_PILL_CHARS) return line
         }
         return prefix + missingNamesKo.first().take(10)
     }
+
+    /** v3.3 호환 이름 — 이제 Line 2 용(초밥 꼬리 없음). */
+    fun composePillLine(missingNamesKo: List<String>, @Suppress("UNUSED_PARAMETER") itemReport: ItemPriorityReport?): String? =
+        composePickLine(missingNamesKo)
 
     companion object {
         /** 접힌 알약 2번째 줄 최대 글자 수(한글 10sp · 250dp 폭에서 중간 잘림 없이 들어가는 길이). */

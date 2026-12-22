@@ -46,6 +46,20 @@ data class DetectedGameState(
     val notes: List<String> = emptyList(),
     /** v3.3: 실기기 진단 한 줄 — 프레임 크기 · 게이트 통과 · OCR 원문 · 잡힌 예외. */
     val diagnostic: String? = null,
+    /** v3.4: 우측 기물 정보창의 장착 아이템 3칸 판독 결과(1=왼·2=가운데·3=오른, 빈 칸은 null). */
+    val equippedSlots: List<String?> = emptyList(),
+    /** v3.4: 증강 선택 후 단일 `증강` 팝업(65284)에서 읽은 이미 선택한 증강 이름. */
+    val chosenAugmentName: String? = null,
+    /** v3.4: 하단 판매 안내 `N골드` OCR 값(판매 모드가 아닐 때 null). */
+    val sellGoldCue: Int? = null,
+    /** v3.4: 상점 5칸 위치별 이름(0..4, 빈 칸 null). 게이트 실패·닫힘이면 빈 목록. */
+    val shopSlots: List<String?> = emptyList(),
+    /** v3.4: StateStabilizer 가 추적한 기물별 보유 장수(한글 이름 → 장수). */
+    val ownedCountsByUnit: Map<String, Int> = emptyMap(),
+    /** v3.4: StateStabilizer 가 기물 정보창에서 추적한 기물별 장착 아이템. */
+    val equippedItemsByUnit: Map<String, List<String>> = emptyMap(),
+    /** v3.4: 이미 선택/보유한 증강 이름 목록(팝업 OCR + 사용자 1탭 체크). */
+    val ownedAugments: List<String> = emptyList(),
 ) {
     val isEmpty: Boolean
         get() = units.isEmpty() && items.isEmpty() && components.isEmpty() && stage == null && level == null && gold == null
@@ -56,6 +70,7 @@ data class DetectedGameState(
         components = components,
         stage = stage,
         level = level,
+        ownedAugments = ownedAugments,
     )
 }
 
@@ -428,6 +443,15 @@ interface OcrHooks {
     /** v3: 피해량 창 헤더(닉네임/체력) 크롭의 텍스트. 패널 소유자 판별([PanelOwnershipResolver])에 쓴다. */
     fun readHeaderText(crop: Bitmap): String? = null
 
+    /** v3.4: 증강 선택 후 단일 `증강` 팝업(65284) 크롭에서 이미 고른 증강 제목 1개. */
+    fun readChosenAugment(crop: Bitmap): String? = null
+
+    /** v3.4: 상점 5칸 이름 스트립을 **위치별 5칸**(index 0..4, 빈 칸 null)으로 읽는다. */
+    fun readShopSlots(crop: Bitmap): List<String?> = emptyList()
+
+    /** v3.4: 하단 판매 안내 `N골드` 크롭에서 N(판매가)을 읽는다. 판매 모드가 아니면 null. */
+    fun readSellGold(crop: Bitmap): Int? = null
+
     object Empty : OcrHooks {
         override fun readStageRound(crop: Bitmap): String? = null
         override fun readLevel(crop: Bitmap): Int? = null
@@ -455,6 +479,9 @@ interface PortraitHooks {
 
     /** `item_bench` 크롭: 보유 조각(component) 이름 목록. */
     fun matchComponents(crop: Bitmap): List<String>
+
+    /** v3.4: 우측 기물 정보창의 장착 슬롯 1칸 크롭에서 아이템 이름 1개(빈 슬롯·임계 미달이면 null). */
+    fun matchEquippedSlot(crop: Bitmap): String? = null
 
     /** v3: 마지막 스캔 요약(매칭 점수/개수 등, 상태줄·로그용). 기본 null. */
     fun scanSummary(): String? = null
@@ -654,11 +681,20 @@ class MlKitFrameAnalyzer(
                 }
             }
             // 3칸으로 정리 + 오버레이가 가린 칸은 '가려짐'으로 표시(오버레이 글자를 게임 제목으로 오인하지 않도록)
+            // v3.4: 우리 오버레이 라벨(추천·증강·빌드업·우회·카운터·체크리스트·TFT 메타)이 섞인 OCR 줄은
+            //       게임 카드가 아니므로 제목·효과에서 버린다(자기 글자 읽기 2차 방어).
             val normalized = (1..3).map { slot ->
                 val base = slotsFromHook.firstOrNull { it.slot == slot }
                     ?: AugmentSlotReading(slot = slot, title = null, matchedName = null)
                 val occ = (augmentColumnBand(rois, slot)?.let { occludedFraction(it) >= 0.35f } ?: false)
-                if (occ) base.copy(title = null, matchedName = null, effectText = "", occluded = true) else base
+                val titleOwnUi = OwnUiTextGuard.isOwnUiText(base.title)
+                val cleaned = when {
+                    occ -> base.copy(title = null, matchedName = null, effectText = "", occluded = true)
+                    titleOwnUi -> base.copy(title = null, matchedName = null, effectText = "")
+                    OwnUiTextGuard.isOwnUiText(base.effectText) -> base.copy(effectText = "")
+                    else -> base
+                }
+                cleaned
             }
             val readable = normalized.count { it.readable }
             val visible = AugmentModalConfirm.confirm(readable, headerSeen)
@@ -684,6 +720,21 @@ class MlKitFrameAnalyzer(
             diag.add("aug gate✗")
         }
 
+        // ---------------- v3.4: 증강 선택 후 단일 `증강` 팝업 (이미 고른 증강 자동 기록) ----------------
+        var chosenAugmentName: String? = null
+        if (!augmentModalVisible) {
+            val pickCrop = rois.crop(frame, RoiNames.AUGMENT_PICK_POPUP)
+            val pickGate = pickCrop != null && safely("pickGate", { VisionGates.looksLikeChosenAugmentPopup(pickCrop.toRgbImage()) }, false)
+            if (pickCrop != null && pickGate && !occludedRoi(rois, RoiNames.AUGMENT_PICK_POPUP, 0.5f)) {
+                chosenAugmentName = safely("pickAug", { ocrHooks.readChosenAugment(pickCrop) }, null)
+            }
+            if (chosenAugmentName != null) {
+                confidences.add(0.55f)
+                notes.add("선택된 증강 감지: $chosenAugmentName")
+                diag.add("pick $chosenAugmentName")
+            }
+        }
+
         // ---------------- 모루 모달 (v3.2) ----------------
         var anvilOffers: List<String> = emptyList()
         var componentAnvilOffers: List<String> = emptyList()
@@ -706,16 +757,26 @@ class MlKitFrameAnalyzer(
 
         // ---------------- 상점 5칸 ----------------
         val shopCrop = rois.crop(frame, RoiNames.SHOP_CARDS)
+        val shopGateOpen = shopCrop != null && safely("shopGate", { VisionGates.looksLikeShopStrip(shopCrop.toRgbImage()) }, false)
         val shopOffers = safely("shop", {
-            if (shopCrop != null && VisionGates.looksLikeShopStrip(shopCrop.toRgbImage())) {
-                ocrHooks.readShopOffers(shopCrop)
-            } else emptyList()
+            if (shopGateOpen) ocrHooks.readShopOffers(shopCrop!!) else emptyList()
+        }, emptyList())
+        val shopSlots: List<String?> = safely("shopSlots", {
+            if (!shopGateOpen || shopCrop == null) emptyList()
+            else ocrHooks.readShopSlots(shopCrop).ifEmpty { emptyList() }
         }, emptyList())
         if (shopOffers.isNotEmpty()) {
             confidences.add(0.6f)
             notes.add("상점 감지: ${shopOffers.joinToString(", ")}")
         }
         if (shopOffers.isNotEmpty()) diag.add("shop ${shopOffers.size}")
+
+        // ---------------- v3.4: 판매 안내 `N골드` cue ----------------
+        val sellCueCrop = rois.crop(frame, RoiNames.SELL_GOLD_CUE)
+        val sellGoldCue = safely("sellCue", {
+            if (sellCueCrop != null && !occludedRoi(rois, RoiNames.SELL_GOLD_CUE, 0.5f)) ocrHooks.readSellGold(sellCueCrop) else null
+        }, null)
+        if (sellGoldCue != null) diag.add("sell ${sellGoldCue}G")
 
         // ---------------- 우측 기물 정보창 ----------------
         val unitInfoCrop = rois.crop(frame, RoiNames.UNIT_INFO_PANEL)
@@ -730,6 +791,18 @@ class MlKitFrameAnalyzer(
             notes.add("기물 정보창 감지: $unitInfoName")
         }
         diag.add("info ${unitInfoName ?: (if (unitInfoGate) "gate✓ OCR✗" else "gate✗")}")
+
+        // ---------------- v3.4: 우측 기물 정보창 장착 아이템 3칸 ----------------
+        val equippedSlots: List<String?> = if (unitInfoGate) {
+            listOf(RoiNames.UNIT_EQUIPPED_SLOT1, RoiNames.UNIT_EQUIPPED_SLOT2, RoiNames.UNIT_EQUIPPED_SLOT3).map { roiName ->
+                safely("equipped", {
+                    if (occludedRoi(rois, roiName, 0.5f)) null
+                    else rois.crop(frame, roiName)?.let { portraitHooks.matchEquippedSlot(it) }
+                }, null)
+            }
+        } else emptyList()
+        val equippedFound = equippedSlots.count { it != null }
+        if (equippedSlots.isNotEmpty()) diag.add("equip $equippedFound/3")
 
         val units = (synergyUnits + boardUnits).distinct()
         val confidence = if (confidences.isEmpty()) 0f else confidences.average().toFloat()
@@ -779,6 +852,10 @@ class MlKitFrameAnalyzer(
             source = name,
             notes = notes,
             diagnostic = diag.joinToString(" · "),
+            equippedSlots = equippedSlots,
+            chosenAugmentName = chosenAugmentName,
+            sellGoldCue = sellGoldCue,
+            shopSlots = shopSlots,
         )
     }
 
