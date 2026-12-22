@@ -56,6 +56,9 @@ object RoiNames {
     /** v2: 증강 선택 화면(3장 카드) 중앙 영역 — 휴리스틱 ROI(status=heuristic). */
     const val AUGMENT_CARDS = "augment_cards"
 
+    /** v3.3: 증강 3장 모달 상단 제목("하나 선택") — 선택 팝업(단일 카드) 오탐 방지용 (실기기 65269/65280). */
+    const val AUGMENT_HEADER = "augment_header"
+
     /** v3.1: 모루(유물/빛나는 아이템) 3~4지선다 중앙 모달 — v3.2 에서 실스샷 65263(상단 하프)으로 보정. */
     const val ANVIL_CARDS = "anvil_cards"
 
@@ -88,6 +91,7 @@ object RoiNames {
         GOLD_STREAK,
         LOBBY_LIST,
         AUGMENT_CARDS,
+        AUGMENT_HEADER,
         ANVIL_CARDS,
         DAMAGE_HEADER_LEFT,
         DAMAGE_HEADER_RIGHT,

@@ -162,6 +162,83 @@ object OcrTextParser {
         return found.toList()
     }
 
+    /** v3.3: ML Kit 이 준 줄 + 위치(픽셀 박스). 증강 3장 카드의 화면 위치 판별에 쓴다. */
+    data class PositionedLine(
+        val text: String,
+        val left: Int,
+        val top: Int,
+        val right: Int,
+        val bottom: Int,
+    ) {
+        val centerX: Int get() = (left + right) / 2
+    }
+
+    /** v3.3: 증강 선택 모달의 상단 제목("하나 선택")인지. */
+    fun isAugmentSelectHeader(text: String?): Boolean {
+        val n = normalize(text)
+        return n.isNotEmpty() && n.contains("하나선택")
+    }
+
+    /**
+     * v3.3: 증강 3장 선택 모달 크롭의 **위치 있는 OCR 줄**을 카드 3칸(왼쪽 1 · 가운데 2 · 오른쪽 3)으로 나눈다.
+     *
+     * - 가로 위치(centerX)를 크롭 폭의 1/3 로 나눠 슬롯을 정한다 → **화면 위치 그대로의 슬롯 번호**.
+     * - 각 칸에서 가장 위에 있는 줄을 카드 제목으로 보고, 나머지 줄은 효과 본문([AugmentSlotReading.effectText])으로 모은다.
+     * - 제목이 DB 와 매칭되면 `matchedName`, 아니면 null(DB 미등록) — 그래도 제목과 본문은 남겨 UI 가 절대 칸을 숨기지 않는다.
+     * - 카드 하단의 대회 문구("2022 … 챔피언십")는 효과에서 제외한다.
+     */
+    fun parseAugmentSlots(
+        lines: List<PositionedLine>,
+        cropWidth: Int,
+        matcher: (String) -> String?,
+    ): List<AugmentSlotReading> {
+        if (cropWidth <= 0) return emptyList()
+        val cols = Array(3) { ArrayList<PositionedLine>() }
+        for (l in lines) {
+            val t = l.text.trim()
+            if (t.isEmpty()) continue
+            val cx = l.centerX.coerceIn(0, cropWidth - 1)
+            val col = (cx * 3 / cropWidth).coerceIn(0, 2)
+            cols[col].add(l)
+        }
+        val out = ArrayList<AugmentSlotReading>(3)
+        for (slot in 1..3) {
+            val sorted = cols[slot - 1].sortedWith(compareBy<PositionedLine> { it.top }.thenBy { it.left })
+            var title: String? = null
+            val effect = StringBuilder()
+            for (line in sorted) {
+                val t = line.text.trim()
+                val n = normalize(t)
+                if (n.isEmpty()) continue
+                if (title == null && n.length in 2..14 && !isFooterLine(t)) {
+                    title = t
+                    continue
+                }
+                if (isFooterLine(t)) continue
+                if (effect.isNotEmpty()) effect.append(' ')
+                effect.append(t)
+            }
+            val matched = title?.let { matcher(it) }
+            out.add(
+                AugmentSlotReading(
+                    slot = slot,
+                    title = title,
+                    matchedName = matched,
+                    effectText = effect.toString().trim(),
+                )
+            )
+        }
+        // 제목이 하나도 없으면 이 크롭은 증강 모달이 아니다
+        if (out.none { it.readable }) return emptyList()
+        return out
+    }
+
+    private fun isFooterLine(text: String): Boolean {
+        val t = text.trim()
+        return (t.startsWith("20") && (t.contains("챔피언십") || t.contains("기계와 장치"))) ||
+            t.endsWith("챔피언십")
+    }
+
     /**
      * v3.1: 모루(유물/빛나는 아이템) 3~4지선다 OCR 줄에서 **엄격 일치**하는 아이템만 뽑는다.
      *
@@ -273,7 +350,16 @@ object OcrTextParser {
  */
 class MlKitOcrEngine {
 
-    data class Result(val lines: List<String>, val error: String? = null)
+    /** v3.3: 인식된 줄 + 화면(크롭) 픽셀 박스. 증강 카드 열 나누기 등에 쓴다. */
+    data class LineBox(val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int)
+
+    data class Result(
+        val lines: List<String>,
+        val error: String? = null,
+        val boxes: List<LineBox> = emptyList(),
+        val width: Int = 0,
+        val height: Int = 0,
+    )
 
     private val recognizer: TextRecognizer by lazy {
         TextRecognition.getClient(KoreanTextRecognizerOptions.Builder().build())
@@ -289,21 +375,29 @@ class MlKitOcrEngine {
             val task = recognizer.process(image)
             val text = Tasks.await(task, timeoutMs, TimeUnit.MILLISECONDS)
             val lines = ArrayList<String>()
+            val boxes = ArrayList<LineBox>()
             for (block in text.textBlocks) {
                 for (line in block.lines) {
                     val t = line.text.trim()
-                    if (t.isNotEmpty()) lines.add(t)
+                    if (t.isEmpty()) continue
+                    lines.add(t)
+                    val r = line.boundingBox
+                    if (r != null) {
+                        boxes.add(LineBox(t, r.left, r.top, r.right, r.bottom))
+                    } else {
+                        boxes.add(LineBox(t, 0, 0, 0, 0))
+                    }
                 }
             }
             lastError = null
-            Result(lines)
+            Result(lines, null, boxes, bitmap.width, bitmap.height)
         } catch (e: InterruptedException) {
             Thread.currentThread().interrupt()
             lastError = "OCR 중단됨"
-            Result(emptyList(), lastError)
+            Result(emptyList(), lastError, width = bitmap.width, height = bitmap.height)
         } catch (t: Throwable) {
             lastError = t.message ?: t.javaClass.simpleName
-            Result(emptyList(), lastError)
+            Result(emptyList(), lastError, width = bitmap.width, height = bitmap.height)
         }
     }
 
@@ -349,13 +443,13 @@ class KoreanMlKitOcrHooks(
     }
 
     override fun readStageRound(crop: Bitmap): String? =
-        OcrTextParser.parseStageRound(engine.recognize(crop).lines)
+        OcrTextParser.parseStageRound(recognizeUpscaled(crop, STAGE_MIN_WIDTH).lines)
 
     override fun readLevel(crop: Bitmap): Int? =
-        OcrTextParser.parseLevel(engine.recognize(crop).lines)
+        OcrTextParser.parseLevel(recognizeUpscaled(crop, BADGE_MIN_WIDTH).lines)
 
     override fun readGold(crop: Bitmap): Int? =
-        OcrTextParser.parseGold(engine.recognize(crop).lines)
+        OcrTextParser.parseGold(recognizeUpscaled(crop, BADGE_MIN_WIDTH).lines)
 
     override fun readTraits(crop: Bitmap): List<String> {
         ensureIndexes()
@@ -379,6 +473,23 @@ class KoreanMlKitOcrHooks(
     override fun readAugmentOffers(crop: Bitmap): List<String> {
         val lines = engine.recognize(crop).lines
         return OcrTextParser.parseAugmentOffers(lines, augmentMatcher)
+    }
+
+    /**
+     * v3.3: 증강 3장 선택 모달 — 카드 3칸의 **화면 위치별** 제목·본문·DB 매칭 결과.
+     * 위치 있는 OCR 줄(LineBox)을 크롭 폭의 1/3 열로 나눠 슬롯(1=왼·2=가운데·3=오른)을 정한다.
+     */
+    override fun readAugmentSlots(crop: Bitmap): List<AugmentSlotReading> {
+        val res = recognizeUpscaled(crop, AUGMENT_MIN_WIDTH)
+        val lines = res.boxes.map { OcrTextParser.PositionedLine(it.text, it.left, it.top, it.right, it.bottom) }
+        if (lines.isEmpty()) return emptyList()
+        return OcrTextParser.parseAugmentSlots(lines, res.width) { raw -> augmentMatcher(raw) }
+    }
+
+    /** v3.3: 증강 선택 모달 상단 "하나 선택" 제목 확인 (선택 팝업 오탐 방지). */
+    override fun readAugmentHeader(crop: Bitmap): Boolean {
+        val res = recognizeUpscaled(crop, STAGE_MIN_WIDTH)
+        return res.lines.any { OcrTextParser.isAugmentSelectHeader(it) }
     }
 
     /** v3.1: 모루/빛나는 아이템 선택지 OCR — lolchess 실데이터 이름 엄격 일치만. */
@@ -408,7 +519,7 @@ class KoreanMlKitOcrHooks(
     override fun readShopOffers(crop: Bitmap): List<String> {
         val idx = championDisplayIndex()
         if (idx.isEmpty()) return emptyList()
-        val lines = engine.recognize(crop).lines
+        val lines = recognizeUpscaled(crop, STRIP_MIN_WIDTH).lines
         return OcrTextParser.parseStrictNameOffers(lines, idx)
     }
 
@@ -416,7 +527,7 @@ class KoreanMlKitOcrHooks(
     override fun readUnitInfoName(crop: Bitmap): String? {
         val idx = championDisplayIndex()
         if (idx.isEmpty()) return null
-        val lines = engine.recognize(crop).lines
+        val lines = recognizeUpscaled(crop, STRIP_MIN_WIDTH).lines
         return OcrTextParser.parseStrictNameOffers(lines, idx).firstOrNull()
     }
 
@@ -426,6 +537,33 @@ class KoreanMlKitOcrHooks(
         if (idx.isEmpty()) return emptyList()
         val lines = engine.recognize(crop).lines
         return OcrTextParser.parseStrictNameOffers(lines, idx)
+    }
+
+    /**
+     * v3.3: 작은 글씨 크롭은 OCR 전에 확대한다(ML Kit 한국어 인식은 17px 안팎의 작은 UI 글씨를 자주 놓친다 —
+     * 실기기 65278 `키아나` 정보창/스테이지 글씨). 확대한 비트맵은 인식이 끝나면 바로 해제한다.
+     */
+    private fun recognizeUpscaled(crop: Bitmap, minWidth: Int): MlKitOcrEngine.Result {
+        val w = crop.width
+        val h = crop.height
+        if (w <= 0 || h <= 0) return MlKitOcrEngine.Result(emptyList(), "빈 크롭")
+        val scale = if (w < minWidth) minOf(MAX_OCR_SCALE, (minWidth + w - 1) / w) else 1
+        if (scale <= 1) return engine.recognize(crop)
+        val big = try {
+            Bitmap.createScaledBitmap(crop, w * scale, h * scale, true)
+        } catch (_: Throwable) {
+            return engine.recognize(crop)
+        }
+        return try {
+            engine.recognize(big)
+        } finally {
+            if (big !== crop) {
+                try {
+                    big.recycle()
+                } catch (_: Exception) {
+                }
+            }
+        }
     }
 
     private fun championDisplayIndex(): List<Pair<String, String>> {
@@ -444,5 +582,14 @@ class KoreanMlKitOcrHooks(
         val res = engine.recognize(crop)
         val joined = res.lines.map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" ")
         return joined.ifBlank { null }
+    }
+
+    companion object {
+        /** v3.3: OCR 전에 광대봐 줄 최소 폭 — 실기기 17px 글씨(기물 정보창 308×38, 스테이지 635×76, 레벨 배지 70×65). */
+        const val STAGE_MIN_WIDTH = 900
+        const val BADGE_MIN_WIDTH = 240
+        const val STRIP_MIN_WIDTH = 700
+        const val AUGMENT_MIN_WIDTH = 1213
+        const val MAX_OCR_SCALE = 4
     }
 }

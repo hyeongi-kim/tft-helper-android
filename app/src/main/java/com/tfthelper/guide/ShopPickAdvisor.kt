@@ -19,7 +19,7 @@ data class ShopOfferEval(
 data class ShopPickPlan(
     val offers: List<ShopOfferEval>,
     val buyNamesKo: List<String>,
-    /** 접힌 알약용 1줄: "🛒 집기: 올라프·케넨" 또는 "🛒 패스". */
+    /** 접힌 알약용 1줄: "🛒 상점: 올라프·케넨" 또는 "🛒 패스". */
     val lineKo: String,
     /** 펼친 추천 탭용 상세. */
     val detailKo: String,
@@ -112,7 +112,7 @@ class ShopPickAdvisor(private val guide: BuildGuide?) {
 
         val buys = evals.filter { it.priority > 0 }
             .sortedWith(compareByDescending<ShopOfferEval> { it.priority }.thenBy { it.slot })
-        val line = if (buys.isEmpty()) "🛒 패스" else "🛒 집기: " + buys.joinToString("·") { it.nameKo }
+        val line = if (buys.isEmpty()) "🛒 패스" else "🛒 상점: " + buys.joinToString("·") { it.nameKo }
 
         val detailSb = StringBuilder()
         detailSb.append(line)

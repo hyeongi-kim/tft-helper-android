@@ -1,0 +1,302 @@
+{
+ "65278_item_bench.png": {
+  "source": "1000065278-4a46339b2e00411e995db81dc72cc1c2.jpg",
+  "roi": "item_bench",
+  "roiNormalized": [
+   0.03,
+   0.12,
+   0.16,
+   0.64
+  ],
+  "pixelBox": [
+   61,
+   113,
+   328,
+   605
+  ],
+  "size": [
+   267,
+   492
+  ]
+ },
+ "65284_item_bench.png": {
+  "source": "1000065284-fd58beecfbad46c7a4743e439d3ba7b8.jpg",
+  "roi": "item_bench",
+  "roiNormalized": [
+   0.03,
+   0.12,
+   0.16,
+   0.64
+  ],
+  "pixelBox": [
+   61,
+   113,
+   328,
+   605
+  ],
+  "size": [
+   267,
+   492
+  ]
+ },
+ "65280_item_bench.png": {
+  "source": "1000065280-701569d74759471690a0c0b9028f78b1.jpg",
+  "roi": "item_bench",
+  "roiNormalized": [
+   0.03,
+   0.12,
+   0.16,
+   0.64
+  ],
+  "pixelBox": [
+   61,
+   113,
+   328,
+   605
+  ],
+  "size": [
+   267,
+   492
+  ]
+ },
+ "65276_unit_info_panel.png": {
+  "source": "1000065276-a866c8f586184972ba8a55c253b58c2f.jpg",
+  "roi": "unit_info_panel",
+  "roiNormalized": [
+   0.845,
+   0.185,
+   0.995,
+   0.225
+  ],
+  "pixelBox": [
+   1730,
+   174,
+   2038,
+   213
+  ],
+  "size": [
+   308,
+   39
+  ]
+ },
+ "65278_unit_info_panel.png": {
+  "source": "1000065278-4a46339b2e00411e995db81dc72cc1c2.jpg",
+  "roi": "unit_info_panel",
+  "roiNormalized": [
+   0.845,
+   0.185,
+   0.995,
+   0.225
+  ],
+  "pixelBox": [
+   1730,
+   174,
+   2038,
+   213
+  ],
+  "size": [
+   308,
+   39
+  ]
+ },
+ "65280_augment_cards.png": {
+  "source": "1000065280-701569d74759471690a0c0b9028f78b1.jpg",
+  "roi": "augment_cards",
+  "roiNormalized": [
+   0.228,
+   0.42,
+   0.82,
+   0.648
+  ],
+  "pixelBox": [
+   466,
+   396,
+   1680,
+   613
+  ],
+  "size": [
+   1214,
+   217
+  ]
+ },
+ "65282_augment_cards.png": {
+  "source": "1000065282-4c24b24caf734815a811b8f7aa06c7d2.jpg",
+  "roi": "augment_cards",
+  "roiNormalized": [
+   0.228,
+   0.42,
+   0.82,
+   0.648
+  ],
+  "pixelBox": [
+   466,
+   396,
+   1680,
+   613
+  ],
+  "size": [
+   1214,
+   217
+  ]
+ },
+ "65284_augment_cards.png": {
+  "source": "1000065284-fd58beecfbad46c7a4743e439d3ba7b8.jpg",
+  "roi": "augment_cards",
+  "roiNormalized": [
+   0.228,
+   0.42,
+   0.82,
+   0.648
+  ],
+  "pixelBox": [
+   466,
+   396,
+   1680,
+   613
+  ],
+  "size": [
+   1214,
+   217
+  ]
+ },
+ "65280_augment_header.png": {
+  "source": "1000065280-701569d74759471690a0c0b9028f78b1.jpg",
+  "roi": "augment_header",
+  "roiNormalized": [
+   0.46,
+   0.05,
+   0.6,
+   0.115
+  ],
+  "pixelBox": [
+   942,
+   47,
+   1229,
+   109
+  ],
+  "size": [
+   287,
+   62
+  ]
+ },
+ "65282_augment_header.png": {
+  "source": "1000065282-4c24b24caf734815a811b8f7aa06c7d2.jpg",
+  "roi": "augment_header",
+  "roiNormalized": [
+   0.46,
+   0.05,
+   0.6,
+   0.115
+  ],
+  "pixelBox": [
+   942,
+   47,
+   1229,
+   109
+  ],
+  "size": [
+   287,
+   62
+  ]
+ },
+ "65284_augment_header.png": {
+  "source": "1000065284-fd58beecfbad46c7a4743e439d3ba7b8.jpg",
+  "roi": "augment_header",
+  "roiNormalized": [
+   0.46,
+   0.05,
+   0.6,
+   0.115
+  ],
+  "pixelBox": [
+   942,
+   47,
+   1229,
+   109
+  ],
+  "size": [
+   287,
+   62
+  ]
+ },
+ "65278_stage_round.png": {
+  "source": "1000065278-4a46339b2e00411e995db81dc72cc1c2.jpg",
+  "roi": "stage_round",
+  "roiNormalized": [
+   0.36,
+   0.0,
+   0.67,
+   0.08
+  ],
+  "pixelBox": [
+   737,
+   0,
+   1373,
+   76
+  ],
+  "size": [
+   636,
+   76
+  ]
+ },
+ "65280_stage_round.png": {
+  "source": "1000065280-701569d74759471690a0c0b9028f78b1.jpg",
+  "roi": "stage_round",
+  "roiNormalized": [
+   0.36,
+   0.0,
+   0.67,
+   0.08
+  ],
+  "pixelBox": [
+   737,
+   0,
+   1373,
+   76
+  ],
+  "size": [
+   636,
+   76
+  ]
+ },
+ "65284_level_badge.png": {
+  "source": "1000065284-fd58beecfbad46c7a4743e439d3ba7b8.jpg",
+  "roi": "level_badge",
+  "roiNormalized": [
+   0.11,
+   0.9,
+   0.145,
+   0.97
+  ],
+  "pixelBox": [
+   225,
+   850,
+   297,
+   917
+  ],
+  "size": [
+   72,
+   67
+  ]
+ },
+ "65284_gold_value.png": {
+  "source": "1000065284-fd58beecfbad46c7a4743e439d3ba7b8.jpg",
+  "roi": "gold_value",
+  "roiNormalized": [
+   0.93,
+   0.875,
+   0.985,
+   0.95
+  ],
+  "pixelBox": [
+   1904,
+   826,
+   2018,
+   898
+  ],
+  "size": [
+   114,
+   72
+  ]
+ }
+}

@@ -396,7 +396,7 @@ class RealScreenshotsV32Test {
         val kiana = advisor.evaluate(shop, comp("무법자 키아나 리롤"))
         assertNotNull(kiana)
         assertEquals(listOf("케넨"), kiana!!.buyNamesKo)
-        assertEquals("🛒 집기: 케넨", kiana.lineKo)
+        assertEquals("🛒 상점: 케넨", kiana.lineKo)
         val kennen = kiana.offers.first { it.nameKo == "케넨" }
         assertTrue(kennen.tagsKo.contains("목표 덱 궁합"))
         assertTrue(kiana.detailKo.contains("➖ 슬롯1 니코"))
@@ -405,7 +405,7 @@ class RealScreenshotsV32Test {
         val jazz = advisor.evaluate(shop, comp("재즈 케일 스미치"))
         assertNotNull(jazz)
         assertEquals(listOf("올라프"), jazz!!.buyNamesKo)
-        assertEquals("🛒 집기: 올라프", jazz.lineKo)
+        assertEquals("🛒 상점: 올라프", jazz.lineKo)
 
         // 이 5명을 하나도 쓰지 않는 덱 → 패스
         val noMatch = cacheDoc.comps.first { c ->
@@ -640,7 +640,7 @@ class RealScreenshotsV32Test {
         assertNotNull(anvil)
         val stAnvil = DetectedGameState(anvilOffers = listOf("은빛 여명", "새벽의 방패", "금지된 우상"))
         val pillAnvil = PillActionFormatter.compose(stAnvil, null, anvil, null, null, "초밥: 여눈")
-        assertTrue(pillAnvil!!, pillAnvil.startsWith("🧰 집기: ${anvil!!.choices.first().nameKo}"))
+        assertTrue(pillAnvil!!, pillAnvil.startsWith("🧰 모루: ${anvil!!.choices.first().nameKo}"))
 
         // 3) 조각 모루 4지선다(65263)
         val compPlan = ComponentAnvilAdvisor(catalog).evaluate(
@@ -650,12 +650,12 @@ class RealScreenshotsV32Test {
         assertNotNull(compPlan)
         val stComp = DetectedGameState(componentAnvilOffers = listOf("거인의 허리띠", "연습용 장갑", "쇠사슬 조끼", "곡궁"))
         val pillComp = PillActionFormatter.compose(stComp, null, null, compPlan, null, "초밥: 여눈")
-        assertEquals("🧰 집기: ${compPlan!!.pickNameKo}", pillComp)
+        assertEquals("🧰 모루: ${com.tfthelper.item.ItemPriorityAdvisor.shortKo(compPlan!!.pickNameKo!!)}", pillComp)
 
         // 4) 상점 5칸(65255)
         val shopPlan = ShopPickAdvisor(guide).evaluate(listOf("니코", "올라프", "카타리나", "케인", "케넨"), compKiana)
         val stShop = DetectedGameState(shopOffers = listOf("니코", "올라프", "카타리나", "케인", "케넨"))
-        assertEquals("🛒 집기: 케넨", PillActionFormatter.compose(stShop, null, null, null, shopPlan, "초밥: 여눈"))
+        assertEquals("🛒 상점: 케넨", PillActionFormatter.compose(stShop, null, null, null, shopPlan, "초밥: 여눈"))
         val passPlan = ShopPickAdvisor(guide).evaluate(
             listOf("니코", "올라프", "카타리나", "케인", "케넨"),
             cacheDoc.comps.first { c ->

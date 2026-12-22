@@ -166,10 +166,10 @@ data class AugmentRecommendation(
 )
 
 /** v3.1: 슬롯별 권장 행동(집기 / 보험 / 리롤). */
-enum class AugmentAction(val labelKo: String) {
-    PICK("✅ 집기"),
-    HOLD("🟡 보험"),
-    REROLL("🔄 리롤"),
+enum class AugmentAction(val labelKo: String, val chipLabelKo: String) {
+    PICK("✅ 집기", "✅ 바로 집기"),
+    HOLD("🟡 보험", "🟡 킵(무난)"),
+    REROLL("🔄 리롤", "🔄 리롤"),
 }
 
 /** v3.1: 증강 선택지 한 칸(슬롯 번호 = 제시 순서)에 대한 행동 추천. */
@@ -178,6 +178,23 @@ data class AugmentSlotAdvice(
     val rec: AugmentRecommendation,
     val action: AugmentAction,
     val actionReasonKo: String,
+    // ---- v3.3: 화면에 바로 띄우는 쉬운 설명 (슬롯은 화면 위치 1=왼·2=가운데·3=오른) ----
+    /** 카드 제목(매칭되면 정식 이름, DB 미등록이면 OCR 제목). */
+    val titleKo: String = "",
+    /** "S/A/B/C" (DB 매칭 시) 또는 "DB 미등록" / "미인식". */
+    val tierLabelKo: String = "",
+    /** 한 줄 쉬운 결론: "지금 덱에 딱 맞음! 바로 집으세요" 등. */
+    val conclusionKo: String = "",
+    /** 한 줄 효과 요약(효과문 단어 경계에서 잘림). */
+    val effectLineKo: String = "",
+    /** DB 에 없어 효과문으로 [추정] 판단한 카드인지. */
+    val estimated: Boolean = false,
+    /** 카드가 읽혔는지 (false = 오버레이 가림/미인식). */
+    val readable: Boolean = true,
+    /** 우리 오버레이가 가려 못 읽은 상태인지. */
+    val occluded: Boolean = false,
+    /** DB 정식 매칭 여부. */
+    val dbMatched: Boolean = true,
 )
 
 /** v3.1: 3장 선택지 리롤 우선순위 루트. */
@@ -319,6 +336,193 @@ class AugmentAdvisor(private val book: AugmentBook) {
             rerollSlots = rerollSlots.map { it.slot },
             keepSlot = bestKeep?.slot,
         )
+    }
+
+    // -------------------------------------------------------------------------
+    // v3.3: 화면 위치 1/2/3 고정 · DB 미등록 [추정] 차선 추천 · 쉬운 한 줄 설명
+    // -------------------------------------------------------------------------
+
+    /**
+     * v3.3: 증강 3장 모달의 **화면 위치별** 슬롯 읽기([com.tfthelper.vision.AugmentSlotReading])로
+     * 리롤 계획을 만든다.
+     *
+     * - 슬롯 번호는 **화면 위치 그대로** 1=왼쪽 · 2=가운데 · 3=오른쪽 (순위 번호와 섞지 않는다).
+     * - DB 에 없는 카드도 **버리지 않는다** — 효과문으로 [AugmentFallbackEvaluator] 가 [추정] 차선/리롤을 판단해
+     *   3칸 모두를 돌려준다.
+     * - 오버레이에 가렸거나 미인식인 칸도 빠뜨리지 않고 `readable=false` 로 돌려준다.
+     */
+    fun planSlotsDetailed(
+        slots: List<com.tfthelper.vision.AugmentSlotReading>,
+        compArchetype: String?,
+        stage: String?,
+        rerollAvailable: Boolean = true,
+        fallbackContext: AugmentFallbackContext? = null,
+    ): AugmentRerollPlan {
+        val archetype = normalizeArchetype(compArchetype)
+        val stageKey = normalizeStage(stage)
+        val ordered = slots.sortedBy { it.slot }
+        if (ordered.isEmpty()) {
+            return AugmentRerollPlan(emptyList(), "증강 카드가 감지되지 않았습니다", emptyList(), null)
+        }
+        val ctx = fallbackContext ?: AugmentFallbackContext()
+        val advices = ordered.map { s ->
+            if (!s.readable) {
+                val title = if (s.occluded) "가려짐" else "미인식"
+                val rec = AugmentRecommendation(
+                    rank = 0,
+                    offeredText = title,
+                    augment = null,
+                    matchScore = 0.0,
+                    score = 0.0,
+                    tierScore = 0.0,
+                    rarityScore = 0.0,
+                    fitScore = 0.0,
+                    stageScore = 0.0,
+                    reasonKo = "카드를 읽지 못했습니다",
+                )
+                AugmentSlotAdvice(
+                    slot = s.slot,
+                    rec = rec,
+                    action = AugmentAction.HOLD,
+                    actionReasonKo = if (s.occluded) "오버레이가 이 칸을 가리고 있음" else "OCR 이 이 칸을 읽지 못함",
+                    titleKo = title,
+                    tierLabelKo = "미인식",
+                    conclusionKo = if (s.occluded) "가려짐 — 오버레이를 잠시 접거나 비켜 두세요" else "미인식 — 카드 글씨가 선명할 때 다시 보세요",
+                    effectLineKo = "",
+                    estimated = false,
+                    readable = false,
+                    occluded = s.occluded,
+                    dbMatched = false,
+                )
+            } else if (s.matchedName != null) {
+                val rec = scoreOne(s.matchedName, archetype, stageKey)
+                val aug = rec.augment!!
+                val (action, conclusion) = classifyV33(rec, aug.tier)
+                AugmentSlotAdvice(
+                    slot = s.slot,
+                    rec = rec,
+                    action = action,
+                    actionReasonKo = buildReason(aug, archetype, stageKey, rec.fitScore),
+                    titleKo = aug.displayName,
+                    tierLabelKo = aug.tier.ifBlank { "-" },
+                    conclusionKo = conclusion,
+                    effectLineKo = AugmentFallbackEvaluator.summarize(
+                        aug.effectKo.ifBlank { aug.noteKo }.ifBlank { aug.nameEn },
+                        46,
+                    ),
+                    estimated = false,
+                    readable = true,
+                    occluded = s.occluded,
+                    dbMatched = true,
+                )
+            } else {
+                // DB 미등록 — 카드 본문(OCR)으로 [추정] 차선 판단. 티어는 지어내지 않는다.
+                val verdict = AugmentFallbackEvaluator.evaluate(
+                    title = s.title,
+                    effectText = s.effectText.ifBlank { s.title.orEmpty() },
+                    activeCompUnitNamesKo = ctx.compUnitNamesKo,
+                    activeCompTraitNamesKo = ctx.compTraitNamesKo,
+                    championTraitsByNameKo = ctx.championTraitsByNameKo,
+                    archetype = archetype,
+                    knownChampionNamesKo = ctx.knownChampionNamesKo,
+                )
+                val title = s.title?.takeIf { it.isNotBlank() } ?: "(제목 미인식)"
+                val rec = AugmentRecommendation(
+                    rank = 0,
+                    offeredText = title,
+                    augment = null,
+                    matchScore = 0.0,
+                    score = 3.0,
+                    tierScore = 3.0,
+                    rarityScore = 0.0,
+                    fitScore = 0.0,
+                    stageScore = 0.0,
+                    reasonKo = verdict.reasonKo,
+                )
+                AugmentSlotAdvice(
+                    slot = s.slot,
+                    rec = rec,
+                    action = verdict.action,
+                    actionReasonKo = verdict.reasonKo,
+                    titleKo = title,
+                    tierLabelKo = "DB 미등록 · 추정",
+                    conclusionKo = verdict.conclusionKo,
+                    effectLineKo = verdict.effectSummaryKo,
+                    estimated = true,
+                    readable = true,
+                    occluded = s.occluded,
+                    dbMatched = false,
+                )
+            }
+        }
+
+        val readableSlots = advices.filter { it.readable }
+        val rerollSlots = readableSlots.filter { it.action == AugmentAction.REROLL }
+        val keepSlots = readableSlots.filter { it.action != AugmentAction.REROLL }
+        val bestKeep = keepSlots.maxByOrNull { it.rec.score }
+
+        fun pos(slot: Int): String = when (slot) {
+            1 -> "왼쪽(1)"
+            2 -> "가운데(2)"
+            3 -> "오른쪽(3)"
+            else -> "#${slot}"
+        }
+
+        val route = when {
+            readableSlots.isEmpty() -> "증강 카드를 읽지 못했습니다 — 오버레이를 비켜 두거나 화면을 다시 보세요"
+            !rerollAvailable -> {
+                val pick = bestKeep ?: readableSlots.first()
+                "리롤 불가 — ${pos(pick.slot)} ${pick.titleKo} 우선 선택 추천 (리롤 토큰 없음)"
+            }
+            rerollSlots.isEmpty() -> {
+                val pick = bestKeep ?: readableSlots.maxByOrNull { it.rec.score }!!
+                if (keepSlots.any { it.action == AugmentAction.PICK }) {
+                    "${pos(pick.slot)} ${pick.titleKo} 바로 선택 추천 (리롤 아껴 두기)"
+                } else {
+                    "${pos(pick.slot)} ${pick.titleKo} 우선 선택 추천 (전부 보험권 — 리롤 아껴 두기)"
+                }
+            }
+            keepSlots.isEmpty() -> {
+                val order = rerollSlots.sortedWith(
+                    compareBy<AugmentSlotAdvice> { it.rec.score }.thenByDescending { it.slot }
+                ).map { pos(it.slot) }
+                "${readableSlots.size}개 전부 약함 → ${order.joinToString(" → ")} 순서대로 리롤 추천"
+            }
+            else -> {
+                val order = rerollSlots.sortedWith(
+                    compareBy<AugmentSlotAdvice> { it.rec.score }.thenByDescending { it.slot }
+                ).map { pos(it.slot) }
+                val keepPart = "${pos(bestKeep!!.slot)} ${bestKeep.titleKo} 냅두고"
+                val rerollPart = "${order.joinToString("·")} 리롤 고려"
+                "$keepPart → $rerollPart"
+            }
+        }
+        return AugmentRerollPlan(
+            slots = advices,
+            routeKo = route,
+            rerollSlots = rerollSlots.map { it.slot },
+            keepSlot = bestKeep?.slot,
+        )
+    }
+
+    /** v3.3: 쉬운 1초 요약용 문구 — 집기/킵/리롤 + 한 줄 결론. */
+    private fun classifyV33(rec: AugmentRecommendation, tier: String): Pair<AugmentAction, String> {
+        val t = tier.trim().uppercase(Locale.ROOT)
+        val action = when {
+            t == "S" -> AugmentAction.PICK
+            rec.score >= 10.5 -> AugmentAction.PICK
+            t == "A" && rec.fitScore >= 2.0 && rec.score >= 9.0 -> AugmentAction.PICK
+            t == "C" || t == "D" -> AugmentAction.REROLL
+            rec.score <= 5.0 -> AugmentAction.REROLL
+            t == "B" && rec.score < 5.5 -> AugmentAction.REROLL
+            else -> AugmentAction.HOLD
+        }
+        val conclusion = when (action) {
+            AugmentAction.PICK -> if (t == "S") "지금 덱에 딱 맞음! 바로 집으세요" else "덱 궁합 좋음 — 바로 집으세요"
+            AugmentAction.HOLD -> "무난해서 킵, 안 좋은 칸만 리롤"
+            AugmentAction.REROLL -> "약하거나 덱과 안 맞음 → 리롤"
+        }
+        return action to conclusion
     }
 
     private fun normalizeArchetype(compArchetype: String?): String =

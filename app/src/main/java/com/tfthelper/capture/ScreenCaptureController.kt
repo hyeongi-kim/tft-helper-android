@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.util.DisplayMetrics
+import android.view.Display
 import android.view.WindowManager
 import java.util.concurrent.atomic.AtomicLong
 
@@ -54,6 +55,22 @@ class ScreenCaptureController(
 
     private var imageReader: ImageReader? = null
     private var virtualDisplay: VirtualDisplay? = null
+    private var currentSpec: DisplaySpec? = null
+
+    /** v3.3: 화면 회전/분할으로 해상도가 바뀌면 VirtualDisplay·ImageReader 를 새 크기로 다시 맞춘다. */
+    private val displayManager: DisplayManager by lazy {
+        context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    }
+
+    private val displayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) = Unit
+        override fun onDisplayRemoved(displayId: Int) = Unit
+        override fun onDisplayChanged(displayId: Int) {
+            if (displayId == Display.DEFAULT_DISPLAY) {
+                captureHandler.post { handleDisplayChange() }
+            }
+        }
+    }
 
     @Volatile
     private var released: Boolean = false
@@ -69,6 +86,7 @@ class ScreenCaptureController(
     fun start() {
         if (released) return
         val spec = resolveDisplaySpec()
+        currentSpec = spec
         val reader = ImageReader.newInstance(spec.width, spec.height, PixelFormat.RGBA_8888, MAX_IMAGES)
         imageReader = reader
         // Android 14+: createVirtualDisplay 전에 콜백 등록 필수
@@ -84,6 +102,43 @@ class ScreenCaptureController(
             null,
             captureHandler,
         )
+        try {
+            displayManager.registerDisplayListener(displayListener, captureHandler)
+        } catch (_: Exception) {
+        }
+    }
+
+    /**
+     * v3.3: 화면이 회전(세로↔가로)하거나 해상도가 바뀌면 — 캡처 시작 시 세로였다가 TFT(가로)로 넘어가면
+     * VirtualDisplay 가 세로 크기 그대로 남아 프레임이 회전·레터박스되어 모든 ROI 가 어긋난다.
+     * 새 크기의 ImageReader 를 만들고 VirtualDisplay.resize + setSurface 로 즉시 교체한다.
+     */
+    private fun handleDisplayChange() {
+        if (released) return
+        val spec = try {
+            resolveDisplaySpec()
+        } catch (_: Throwable) {
+            return
+        }
+        val cur = currentSpec
+        if (cur != null && cur.width == spec.width && cur.height == spec.height && cur.densityDpi == spec.densityDpi) return
+        val vd = virtualDisplay ?: return
+        try {
+            val reader = ImageReader.newInstance(spec.width, spec.height, PixelFormat.RGBA_8888, MAX_IMAGES)
+            reader.setOnImageAvailableListener({ r -> onImageAvailable(r) }, captureHandler)
+            vd.resize(spec.width, spec.height, spec.densityDpi)
+            vd.setSurface(reader.surface)
+            val old = imageReader
+            imageReader = reader
+            currentSpec = spec
+            try {
+                old?.setOnImageAvailableListener(null, null)
+                old?.close()
+            } catch (_: Exception) {
+            }
+        } catch (t: Throwable) {
+            listener.onCaptureError("화면 크기 변경 실패: ${t.message ?: t.javaClass.simpleName}")
+        }
     }
 
     /** 다음 프레임을 간격 제한 없이 즉시 처리하도록 요청한다(수동 새로고침용). */
@@ -118,6 +173,10 @@ class ScreenCaptureController(
         } catch (_: Exception) {
         }
         imageReader = null
+        try {
+            displayManager.unregisterDisplayListener(displayListener)
+        } catch (_: Exception) {
+        }
         try {
             mediaProjection.unregisterCallback(projectionCallback)
         } catch (_: Exception) {

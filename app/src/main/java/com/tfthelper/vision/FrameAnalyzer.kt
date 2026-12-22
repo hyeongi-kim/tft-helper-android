@@ -20,8 +20,14 @@ data class DetectedGameState(
     val gold: Int? = null,
     /** `synergy_panel` OCR 로 읽은 특성 key/이름 (v2). */
     val traits: List<String> = emptyList(),
-    /** 증강 선택 화면에서 읽은 3장의 증강 이름 (v2). */
+    /** 증강 선택 화면에서 읽은 3장의 증강 이름 (v2). v3.3부터는 슬롯 순서(왼→오) 그대로이며 DB 미등록 제목도 포함한다. */
     val augmentOffers: List<String> = emptyList(),
+    /** v3.3: 증강 3장 모달의 화면 위치별 읽기 결과(1=왼·2=가운데·3=오른). 모달이 보일 때 항상 3칸. */
+    val augmentSlots: List<AugmentSlotReading> = emptyList(),
+    /** v3.3: 3장 선택 모달이 확인된 프레임인지(2칸 이상 제목 읽힘 또는 "하나 선택" 헤더 + 1칸). */
+    val augmentModalVisible: Boolean = false,
+    /** v3.3: 증강 모달형 어두운 배경 게이트는 통과했는지(확인은 부족 — 가려짐 등으로 이전 상태 유지용). */
+    val augmentGateDark: Boolean = false,
     /** v3.1: 모루(유물/빛나는 아이템) 3~4지선다에서 엄격 매칭된 실데이터 아이템 이름. 2개 이상일 때만 채운다. */
     val anvilOffers: List<String> = emptyList(),
     /** v3.2: 상점 5칸 이어 스트립에서 엄격 매칭된 챔피언 한글 이름(슬롯 순서). */
@@ -38,6 +44,8 @@ data class DetectedGameState(
     val source: String = "unknown",
     /** 오버레이 상태줄에 표시할 짧은 메모(예: 데모 시나리오 이름). */
     val notes: List<String> = emptyList(),
+    /** v3.3: 실기기 진단 한 줄 — 프레임 크기 · 게이트 통과 · OCR 원문 · 잡힌 예외. */
+    val diagnostic: String? = null,
 ) {
     val isEmpty: Boolean
         get() = units.isEmpty() && items.isEmpty() && components.isEmpty() && stage == null && level == null && gold == null
@@ -352,6 +360,18 @@ class DemoFrameAnalyzer(
 }
 
 /**
+ * v3.3: 증강 모달 확정 규칙 (순수 함수 — JVM 테스트용).
+ *
+ * - 3장 중 **2칸 이상 제목이 읽히면** 모달 확정.
+ * - 1칸만 읽혔을 때는 상단 "하나 선택" 헤더까지 확인되야 모달 확정(오버레이가 나머지를 가렸을 때).
+ * - 선택 후 뜨는 단일 `증강` 팝업(65284)은 카드 1장·헤더 없음 → **모달 아님** (오탐 방지).
+ */
+object AugmentModalConfirm {
+    fun confirm(readableSlots: Int, headerSeen: Boolean): Boolean =
+        readableSlots >= 2 || (readableSlots >= 1 && headerSeen)
+}
+
+/**
  * ML Kit Korean OCR 연동 훅.
  *
  * 기본 구현: [KoreanMlKitOcrHooks] 가 [MlKitOcrEngine] (Google ML Kit Korean Text Recognition) 으로
@@ -379,6 +399,15 @@ interface OcrHooks {
 
     /** `augment_cards` 크롭(증강 선택 3장)에서 증강 이름을 읽는다. */
     fun readAugmentOffers(crop: Bitmap): List<String> = emptyList()
+
+    /**
+     * v3.3: `augment_cards` 크롭에서 카드 3칸(화면 위치 1=왼·2=가운데·3=오른)의 제목·본문·DB 매칭을 읽는다.
+     * 기본 구현은 빈 목록 → 분석기는 이때 구 `readAugmentOffers` 로 폴백한다.
+     */
+    fun readAugmentSlots(crop: Bitmap): List<AugmentSlotReading> = emptyList()
+
+    /** v3.3: 증강 모달 상단 제목("하나 선택")이 보이는지. 선택 팝업(단일 카드) 오탐 방지에 쓴다. */
+    fun readAugmentHeader(crop: Bitmap): Boolean = false
 
     /** v3.1: `anvil_cards` 크롭(모루/빛나는 아이템 3~4지선다)에서 엄격 매칭된 아이템 이름. */
     fun readAnvilOffers(crop: Bitmap): List<String> = emptyList()
@@ -462,6 +491,40 @@ class MlKitFrameAnalyzer(
 
     override val name: String = "ML Kit OCR/템플릿 분석기"
 
+    /**
+     * v3.3: 우리 오버레이 창이 이번 프레임에서 덮고 있는 화면 영역(정규화 좌표).
+     * 펼친 패널이 게임 ROI(스테이지·증강 카드 등)를 가리면 그 안의 OCR 결과는 게임이 아니라 오버레이 글자이므로
+     * '가려짐'으로 표시해 상태를 망가뜨리지 않는다 — 실기기 65282 자체 가림(self-occlusion) 대응.
+     */
+    @Volatile
+    var overlayOcclusion: NormalizedRect? = null
+
+    private fun occludedFraction(r: NormalizedRect): Float {
+        val o = overlayOcclusion ?: return 0f
+        val l = maxOf(r.left, o.left)
+        val t = maxOf(r.top, o.top)
+        val rr = minOf(r.right, o.right)
+        val b = minOf(r.bottom, o.bottom)
+        if (rr <= l || b <= t) return 0f
+        val area = (r.right - r.left) * (r.bottom - r.top)
+        if (area <= 0f) return 0f
+        return ((rr - l) * (b - t)) / area
+    }
+
+    private fun occludedRoi(rois: RoiProfile, roiName: String, threshold: Float = 0.35f): Boolean {
+        val box = rois.roi(roiName)?.box ?: return false
+        return occludedFraction(box) >= threshold
+    }
+
+    /** 증강 카드 3칸 중 slot(1..3) 열의 가로 밴드 영역. */
+    private fun augmentColumnBand(rois: RoiProfile, slot: Int): NormalizedRect? {
+        val box = rois.roi(RoiNames.AUGMENT_CARDS)?.box ?: return null
+        val w = box.right - box.left
+        val l = box.left + w * (slot - 1) / 3f
+        val r = box.left + w * slot / 3f
+        return NormalizedRect(l, box.top, r, box.bottom)
+    }
+
     override fun analyze(frame: Bitmap?, rois: RoiProfile?): DetectedGameState {
         if (frame == null) {
             return DetectedGameState(source = name, notes = listOf("프레임 없음"))
@@ -471,29 +534,53 @@ class MlKitFrameAnalyzer(
         }
         val notes = ArrayList<String>()
         val confidences = ArrayList<Float>()
+        val diag = ArrayList<String>()
+        diag.add("프레임 ${frame.width}×${frame.height}")
+        val errors = ArrayList<String>()
 
-        val stage = rois.crop(frame, RoiNames.STAGE_ROUND)?.let { ocrHooks.readStageRound(it) }
-        if (stage != null) confidences.add(0.8f) else notes.add("stage_round 미인식")
+        fun <T> safely(label: String, block: () -> T, fallback: T): T = try {
+            block()
+        } catch (t: Throwable) {
+            errors.add("$label:${t.message ?: t.javaClass.simpleName}")
+            fallback
+        }
+
+        // ---------------- 스테이지 · 레벨 · 골드 ----------------
+        val stageOccluded = occludedRoi(rois, RoiNames.STAGE_ROUND, 0.5f)
+        val stage = safely("stage", {
+            if (stageOccluded) null else rois.crop(frame, RoiNames.STAGE_ROUND)?.let { ocrHooks.readStageRound(it) }
+        }, null)
+        if (stage != null) confidences.add(0.8f) else notes.add(if (stageOccluded) "stage_round 가림(오버레이)" else "stage_round 미인식")
+        diag.add(if (stage != null) "stage $stage" else "stage ✗${if (stageOccluded) "(가림)" else ""}")
 
         // v3.2: 레벨은 좌하단 레벨 배지 숫자 원(level_badge)을 우선, 없으면 기존 level_xp 크롭으로 폴백
-        val level = (rois.crop(frame, RoiNames.LEVEL_BADGE)?.let { ocrHooks.readLevel(it) })
-            ?: rois.crop(frame, RoiNames.LEVEL_XP)?.let { ocrHooks.readLevel(it) }
+        val level = safely("level", {
+            (if (!occludedRoi(rois, RoiNames.LEVEL_BADGE, 0.5f)) rois.crop(frame, RoiNames.LEVEL_BADGE)?.let { ocrHooks.readLevel(it) } else null)
+                ?: (if (!occludedRoi(rois, RoiNames.LEVEL_XP, 0.5f)) rois.crop(frame, RoiNames.LEVEL_XP)?.let { ocrHooks.readLevel(it) } else null)
+        }, null)
         if (level != null) confidences.add(0.8f) else notes.add("level_xp 미인식")
+        diag.add(if (level != null) "lv $level" else "lv ✗")
 
         // v3.2: 골드는 우하단 동전 숫자(gold_value)를 우선, 없으면 기존 gold_streak 크롭으로 폴백
-        val gold = (rois.crop(frame, RoiNames.GOLD_VALUE)?.let { ocrHooks.readGold(it) })
-            ?: rois.crop(frame, RoiNames.GOLD_STREAK)?.let { ocrHooks.readGold(it) }
+        val gold = safely("gold", {
+            (if (!occludedRoi(rois, RoiNames.GOLD_VALUE, 0.5f)) rois.crop(frame, RoiNames.GOLD_VALUE)?.let { ocrHooks.readGold(it) } else null)
+                ?: (if (!occludedRoi(rois, RoiNames.GOLD_STREAK, 0.5f)) rois.crop(frame, RoiNames.GOLD_STREAK)?.let { ocrHooks.readGold(it) } else null)
+        }, null)
         if (gold != null) confidences.add(0.7f) else notes.add("gold_streak 미인식")
+        diag.add(if (gold != null) "gold $gold" else "gold ✗")
 
-        val synergyCrop = rois.crop(frame, RoiNames.SYNERGY_PANEL)
-        val traits = synergyCrop?.let { ocrHooks.readTraits(it) } ?: emptyList()
-        val synergyUnits = synergyCrop?.let { ocrHooks.readUnitsFromSynergy(it) } ?: emptyList()
+        // ---------------- 시너지 패널 ----------------
+        val synergyOccluded = occludedRoi(rois, RoiNames.SYNERGY_PANEL, 0.6f)
+        val synergyCrop = if (synergyOccluded) null else rois.crop(frame, RoiNames.SYNERGY_PANEL)
+        val traits = safely("traits", { synergyCrop?.let { ocrHooks.readTraits(it) } ?: emptyList() }, emptyList())
+        val synergyUnits = safely("synergyUnits", { synergyCrop?.let { ocrHooks.readUnitsFromSynergy(it) } ?: emptyList() }, emptyList())
         if (traits.isNotEmpty() || synergyUnits.isNotEmpty()) confidences.add(0.6f) else notes.add("synergy_panel 미인식")
+        diag.add("syn ${traits.size}")
 
-        // v3: 피해량 창 패널 소유자 판별 — 헤더 OCR 로 내 닉네임이 어느 쪽에 있는지 확인, 실패 시 기본 배치(우측=내 팀)
-        val leftHeaderText = rois.crop(frame, RoiNames.DAMAGE_HEADER_LEFT)?.let { ocrHooks.readHeaderText(it) }
-        val rightHeaderText = rois.crop(frame, RoiNames.DAMAGE_HEADER_RIGHT)?.let { ocrHooks.readHeaderText(it) }
-        val ownership = PanelOwnershipResolver.resolve(leftHeaderText, rightHeaderText, nicknameProvider())
+        // ---------------- 피해량 창 (패널 소유자 판별 + 초상화) ----------------
+        val leftHeaderText = safely("hdrL", { rois.crop(frame, RoiNames.DAMAGE_HEADER_LEFT)?.let { ocrHooks.readHeaderText(it) } }, null)
+        val rightHeaderText = safely("hdrR", { rois.crop(frame, RoiNames.DAMAGE_HEADER_RIGHT)?.let { ocrHooks.readHeaderText(it) } }, null)
+        val ownership = safely("ownership", { PanelOwnershipResolver.resolve(leftHeaderText, rightHeaderText, nicknameProvider()) }, PanelOwnershipResolver.resolve(null, null, nicknameProvider()))
         val ownRoi = if (ownership.ownSide == PanelSide.RIGHT) RoiNames.DAMAGE_RIGHT else RoiNames.DAMAGE_LEFT
         val oppRoi = if (ownership.opponentSide == PanelSide.LEFT) RoiNames.DAMAGE_LEFT else RoiNames.DAMAGE_RIGHT
         notes.add(
@@ -504,9 +591,9 @@ class MlKitFrameAnalyzer(
             }
         )
 
-        val boardUnits = rois.crop(frame, ownRoi)
-            ?.let { portraitHooks.matchOwnBoard(it) }
-            ?: emptyList()
+        val boardUnits = safely("ownBoard", {
+            if (occludedRoi(rois, ownRoi, 0.5f)) emptyList() else rois.crop(frame, ownRoi)?.let { portraitHooks.matchOwnBoard(it) } ?: emptyList()
+        }, emptyList())
         val ownScanSummary = portraitHooks.scanSummary()
         if (boardUnits.isNotEmpty()) {
             confidences.add(0.7f)
@@ -514,14 +601,18 @@ class MlKitFrameAnalyzer(
         } else {
             notes.add(ownScanSummary ?: "damage_right 템플릿 미연결(선택 기능)")
         }
+        diag.add("board ${boardUnits.size}")
 
-        val items = rois.crop(frame, RoiNames.ITEM_BENCH)?.let { crop ->
-            val matched = portraitHooks.matchItems(crop)
-            if (matched.isEmpty()) ocrHooks.readItemBenchText(crop) else matched
-        } ?: emptyList()
-        val components = rois.crop(frame, RoiNames.ITEM_BENCH)
-            ?.let { portraitHooks.matchComponents(it) }
-            ?: emptyList()
+        // ---------------- 아이템 창 ----------------
+        val itemOccluded = occludedRoi(rois, RoiNames.ITEM_BENCH, 0.6f)
+        val benchCrop = if (itemOccluded) null else rois.crop(frame, RoiNames.ITEM_BENCH)
+        val items = safely("items", {
+            benchCrop?.let { crop ->
+                val matched = portraitHooks.matchItems(crop)
+                if (matched.isEmpty()) ocrHooks.readItemBenchText(crop) else matched
+            } ?: emptyList()
+        }, emptyList())
+        val components = safely("components", { benchCrop?.let { portraitHooks.matchComponents(it) } ?: emptyList() }, emptyList())
         val benchSummary = portraitHooks.scanSummary()
         if (items.isNotEmpty() || components.isNotEmpty()) {
             confidences.add(0.7f)
@@ -529,10 +620,11 @@ class MlKitFrameAnalyzer(
         } else if (benchSummary != null) {
             notes.add(benchSummary)
         }
+        diag.add("item ${items.size}+${components.size}조각")
 
-        val opponentUnits = rois.crop(frame, oppRoi)
-            ?.let { portraitHooks.matchOpponentBoard(it) }
-            ?: emptyList()
+        val opponentUnits = safely("oppBoard", {
+            if (occludedRoi(rois, oppRoi, 0.5f)) emptyList() else rois.crop(frame, oppRoi)?.let { portraitHooks.matchOpponentBoard(it) } ?: emptyList()
+        }, emptyList())
         val oppScanSummary = portraitHooks.scanSummary()
         if (opponentUnits.isNotEmpty()) {
             notes.add("상대 보드(2D 초상화): ${opponentUnits.joinToString(", ")}")
@@ -540,27 +632,65 @@ class MlKitFrameAnalyzer(
             notes.add(oppScanSummary)
         }
 
-        // v3.2: 증강 선택 화면(3장) — v3.1 의 스테이지(2-1/3-2/4-2) 제한은 톡톡이의 시험(1-5 증강)을 놓쳐서 제거하고,
-        // 카드 영역이 어두운 모달 배경인지(픽셀 게이트)로만 거른다. 모달이 없으면 OCR 자체를 하지 않는다.
+        // ---------------- 증강 3장 선택 모달 (v3.3: 화면 위치 1/2/3 고정) ----------------
         val augmentCrop = rois.crop(frame, RoiNames.AUGMENT_CARDS)
-        val augmentOffers = if (augmentCrop != null && VisionGates.looksLikeAugmentModal(augmentCrop.toRgbImage())) {
-            ocrHooks.readAugmentOffers(augmentCrop)
+        val augmentGateDark = augmentCrop != null && safely("augGate", { VisionGates.looksLikeAugmentModal(augmentCrop.toRgbImage()) }, false)
+        var augmentSlots: List<AugmentSlotReading> = emptyList()
+        var augmentModalVisible = false
+        var augmentOffers: List<String> = emptyList()
+        if (augmentCrop != null && augmentGateDark) {
+            val headerOccluded = occludedRoi(rois, RoiNames.AUGMENT_HEADER, 0.5f)
+            val headerSeen = safely("augHeader", {
+                if (headerOccluded) false else rois.crop(frame, RoiNames.AUGMENT_HEADER)?.let { ocrHooks.readAugmentHeader(it) } ?: false
+            }, false)
+            val raw = safely("augSlots", { ocrHooks.readAugmentSlots(augmentCrop) }, emptyList())
+            // 훅이 위치 기반 슬롯 읽기를 구현하지 않은 경우(구 훅·테스트) → 기존 readAugmentOffers 로 폴백
+            val slotsFromHook: List<AugmentSlotReading> = if (raw.isNotEmpty()) {
+                raw
+            } else {
+                val legacy = safely("augLegacy", { ocrHooks.readAugmentOffers(augmentCrop) }, emptyList())
+                legacy.mapIndexed { i, name ->
+                    AugmentSlotReading(slot = i + 1, title = name, matchedName = name)
+                }
+            }
+            // 3칸으로 정리 + 오버레이가 가린 칸은 '가려짐'으로 표시(오버레이 글자를 게임 제목으로 오인하지 않도록)
+            val normalized = (1..3).map { slot ->
+                val base = slotsFromHook.firstOrNull { it.slot == slot }
+                    ?: AugmentSlotReading(slot = slot, title = null, matchedName = null)
+                val occ = (augmentColumnBand(rois, slot)?.let { occludedFraction(it) >= 0.35f } ?: false)
+                if (occ) base.copy(title = null, matchedName = null, effectText = "", occluded = true) else base
+            }
+            val readable = normalized.count { it.readable }
+            val visible = AugmentModalConfirm.confirm(readable, headerSeen)
+            if (visible) {
+                augmentModalVisible = true
+                augmentSlots = normalized
+                augmentOffers = normalized.mapNotNull { it.matchedName ?: it.title }.filter { it.isNotBlank() }
+                confidences.add(0.65f)
+                notes.add("증강 선택 감지: " + normalized.joinToString(", ") { s ->
+                    val n = s.matchedName ?: s.title
+                    when {
+                        s.occluded -> "#${s.slot} 가림"
+                        n == null -> "#${s.slot} 미인식"
+                        s.matchedName == null -> "#${s.slot} $n(DB미등록)"
+                        else -> "#${s.slot} $n"
+                    }
+                })
+            } else {
+                notes.add("증강 모달형 배경이지만 카드 확인 부족($readable/3칸${if (headerSeen) ", 헤더✓" else ""}) — 선택 팝업/가림으로 간주")
+            }
+            diag.add("aug gate✓ $readable/3칸${if (headerSeen) " 헤더✓" else ""}${if (visible) "" else " (미확정)"}")
         } else {
-            emptyList()
-        }
-        if (augmentOffers.isNotEmpty()) {
-            confidences.add(0.65f)
-            notes.add("증강 선택 감지: ${augmentOffers.joinToString(", ")}")
+            diag.add("aug gate✗")
         }
 
-        // v3.2: 모루 모달(상단 하프, 65263) — 한 번의 OCR 로 유물/빛나는 아이템(엄격)과 조각 모루 4지선다(엄격)를 함께 읽는다.
-        // 픽셀 게이트(어두운 모달 배경)를 통과하고, 증강 모달이 아닐 때만 시도.
+        // ---------------- 모루 모달 (v3.2) ----------------
         var anvilOffers: List<String> = emptyList()
         var componentAnvilOffers: List<String> = emptyList()
         if (augmentOffers.isEmpty()) {
             val anvilCrop = rois.crop(frame, RoiNames.ANVIL_CARDS)
-            if (anvilCrop != null && VisionGates.looksLikeAnvilModal(anvilCrop.toRgbImage())) {
-                val (specialRaw, componentRaw) = ocrHooks.readAnvilOffersBoth(anvilCrop)
+            if (anvilCrop != null && safely("anvilGate", { VisionGates.looksLikeAnvilModal(anvilCrop.toRgbImage()) }, false)) {
+                val (specialRaw, componentRaw) = safely("anvilOcr", { ocrHooks.readAnvilOffersBoth(anvilCrop) }, emptyList<String>() to emptyList())
                 anvilOffers = if (specialRaw.size >= 2) specialRaw else emptyList()
                 componentAnvilOffers = if (componentRaw.size >= 2) componentRaw else emptyList()
             }
@@ -574,29 +704,32 @@ class MlKitFrameAnalyzer(
             notes.add("조각 모루 선택 감지: ${componentAnvilOffers.joinToString(", ")}")
         }
 
-        // v3.2: 상점 5칸 이어 스트립(65255) — 픽셀 게이트 통과 시에만 엄격 한국어 챔피언 이름 OCR
+        // ---------------- 상점 5칸 ----------------
         val shopCrop = rois.crop(frame, RoiNames.SHOP_CARDS)
-        val shopOffers = if (shopCrop != null && VisionGates.looksLikeShopStrip(shopCrop.toRgbImage())) {
-            ocrHooks.readShopOffers(shopCrop)
-        } else {
-            emptyList()
-        }
+        val shopOffers = safely("shop", {
+            if (shopCrop != null && VisionGates.looksLikeShopStrip(shopCrop.toRgbImage())) {
+                ocrHooks.readShopOffers(shopCrop)
+            } else emptyList()
+        }, emptyList())
         if (shopOffers.isNotEmpty()) {
             confidences.add(0.6f)
             notes.add("상점 감지: ${shopOffers.joinToString(", ")}")
         }
+        if (shopOffers.isNotEmpty()) diag.add("shop ${shopOffers.size}")
 
-        // v3.2: 우측 기물 정보창(대기석/보드 기물 탭, 65271/65273) — 픽셀 게이트 통과 시에만 엄격 이름 OCR
+        // ---------------- 우측 기물 정보창 ----------------
         val unitInfoCrop = rois.crop(frame, RoiNames.UNIT_INFO_PANEL)
-        val unitInfoName = if (unitInfoCrop != null && VisionGates.looksLikeUnitInfoStrip(unitInfoCrop.toRgbImage())) {
-            ocrHooks.readUnitInfoName(unitInfoCrop)
-        } else {
-            null
-        }
+        val unitInfoGate = unitInfoCrop != null && safely("infoGate", { VisionGates.looksLikeUnitInfoStrip(unitInfoCrop.toRgbImage()) }, false)
+        val unitInfoName = safely("unitInfo", {
+            if (unitInfoCrop != null && unitInfoGate && !occludedRoi(rois, RoiNames.UNIT_INFO_PANEL, 0.5f)) {
+                ocrHooks.readUnitInfoName(unitInfoCrop)
+            } else null
+        }, null)
         if (unitInfoName != null) {
             confidences.add(0.65f)
             notes.add("기물 정보창 감지: $unitInfoName")
         }
+        diag.add("info ${unitInfoName ?: (if (unitInfoGate) "gate✓ OCR✗" else "gate✗")}")
 
         val units = (synergyUnits + boardUnits).distinct()
         val confidence = if (confidences.isEmpty()) 0f else confidences.average().toFloat()
@@ -606,7 +739,6 @@ class MlKitFrameAnalyzer(
         }
 
         // v3.2: 상대 보드 관찰은 상대 닉네임이 실제로 읽혔을 때만(진짜 PvP).
-        // 양쪽 헤더가 '가한 피해량'뿐인 PvE/연습 모드(65265 등)의 좌우 열을 상대 보드로 오인하지 않는다.
         val opponentNickname = ownership.opponentNickname?.takeIf { it.isNotBlank() }
         val opponents = if (opponentUnits.isEmpty() || opponentNickname == null) {
             if (opponentUnits.isNotEmpty()) {
@@ -623,6 +755,9 @@ class MlKitFrameAnalyzer(
             )
         }
 
+        if (errors.isNotEmpty()) diag.add("⚠ " + errors.joinToString("; "))
+        if (augmentGateDark && !augmentModalVisible) diag.add("모달배경✓ 확인부족")
+
         return DetectedGameState(
             units = units,
             items = items.distinct(),
@@ -632,6 +767,9 @@ class MlKitFrameAnalyzer(
             gold = gold,
             traits = traits.distinct(),
             augmentOffers = augmentOffers.distinct(),
+            augmentSlots = augmentSlots,
+            augmentModalVisible = augmentModalVisible,
+            augmentGateDark = augmentGateDark,
             anvilOffers = anvilOffers.distinct(),
             shopOffers = shopOffers.distinct(),
             unitInfoName = unitInfoName,
@@ -640,6 +778,7 @@ class MlKitFrameAnalyzer(
             confidence = confidence,
             source = name,
             notes = notes,
+            diagnostic = diag.joinToString(" · "),
         )
     }
 

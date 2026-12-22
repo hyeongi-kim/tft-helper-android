@@ -461,11 +461,21 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
                 var k = 0
                 while (k < edges.size - 1) {
                     val e1 = edges[k]
-                    val e2 = edges[k + 1]
-                    val ww = e2[1] - e1[0]
-                    if (ww >= 0.7f * slotW && ww <= 1.25f * slotW) {
-                        addDedup(slots, PixelBox(e1[0], t.y0, e2[1], b.y1))
-                        k += 2
+                    // v3.3: 바로 다음 테두리(k+1)만 보지 않고 폭이 0.7~1.25×slotW 인 "다음 기둥"을 찾는다.
+                    // (실기기 65278/65284/65271 첫 칸 — 금색 아이콘 내부의 금색 세로줄이 사이에 끼어
+                    //  k,k+1 짝짓기가 깨지면서 왼쪽 위 칸을 통째로 놓쳤다)
+                    var matchedJ = -1
+                    for (j in k + 1 until edges.size) {
+                        val ww = edges[j][1] - e1[0]
+                        if (ww > 1.25f * slotW) break
+                        if (ww >= 0.7f * slotW) {
+                            matchedJ = j
+                            break
+                        }
+                    }
+                    if (matchedJ >= 0) {
+                        addDedup(slots, PixelBox(e1[0], t.y0, edges[matchedJ][1], b.y1))
+                        k = matchedJ + 1
                     } else {
                         k += 1
                     }

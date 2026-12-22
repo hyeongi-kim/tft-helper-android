@@ -38,6 +38,7 @@ import com.tfthelper.MainActivity
 import com.tfthelper.R
 import com.tfthelper.augment.AugmentAction
 import com.tfthelper.augment.AugmentAdvisor
+import com.tfthelper.augment.AugmentFallbackContext
 import com.tfthelper.augment.AugmentBook
 import com.tfthelper.augment.AugmentRecommendation
 import com.tfthelper.augment.AugmentRerollPlan
@@ -50,7 +51,10 @@ import com.tfthelper.contest.ContestTracker
 import com.tfthelper.contest.ExternalCompStat
 import com.tfthelper.guide.BuildGuide
 import com.tfthelper.guide.NextActionHint
+import com.tfthelper.guide.PickChecklist
 import com.tfthelper.guide.PillActionFormatter
+import com.tfthelper.guide.PositioningGrid
+import com.tfthelper.guide.UnitChecklistAdvisor
 import com.tfthelper.guide.ShopPickAdvisor
 import com.tfthelper.guide.ShopPickPlan
 import com.tfthelper.guide.TempoAdvisor
@@ -87,6 +91,7 @@ import com.tfthelper.vision.FrameAnalyzer
 import com.tfthelper.vision.IconTemplateMatcher
 import com.tfthelper.vision.KoreanMlKitOcrHooks
 import com.tfthelper.vision.MlKitFrameAnalyzer
+import com.tfthelper.vision.NormalizedRect
 import com.tfthelper.vision.MlKitOcrEngine
 import com.tfthelper.vision.PanelOwnershipResolver
 import com.tfthelper.vision.PortraitHooks
@@ -154,6 +159,12 @@ class OverlayService : Service() {
     private var btnCollapse: View? = null
     private var btnClose: View? = null
     private var tvStateLine: TextView? = null
+    /** v3.3: 실기기 진단 한 줄 (프레임 크기·게이트·OCR·예외) */
+    private var tvDiagLine: TextView? = null
+    /** v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기/2.해금/3.배치 */
+    private var tvChecklist: TextView? = null
+    private var tvBuildPosition: TextView? = null
+    private var positionGridContainer: LinearLayout? = null
     private var chipScroll: HorizontalScrollView? = null
     private var chipContainer: LinearLayout? = null
     private var tvTempoTip: TextView? = null
@@ -197,6 +208,7 @@ class OverlayService : Service() {
     private var augmentAdvisor: AugmentAdvisor? = null
     private var guide: BuildGuide? = null
     private var itemCatalog: ItemCatalog? = null
+    private var unitChecklistAdvisor: UnitChecklistAdvisor? = null
     private var externalStats: Map<String, ExternalCompStat> = emptyMap()
     private var contestTracker: ContestTracker? = null
     private val ocrEngine: MlKitOcrEngine by lazy { MlKitOcrEngine() }
@@ -245,6 +257,7 @@ class OverlayService : Service() {
                     augmentAdvisor = book?.let { AugmentAdvisor(it) }
                     guide = guideData
                     itemCatalog = catalog
+                    unitChecklistAdvisor = guideData?.let { UnitChecklistAdvisor(it) }
                     externalStats = extStats
                     contestTracker = ContestTracker(meta.document.aliases.units)
                     updateMetaInfo()
@@ -628,6 +641,10 @@ class OverlayService : Service() {
         btnCollapse = root.findViewById(R.id.btnCollapse)
         btnClose = root.findViewById(R.id.btnClose)
         tvStateLine = root.findViewById(R.id.tvStateLine)
+        tvDiagLine = root.findViewById(R.id.tvDiagLine)
+        tvChecklist = root.findViewById(R.id.tvChecklist)
+        tvBuildPosition = root.findViewById(R.id.tvBuildPosition)
+        positionGridContainer = root.findViewById(R.id.positionGridContainer)
         chipScroll = root.findViewById(R.id.chipScroll)
         chipContainer = root.findViewById(R.id.chipContainer)
         tvTempoTip = root.findViewById(R.id.tvTempoTip)
@@ -762,6 +779,49 @@ class OverlayService : Service() {
             windowManager.updateViewLayout(root, params)
         } catch (_: Exception) {
         }
+        root.post { refreshOverlayOcclusion() }
+        refreshOverlayOcclusion()
+    }
+
+    /**
+     * v3.3: 펼친 오버레이가 화면의 어디를 가리고 있는지 분석기에 알려준다.
+     * (실기기 65282 처럼 펼친 패널이 스테이지·증강 카드를 덮으면 그 영역 OCR 은 게임이 아니라 오버레이 글씨이므로
+     *  '가려짐'으로 처리해야 상태가 망가지지 않는다)
+     */
+    private fun refreshOverlayOcclusion() {
+        val a = analyzer as? MlKitFrameAnalyzer ?: return
+        val root = overlayRoot
+        if (root == null || isCollapsed) {
+            a.overlayOcclusion = null
+            return
+        }
+        val params = overlayParams
+        if (params == null) {
+            a.overlayOcclusion = null
+            return
+        }
+        val (sw, sh) = screenSizePx()
+        val w = root.width
+        val h = root.height
+        if (sw <= 0 || sh <= 0 || w <= 0 || h <= 0) {
+            a.overlayOcclusion = null
+            return
+        }
+        val l = (params.x.toFloat() / sw).coerceIn(0f, 1f)
+        val t = (params.y.toFloat() / sh).coerceIn(0f, 1f)
+        val r = ((params.x + w).toFloat() / sw).coerceIn(0f, 1f)
+        val b = ((params.y + h).toFloat() / sh).coerceIn(0f, 1f)
+        a.overlayOcclusion = if (r > l && b > t) NormalizedRect(l, t, r, b) else null
+    }
+
+    private fun screenSizePx(): Pair<Int, Int> {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = windowManager.currentWindowMetrics.bounds
+            bounds.width() to bounds.height()
+        } else {
+            val dm = resources.displayMetrics
+            dm.widthPixels to dm.heightPixels
+        }
     }
 
     /** 핸들(배지/헤더)을 드래그해 오버레이 위치를 옮긴다. 클릭(드래그 아님)이면 [onClick] 실행. */
@@ -803,6 +863,7 @@ class OverlayService : Service() {
                 MotionEvent.ACTION_UP -> {
                     if (dragging) {
                         dragging = false
+                        refreshOverlayOcclusion()
                     } else {
                         onClick()
                     }
@@ -835,6 +896,10 @@ class OverlayService : Service() {
         val pillLine: String? = null,
         /** v3.2: 추천 탭 상단 "뭘 집을지" 배너 */
         val pickBanner: String? = null,
+        /** v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기/2.해금/3.배치 */
+        val pickChecklist: PickChecklist? = null,
+        /** v3.3: 미니 배치도 */
+        val positioning: PositioningGrid? = null,
     )
 
     private fun computeV31Reports(
@@ -876,18 +941,35 @@ class OverlayService : Service() {
             ShopPickAdvisor(g).evaluate(state.shopOffers, topComp, transition, unlock, result.input.units)
         }.getOrNull() else null
 
-        // v3.2: 증강 3장 리롤 루트(접힌 배지 1줄에 사용)
-        val augment = if (state.augmentOffers.isNotEmpty()) runCatching {
-            val arch = topComp?.let {
-                if (it.archetype.isNotBlank()) it.archetype else MetaMatcher.compArchetype(it)
-            }
+        // v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기/2.해금/3.배치 + 미니 배치도
+        val checklist = if (topComp != null && g != null) runCatching {
+            (unitChecklistAdvisor ?: UnitChecklistAdvisor(g).also { unitChecklistAdvisor = it })
+                .build(topComp, canonical, transition, unlock, itemReport)
+        }.getOrNull() else null
+
+        // v3.3: 증강 3장 — 화면 위치 1/2/3 고정 · DB 미등록 [추정] 차선 추천 · 리롤 즉시 반영
+        val arch = topComp?.let { if (it.archetype.isNotBlank()) it.archetype else MetaMatcher.compArchetype(it) }
+        val augment = if (state.augmentSlots.isNotEmpty()) runCatching {
+            augmentAdvisor?.planSlotsDetailed(
+                slots = state.augmentSlots,
+                compArchetype = arch,
+                stage = state.stage,
+                rerollAvailable = true,
+                fallbackContext = augmentFallbackContext(topComp, meta),
+            )
+        }.getOrNull() else if (state.augmentOffers.isNotEmpty()) runCatching {
             augmentAdvisor?.planSlots(state.augmentOffers, arch, state.stage, rerollAvailable = true)
         }.getOrNull() else null
 
         val next = NextActionHint.compose(itemReport, transition, unlock)
-        val pillLine = PillActionFormatter.compose(state, augment, anvil, componentAnvil, shop, next)
+        val pillLine = PillActionFormatter.compose(
+            state, augment, anvil, componentAnvil, shop, next, pickLine = checklist?.pillLineKo,
+        )
         val pickBanner = composePickBanner(state, augment, anvil, componentAnvil, shop)
-        return V31Reports(itemReport, special, transition, unlock, anvil, componentAnvil, shop, augment, next, pillLine, pickBanner)
+        return V31Reports(
+            itemReport, special, transition, unlock, anvil, componentAnvil, shop, augment, next, pillLine, pickBanner,
+            pickChecklist = checklist, positioning = checklist?.positioning,
+        )
     }
 
     /** v3.2: 펼친 `추천` 탭 상단에 띄우는 "지금 뭘 집을지" 배너(모달/상점이 쓰였을 때만). */
@@ -961,10 +1043,13 @@ class OverlayService : Service() {
         tvBadgeAction?.text = v31.pillLine ?: ""
         tvBadgeAction?.visibility = if (v31.pillLine.isNullOrBlank()) View.GONE else View.VISIBLE
 
-        // 2) 헤더/상태줄
+        // 2) 헤더/상태줄 + v3.3 진단줄
         tvHeaderTitle?.text = getString(R.string.overlay_title)
         tvMetaInfo?.text = metaInfoText(result)
         tvStateLine?.text = buildStateLine(result, state)
+        val diag = state.diagnostic
+        tvDiagLine?.text = if (diag.isNullOrBlank()) "" else "🔎 $diag"
+        tvDiagLine?.visibility = if (diag.isNullOrBlank()) View.GONE else View.VISIBLE
 
         // v3.1: 모루(유물/빛나는 아이템) 선택지 감지 배너
         val anvilEval = v31.anvil
@@ -981,6 +1066,11 @@ class OverlayService : Service() {
         // v3.2: 추천 탭 상단 "뭘 집을지" 배너 (증강 / 모루 / 조각 모루 / 상점이 감지된 프레임에서만)
         tvPickBanner?.text = v31.pickBanner ?: ""
         tvPickBanner?.visibility = if (v31.pickBanner.isNullOrBlank()) View.GONE else View.VISIBLE
+
+        // v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기 / 2.해금 / 3.배치 요약 카드
+        val checklist = v31.pickChecklist
+        tvChecklist?.text = checklist?.checklistLinesKo?.joinToString("\n") ?: ""
+        tvChecklist?.visibility = if (checklist == null || checklist.checklistLinesKo.isEmpty()) View.GONE else View.VISIBLE
 
         // 4) 운영 한 줄 힌트
         val tempo = TempoAdvisor.tip(state.stage, state.level, state.gold, top?.archetype)
@@ -1021,7 +1111,7 @@ class OverlayService : Service() {
         tvFooter?.text = if (footerParts.isEmpty()) getString(R.string.overlay_no_recommendations) else footerParts.joinToString("\n")
 
         // 8) 증강 탭
-        bindAugmentTab(state, top)
+        bindAugmentTab(state, top, v31.augment)
         // 9) 빌드업/해금 탭
         bindBuildTab(compById[top?.compId ?: ""], top, state, meta, v31)
         // 10) 우회/카운터 탭
@@ -1150,29 +1240,45 @@ class OverlayService : Service() {
         }
     }
 
-    private fun bindAugmentTab(state: DetectedGameState, top: ScoredComp?) {
+    private fun bindAugmentTab(state: DetectedGameState, top: ScoredComp?, planFromResult: AugmentRerollPlan? = null) {
         val container = augmentContainer ?: return
         container.removeAllViews()
-        val offers = state.augmentOffers
-        if (offers.isEmpty()) {
-            tvAugmentOffers?.text = getString(R.string.augment_offers_placeholder)
-            tvAugmentNote?.text = getString(R.string.augment_source_note)
+        val slots = state.augmentSlots
+        if (slots.isEmpty()) {
+            // v3.2 호환(슬롯 없이 이름만 오는 상태) — 또는 증강 모달이 안 보이는 프레임
+            val offers = state.augmentOffers
+            if (offers.isEmpty()) {
+                tvAugmentOffers?.text = getString(R.string.augment_offers_placeholder)
+                tvAugmentNote?.text = getString(R.string.augment_reroll_note) + "\n" + getString(R.string.augment_source_note)
+                return
+            }
+            val advisor = augmentAdvisor ?: return
+            val plan = planFromResult ?: advisor.planSlots(offers, top?.archetype, state.stage, rerollAvailable = true)
+            tvAugmentOffers?.text = getString(R.string.augment_route_fmt, plan.routeKo)
+            for (slot in plan.slots) addAugmentRow(container, slot)
+            tvAugmentNote?.text = getString(R.string.augment_reroll_note) + "\n" + getString(R.string.augment_source_note)
             return
         }
-        val advisor = augmentAdvisor ?: return
-        // v3.1: 슬롯별 집기/보험/리롤 + 리롤 우선순위 루트
-        val plan = advisor.planSlots(offers, top?.archetype, state.stage, rerollAvailable = true)
+        val plan = planFromResult ?: augmentAdvisor?.let {
+            it.planSlotsDetailed(slots, top?.archetype, state.stage, rerollAvailable = true)
+        } ?: return
+        // v3.3: 슬롯 번호 = 화면 위치(왼쪽 1 · 가운데 2 · 오른쪽 3). 3칸 모두 표시한다.
         tvAugmentOffers?.text = getString(R.string.augment_route_fmt, plan.routeKo) +
-            "\n" + getString(R.string.augment_offers_fmt, offers.size, offers.joinToString(", "))
-        for (slot in plan.slots) {
-            addAugmentRow(container, slot)
-        }
-        tvAugmentNote?.text = getString(R.string.augment_reroll_note) + "\n" + getString(R.string.augment_source_note)
+            "\n📍 화면 위치: #1 왼쪽 · #2 가운데 · #3 오른쪽"
+        for (slot in plan.slots) addAugmentRow(container, slot)
+        tvAugmentNote?.text = getString(R.string.augment_reroll_note) + "\n" + getString(R.string.augment_source_note) +
+            "\n※ DB 미등록 [추정] 카드는 카드 효과문만으로 판단한 차선 참고입니다."
     }
 
+    /**
+     * v3.3: 증강 카드 한 줄 — 1초에 읽히게 3줄만.
+     *  1) `#1 경호대 훈련 (A)  🟡 킵(무난)` / `#2 안전 요원 근무 중 (DB 미등록 · 추정)  🟡 킵(무난) [추정]`
+     *  2) 쉬운 한 줄 결론 — "무난해서 킵, 안 좋은 칸만 리롤"
+     *  3) 효과 요약 한 줄 (effect_ko / OCR 본문)
+     * 출처·면책은 탭 맨 아래 tvAugmentNote 한 곳에만 표시한다(카드마다 반복하지 않음).
+     */
     private fun addAugmentRow(container: LinearLayout, advice: AugmentSlotAdvice) {
         val rec = advice.rec
-        val aug = rec.augment
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = getDrawable(R.drawable.bg_comp_card)
@@ -1187,37 +1293,97 @@ class OverlayService : Service() {
             AugmentAction.HOLD -> getColor(R.color.status_warn)
             AugmentAction.REROLL -> getColor(R.color.text_muted)
         }
+        val titleText = advice.titleKo.ifBlank { rec.offeredText }
+        val tierTag = when {
+            advice.tierLabelKo.isBlank() -> ""
+            advice.estimated -> " (${advice.tierLabelKo})"
+            else -> " (${advice.tierLabelKo})"
+        }
+        val estTag = if (advice.estimated) " [추정]" else ""
         val title = TextView(this).apply {
             textSize = 10f
             setTypeface(null, Typeface.BOLD)
-            if (aug != null) {
-                val tierLabel = aug.tier.ifBlank { "-" }
-                text = "#${advice.slot} ${advice.action.labelKo} · [$tierLabel] ${aug.displayName} · ${aug.rarityKo} · ${formatScore(rec.score)}점"
-                setTextColor(actionColor)
-            } else {
-                text = "#${advice.slot} ${advice.action.labelKo} · " + getString(R.string.augment_unknown_fmt, rec.offeredText)
-                setTextColor(actionColor)
-            }
+            text = "#${advice.slot} $titleText$tierTag  ${advice.action.chipLabelKo}$estTag"
+            setTextColor(actionColor)
         }
-        val body = TextView(this).apply {
-            textSize = 9f
-            setTextColor(getColor(R.color.text_secondary))
-            setLineSpacing(0f, 1.08f)
+        val conclusion = TextView(this).apply {
+            textSize = 9.5f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(getColor(R.color.text_primary))
+            text = advice.conclusionKo.ifBlank { advice.actionReasonKo }
+            setLineSpacing(0f, 1.05f)
         }
-        val bodyText = StringBuilder()
-        bodyText.append(advice.actionReasonKo)
-        bodyText.append("\n").append(rec.reasonKo)
-        if (aug != null && aug.noteKo.isNotBlank()) {
-            bodyText.append("\n").append(getString(R.string.augment_note_prefix)).append(aug.noteKo)
-        }
-        if (aug != null && aug.tierSources.isNotEmpty()) {
-            val src = aug.tierSources.entries.joinToString(", ") { "${it.key}:${it.value}" }
-            bodyText.append("\n출처: $src")
-        }
-        body.text = bodyText.toString()
         card.addView(title)
-        card.addView(body)
+        card.addView(conclusion)
+        if (advice.effectLineKo.isNotBlank()) {
+            val effect = TextView(this).apply {
+                textSize = 8.5f
+                setTextColor(getColor(R.color.text_secondary))
+                text = "효과: ${advice.effectLineKo}"
+                setLineSpacing(0f, 1.05f)
+            }
+            card.addView(effect)
+        }
         container.addView(card)
+    }
+
+    /** v3.3: DB 미등록 증강 [추정] 판단에 쓸 목표 덱 문맥(기물 한글 이름 · 특성 한글 이름). */
+    private fun augmentFallbackContext(comp: CompDefinition?, @Suppress("UNUSED_PARAMETER") meta: LoadedMeta): AugmentFallbackContext {
+        val g = guide ?: return AugmentFallbackContext()
+        val units = (comp?.coreUnits.orEmpty() + comp?.allUnits.orEmpty()).distinct().mapNotNull { g.champion(it) }
+        val names = units.map { it.nameKo }.toSet()
+        val traits = units.flatMap { it.traits }.distinct().map { g.traitNameKo(it) }.toSet()
+        return AugmentFallbackContext(
+            compUnitNamesKo = names,
+            compTraitNamesKo = traits,
+            championTraitsByNameKo = { champName ->
+                g.data.champions.values.firstOrNull { it.nameKo == champName }
+                    ?.traits?.map { g.traitNameKo(it) }
+                    ?: emptyList()
+            },
+            knownChampionNamesKo = g.data.champions.values.map { it.nameKo }.toSet(),
+        )
+    }
+
+    /** v3.3: 4줄 × 7칸 미니 배치도 (앞줄 → 뒷줄). */
+    private fun bindPositionGrid(container: LinearLayout?, grid: PositioningGrid) {
+        if (container == null) return
+        container.removeAllViews()
+        val rowLabels = listOf("앞줄", "2열", "3열", "뒷줄")
+        for (r in 0 until PositioningGrid.ROWS) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { bottomMargin = dp(2) }
+            }
+            val label = TextView(this).apply {
+                text = rowLabels.getOrElse(r) { "" }
+                textSize = 7.5f
+                setTextColor(getColor(R.color.text_muted))
+                gravity = Gravity.CENTER_VERTICAL
+                layoutParams = LinearLayout.LayoutParams(dp(24), LinearLayout.LayoutParams.WRAP_CONTENT)
+            }
+            row.addView(label)
+            for (c in 0 until PositioningGrid.COLS) {
+                val name = grid.rows.getOrNull(r)?.getOrNull(c).orEmpty()
+                val cell = TextView(this).apply {
+                    text = if (name.isBlank()) "·" else name
+                    textSize = if (name.length >= 4) 6.5f else 7.5f
+                    gravity = Gravity.CENTER
+                    maxLines = 1
+                    setTextColor(if (name.isBlank()) getColor(R.color.text_muted) else getColor(R.color.text_primary))
+                    setBackgroundResource(if (name.isBlank()) R.drawable.bg_chip_muted else R.drawable.bg_chip_info)
+                    setPadding(dp(1), dp(2), dp(1), dp(2))
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        marginEnd = dp(1)
+                    }
+                }
+                row.addView(cell)
+            }
+            container.addView(row)
+        }
     }
 
     private fun bindBuildTab(comp: CompDefinition?, top: ScoredComp?, state: DetectedGameState, meta: LoadedMeta, v31: V31Reports) {
@@ -1238,10 +1404,22 @@ class OverlayService : Service() {
             specialView?.text = ""
             transitionView?.text = ""
             unlockBridgeView?.text = ""
+            tvBuildPosition?.text = ""
+            positionGridContainer?.removeAllViews()
             noteView?.text = getString(R.string.build_source_note)
             return
         }
         val koUnit = koUnitMap(meta)
+
+        // v3.3: 📍 미니 배치도 (4줄 × 7칸) — 역할군 기반 추천
+        val grid = v31.positioning
+        if (grid != null) {
+            tvBuildPosition?.text = "📍 미니 배치도 (4줄×7칸)\n${grid.summaryLineKo}\n${grid.labelKo}"
+            bindPositionGrid(positionGridContainer, grid)
+        } else {
+            tvBuildPosition?.text = ""
+            positionGridContainer?.removeAllViews()
+        }
 
         // v3.1: ① 캐리별 핵심 템 & 초밥 조각 1·2·3순위
         itemsView?.text = buildItemSection(v31.item)
@@ -1635,6 +1813,7 @@ class OverlayService : Service() {
             gold,
             result.input.units.size,
             result.input.items.size,
+            result.input.components.size,
         )
         val note = state.notes.firstOrNull()
         return if (note.isNullOrBlank()) base else "$base · $note"

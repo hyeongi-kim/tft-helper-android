@@ -73,14 +73,14 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <!-- v3.2: 지금 뭘 집을지 — ✨ 증강: #1 … / 🧰 집기: … / 🛒 집기: … / 초밥: … -->
+        <!-- v3.2: 지금 뭘 집을지 — ✨ 증강: #1 … / 🧰 모루: … / 🛒 상점: … / 🎯 노릴 기물: … -->
         <TextView
             android:id="@+id/tvBadgeAction"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:ellipsize="end"
-            android:maxWidth="210dp"
+            android:maxWidth="250dp"
             android:singleLine="true"
             android:textColor="@color/accent"
             android:textSize="10sp"
@@ -158,12 +158,24 @@
             android:id="@+id/tvStateLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="3dp"
+            android:layout_marginBottom="2dp"
             android:ellipsize="end"
             android:singleLine="true"
             android:text="@string/overlay_state_waiting"
             android:textColor="@color/text_secondary"
             android:textSize="9sp" />
+
+        <!-- v3.3: 실기기 진단 한 줄 — 프레임 해상도 · 게이트 통과 · OCR 원문 · 잡은 예외 -->
+        <TextView
+            android:id="@+id/tvDiagLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:lineSpacingExtra="1dp"
+            android:maxLines="3"
+            android:textColor="@color/text_muted"
+            android:textSize="8sp"
+            android:visibility="gone" />
 
         <!-- 조합 가능 아이템 강조 칩 + 상태 칩 (동적) -->
         <HorizontalScrollView
@@ -315,6 +327,22 @@
                 android:textStyle="bold"
                 android:visibility="gone" />
 
+            <!-- v3.3: 지금 집어야 할 기물 체크리스트 + 1.집기 2.해금 3.배치 요약 카드 (1위 덱 바로 아래) -->
+            <TextView
+                android:id="@+id/tvChecklist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="1.5dp"
+                android:paddingStart="6dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/text_primary"
+                android:textSize="9sp"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/compContainer"
                 android:layout_width="match_parent"
@@ -374,7 +402,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:visibility="gone">
-
             <TextView
                 android:id="@+id/tvBuildItems"
                 android:layout_width="match_parent"
@@ -382,6 +409,24 @@
                 android:lineSpacingExtra="2dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="9sp" />
+
+            <!-- v3.3: 미니 배치도 (4줄 × 7칸) + 한 줄 배치 요약 -->
+            <TextView
+                android:id="@+id/tvBuildPosition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_primary"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/positionGridContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:orientation="vertical" />
 
             <TextView
                 android:id="@+id/tvBuildSpecial"

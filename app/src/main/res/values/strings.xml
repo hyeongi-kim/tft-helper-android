@@ -65,7 +65,7 @@
     <string name="overlay_craftable_fmt">조합 가능: %1$s</string>
     <string name="overlay_state_demo">데모</string>
     <string name="overlay_state_capture">캡처</string>
-    <string name="overlay_state_fmt">%1$s · %2$s · Lv.%3$s · G%4$s · 기물 %5$d · 아이템 %6$d</string>
+    <string name="overlay_state_fmt">%1$s · %2$s · Lv.%3$s · G%4$s · 기물 %5$d · 아이템 %6$d(+조각 %7$d)</string>
     <string name="overlay_warning_prefix">⚠ </string>
     <string name="overlay_no_recommendations">표시할 추천이 없어요.</string>
     <string name="overlay_meta_info_fmt">세트 %1$s · %2$s · %3$s</string>
@@ -119,7 +119,7 @@
     <string name="chip_opponents_fmt">관찰 상대 %1$d명</string>
     <string name="chip_traits_fmt">특성 %1$d</string>
     <string name="chip_augment_fmt">증강 %1$d장 감지</string>
-    <string name="augment_offers_placeholder">증강 선택 화면이 감지되지 않았어요. 2-1 / 3-2 / 4-2 에서 증강 3장이 읽히면 여기에 우선순위가 표시됩니다.</string>
+    <string name="augment_offers_placeholder">증강 3장 선택 모달이 보이면 여기에 카드 3칸(#1 왼쪽 · #2 가운데 · #3 오른쪽)이 모두 표시됩니다. DB에 없는 카드도 [추정] 차선 추천으로 보여줘요.</string>
     <string name="augment_offers_fmt">감지된 증강 %1$d장: %2$s</string>
     <string name="augment_source_note">티어 출처: PivotTFT · SeeMeta · TFT Build (Set 19 / 19.2b 편집자 티어, Riot 승률 통계 아님) · 이름·효과: lolchess.gg</string>
     <string name="augment_note_prefix">메모: </string>
