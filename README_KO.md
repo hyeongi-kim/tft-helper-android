@@ -1,9 +1,15 @@
-# 📱 TFT 메타 도우미 v3 — Android Kotlin 앱
+# 📱 TFT 메타 도우미 v3.1 — Android Kotlin 앱
 
 롤토체스(TFT) 모바일 화면을 Android 공식 화면 캡처(`MediaProjection`)로 읽어,
-**메타 덱 Top 3 · 증강 우선순위 · 운영 한 줄 힌트 · 빈집 우회/카운터 팁**을 떠 있는 오버레이 카드로 보여주는
+**메타 덱 Top 3 · 캐리별 템/초밥 조각 · 하위 캐리 이행 · 해금 징검다리 · 특수 아이템/모루 선택 · 증강 집기/리롤 루트 · 운영 한 줄 힌트 · 빈집 우회/카운터 팁**을 떠 있는 오버레이 카드로 보여주는
 개인용 도우미입니다.
 
+- **v3.1 (versionCode 4 / versionName "3.1")** — v3 기능 전부 + **아이템 · 하위 캐리 · 해금 이행 · 특수 아이템 · 모루 선택 · 증강 리롤 루트**
+  - 🎯 **캐리별 3신기 & 초밥집 조각 1·2·3순위**: lolchess guideDeck `slots[].items` 실데이터(기물별 배정) + 제작 조각 차감 + 🧪 조합 가능
+  - 🔁 **하위 캐리(템 홀더) → 최종 캐리 이행 플랜**: 보유 기물 우선 + AD/AP/탱커 프로필 매칭(규칙 기반)
+  - 🔒 **상위 해금 징검다리 & 진행도**: 실제 Set 19 해금 32종 원문 조건 파싱 + 보유 기물/레벨/특성으로 계산 + 저코 징검다리
+  - ✨ **특수 아이템**: 걸작 업그레이드(→ 빛나는 아이템) 1·2·3순위 · 유물 32종/빛나는 아이템 36종 프로필 적합도 · 🛠️ 모루 3지선다 평가(✅ 바로 선택 / 🔄 리롤 고려)
+  - 🔀 **증강 슬롯별 `✅ 집기` / `🟡 보험` / `🔄 리롤` + 리롤 우선순위 루트**
 - **v3 (versionCode 3 / versionName "3.0")** — v2 기능 전부 + **2D 초상화(챔피언)·아이템 아이콘 자동 템플릿 매칭** 통합
   - `damage_right`/`damage_left` 초상화 → 내 보드 기물(`MatchEngine`) / 상대 보드(`ContestTracker`) 자동 입력
   - `item_bench` 아이콘 → 보유 완성 아이템·조각(`MatchEngine` 조합 칩까지 직결)
@@ -12,20 +18,55 @@
 - `minSdk 26` / `targetSdk 34` / `compileSdk 34`, JDK 17, AGP 8.2.2 / Gradle 8.2
 - **컴퓨터 없이 폰만으로 APK 빌드**: GitHub Actions 워크플로 포함 (`.github/workflows/build-apk.yml`)
 - **매일 자동 메타 수집**: GitHub Actions 워크플로 포함 (`.github/workflows/daily-meta-update.yml` · 매일 05:00 KST + 수동 Run workflow)
-- TFT를 켜지 않아도 **"데모 추천 보기"** 로 6개 시나리오(겹침·빈집·증강 3장·카운터 팁)를 바로 테스트 가능
+- TFT를 켜지 않아도 **"데모 추천 보기"** 로 8개 시나리오(겹침·빈집·증강 3장·카운터 팁 + v3.1 하위캐리 이행·모루 3지선다)를 바로 테스트 가능
 
-> ✅ **v3 빌드 검증 완료** (2026-12-22)
+> ✅ **v3.1 빌드 검증 완료** (2026-12-23)
 > - `gradle clean testDebugUnitTest assembleDebug` (JDK 17 + Gradle 8.2 + Android SDK 34) → **BUILD SUCCESSFUL, 경고 0**
-> - APK `/workspace/downloads/tft-helper-v3-debug.apk` = **24,181,926 bytes (약 24.2MB)** — v2(24,098,478) 대비 **+83KB**
->   (아이콘 템플릿 `icon_templates_19_2.bin` 69,504 bytes + 인덱스 JSON 50,118 bytes)
-> - `aapt2 dump badging`: `package=com.tfthelper`, **versionCode=3 / versionName=3.0**, `sdkVersion=26`, `targetSdkVersion=34`,
+> - APK `/workspace/downloads/tft-helper-v3.1-debug.apk` = **24,324,700 bytes (약 24.3MB)** — v3(24,181,926) 대비 **+142KB**
+>   (`item_catalog_19_2.json` 42KB + `meta_comps_cache.json`에 `unit_items`/`unit_stars` 추가 + 코드)
+>   · sha256 `5777f12e65e97bfaa6c9c018240a1451c94f02abceca86c448bea5418d16f2cc`
+> - `aapt2 dump badging`: `package=com.tfthelper`, **versionCode=4 / versionName=3.1**, `sdkVersion=26`, `targetSdkVersion=34`,
 >   `native-code: arm64-v8a, armeabi-v7a`, 라벨 `TFT 메타 도우미`
-> - JVM 단위 테스트 **33개 중 32개 통과, 1개 skip**(v2 라이브 HTML 스냅샷 비교 1건은 스냅샷 파일이 없을 때만 자동 skip) —
->   v2 테스트 14개 전부 유지 + v3 `IconMatchingV3Test` 19개(실스샷 ROI 픽스처 포함)
+> - JVM 단위 테스트 **47개 중 46개 통과, 0개 실패, 1개 skip**(v2 라이브 HTML 스냅샷 비교 1건은 스냅샷 파일이 없을 때만 자동 skip) —
+>   v2 `V2LogicTest` 14개 유지 + v3 `IconMatchingV3Test` 19개 유지 + v3.1 `TransitionV31Test` 14개
 
 ---
 
-## 0. v3: 2D 초상화 · 아이템 아이콘 자동 매칭
+## 0. v3.1: 아이템 · 하위 캐리 이행 · 해금 징검다리 · 특수 아이템/모루 · 증강 리롤 루트
+
+| 항목 | 내용 |
+|---|---|
+| 데이터 (실제 lolchess) | ① `meta_comps_cache.json` 41덱 중 **40덱**에 guideDeck `slots[].items`/`star` 를 `unit_items`/`unit_stars` 로 보존 (1덱은 현재 로테이션에서 빠져 기물별 배정 없음 → 덱 단위 폴백 + 그 사실 표시) ② `item_catalog_19_2.json` — lolchess `/meta` `itemRefs` 실데이터에서 일반 완성 39 · **유물(isArtifact) 32** · **빛나는 아이템(isRadiant) 36** · 조각 10 · `MasterworkUpgrade`(걸작 업그레이드) 설명 추출. **지어낸 아이템/수치/승률 없음** |
+| 🎯 캐리별 3신기 & 초밥 조각 | `item/ItemPriorityAdvisor.kt` — 기물별 슬롯 아이템을 역할(메인 캐리 > 탱커 > 서브 캐리; lolchess `core_units` 순서 + 아이템 능력치)로 분류 → 목표 아이템을 실제 제작 조각으로 분해 → 보유 완성 아이템/조각을 우선순위대로 차감 → 남은 조각 수요를 가중합(역할 × 슬롯 순서)으로 **1·2·3순위** + 🧪 조합 가능 표시 |
+| 🔁 하위 캐리 이행 | `guide/TransitionAdvisor.kt` — 목표 아이템 능력치로 프로필(물리/공속 · 마법/마나 · 전사/브루저 · 탱커) 추정 → 1~3코 기물 중 같은 프로필 + 보유 보드/목표 덱 특성 공유 후보를 점수화(**현재 보유 기물 +1000 최우선**) → 홀더 · 대안 · 아키타입별 타이밍(리롤/패스트8/표준) · 교체 시너지 요약 |
+| 🔒 해금 징검다리 | `guide/UnlockBridgeAdvisor.kt` — 실제 해금 32종 원문 파싱: 레벨(`level_req`/"N레벨") · "서로 다른 X 또는 Y 챔피언 N명" · "… 별 레벨 총합 N"(성급 미인식 → 보유 기물 최소 1성 합 표시) · "고유 특성이 아닌 특성 N개 이상 활성화"(실제 특성 임계값으로 활성 계산) · "X 배치" · "Y 활성화" 만 자동 측정. 나머지 카운터/장착 조건은 **"그 외 조건(자동 측정 불가 · 직접 확인)"** + **"부분 달성 — 나머지 직접 확인"** 으로 정직하게 표시 |
+| ✨ 특수 아이템 | `item/SpecialItemAdvisor.kt` — **걸작 업그레이드**: 실제 목표 3신기 중 빛나는 대응이 있는 것만 [메인 캐리 1번 > 메인 캐리 2번 > 메인 탱커 > 메인 캐리 3번 > 서브 캐리] 순으로 점수화 · **유물/빛나는 아이템 추천**: 실데이터 능력치(`from_desc`)와 아키타입 가중치 내적 → 0~99 적합도 (**공식 승률 아님**) |
+| 🛠️ 모루 3~4지선다 | `item/AnvilChoiceEvaluator.kt` — OCR/데모 후보를 유물 32종·빛나는 36종 한국어 이름과 **엄격 일치**로만 매칭(2개 미만이면 무시) → #1..#4 순위 + **메인 캐리 적합도** 기준 **✅ 바로 선택**(≥50) / 🟡 차선 / **🔄 리롤 고려**(<32) · 리롤 불가 시 차선 선택 안내 |
+| 🔀 증강 집기/리롤 루트 | `augment/AugmentAdvisor.kt` `planSlots()` — 기존 점수(편집자 티어 + 희귀도·스테이지 + 아키타입 적합도)로 슬롯별 **✅ 집기 / 🟡 보험 / 🔄 리롤** 분류 + 한 줄 루트(예: `#1 냅두고 → #3 먼저 리롤 → 다음 #2 리롤`, `3개 전부 약함 → #3 → #2 → #1 순서대로 리롤 추천`, `#1 바로 선택 추천 (리롤 아껴 두기)`) |
+| 오버레이 UI | `추천` 탭 1위 카드에 **한 줄 다음 행동 힌트**(`초밥: … \| 템홀더: … → … \| 해금: …`) · 모루 2개+ 감지 시 상단 배너 · `빌드업·해금` 탭에 ① 캐리별 템/초밥 ② 특수 아이템/모루 선택 ③ 하위 캐리 이행 ④ 해금 징검다리 ⑤ 기존 레벨별 빌드업·배치·대체 기물·해금 원문 · `증강` 탭에 리롤 루트 헤더 + 슬롯별 배지 · 탭 내용은 최대 화면 55% 높이로 제한해 세로 스크롤 |
+| OCR (v3.1) | `anvil_cards` ROI 추가(중앙 모달 추정) → `OcrTextParser.parseAnvilOffers` 엄격 일치. **실제 모루 스크린샷이 아직 없어 ROI 는 미보정 휴리스틱**입니다(아래 한계 참고) |
+
+### v3.1 실제 데이터 예시 (데모 시나리오 7: 4-1 · Lv.8 · 보유 구인수의 격노검)
+
+- 1위 덱 `재즈 케일 스미치`(fast8 · 외부 통계 MetaTFT/TFTCodex 평균 4.23 / 4강 56.5%) 기준
+- 🎯 캐리: **메인 캐리 케일(마법/마나)** — 구인수의 격노검[✅보유] · 보석 건틀릿[🧪조합가능] · 타격대의 철퇴[부족: 연습용 장갑] / 탱커 요릭 · 서브 캐리 스미치/멜
+- 🍣 초밥 조각: **1순위 거인의 허리띠×4 → 2순위 쇠사슬 조끼×3 → 3순위 음전자 망토×2** (수요 90.15 / 72.85 / 57.5)
+- 🔁 이행: **템홀더: 바드(3코, 현재 보유 · 목표 덱 기물 · 재즈/신속타격대 공유) → 케일(4코)** · "4-1까지 홀더로 버티고 4-2 8렙 롤다운에서 최종 캐리 확보 즉시 교체" · 탱커 요릭은 이미 보유 → 바로 방어템 몰아주기
+- 🔒 해금: **스미치 — 진행 중** (Lv.8/9 미달 · 비고유 특성 활성화 3/9: 재즈·전쟁기계·프론트맨) · 징검다리 직스(1코, 추가 시 비고유 특성 +3) / **케일 — 진행 중** (Lv.8/7 달성 · 펜타킬 또는 신속타격대 3/4명: 요릭·올라프·바드 보유 → 징검다리 직스·카서스·비에고)
+- ✨ 걸작 업그레이드: **1순위 케일 구인수의 격노검 → 찬란한 구인수의 격노검**, 2순위 케일 보석 건틀릿 → 찬란한 보석 건틀릿, 3순위 요릭 가고일 돌갑옷 → 찬란한 가고일 돌갑옷
+- ✨ 유물(마법 캐리 기준): #1 방한 장갑(59) · #2 루덴의 폭풍(58) · #3 무한한 삼위일체(57) · 탱커: #1 선체분쇄자(67) · #2 은빛 여명(66) · #3 황혼의 방패(66)
+- 한 줄 다음 행동: `초밥: 허리띠×4 > 조끼×3 | 템홀더: 바드 → 케일 | 해금: 스미치 Lv.8/9·특성 3/9`
+
+### v3.1 모루 3지선다 · 증강 리롤 루트 예시 (데모 시나리오 8 / 6)
+
+- 모루(유물) 3장 `은빛 여명 / 새벽의 방패 / 금지된 우상` — 1위 덱 `재주꾼 카이사 드레이븐`(메인 캐리 카이사 = 물리/공속)
+  → `#1 은빛 여명(유물, 적합 78 · 메인 캐리 적합 78)` · `#2 새벽의 방패(48, 메인 캐리 적합 17)` · `#3 금지된 우상(42, 25)` → **✅ 바로 선택 (리롤 아껴두기)**
+- 같은 덱에 순수 탱커 유물 `선체분쇄자 / 불굴 / 새벽의 방패` 만 나온 경우 → 최고 메인 캐리 적합 21 < 32 → **🔄 리롤 고려** (단위 테스트로 검증)
+- 증강 3장 `Level Up! / Baron's Lair / Component Buffet` (fast8 · 3-2) → `#1 바로 선택 추천 (리롤 아껴 두기)` · #1 레벨 업!(S) ✅ 집기 · #2 남작의 소굴(S) ✅ 집기 · #3 입맛대로 고르는 부품(A) 🟡 보험
+
+---
+
+## 0-b. v3: 2D 초상화 · 아이템 아이콘 자동 매칭
 
 | 항목 | 내용 |
 |---|---|
@@ -95,13 +136,14 @@ tft-helper-android/
 ├── gradlew / gradlew.bat / gradle/wrapper/   # Gradle 8.2 wrapper (jar 포함)
 ├── .gitignore
 └── app/
-    ├── build.gradle.kts                 # versionCode 3 / versionName 3.0 · ML Kit dep · ARM ABI 필터 · JUnit
+    ├── build.gradle.kts                 # versionCode 4 / versionName 3.1 · ML Kit dep · ARM ABI 필터 · JUnit
     ├── proguard-rules.pro
     └── src/
         ├── main/
         │   ├── AndroidManifest.xml      # + INTERNET (메타 최신화)
         │   ├── assets/
-        │   │   ├── meta_comps_cache.json        # 번들 캐시(세트 19 · 19.2b) — daily-meta-update.yml 이 매일 갱신, 갱신 실패 시 폴백
+        │   │   ├── meta_comps_cache.json        # 번들 캐시(세트 19 · 19.2b) — 40덱에 [v3.1] unit_items/unit_stars 포함, daily-meta-update.yml 이 매일 갱신
+        │   │   ├── item_catalog_19_2.json        # [v3.1] lolchess itemRefs 실데이터 — 일반 39·유물 32·빛나는 36·조각 10·걸작 업그레이드 설명
         │   │   ├── meta_sync_status.json        # 마지막 메타 동기화 상태(updated_at · patch · comp_count · 외부 통계 보존 여부)
         │   │   ├── meta_comps_19_2.json         # 수기 기본 8덱(통계 포함) — 최종 폴백
         │   │   ├── augments_19_2.json           # [v2] 증강 149종 (티어/희귀도/카테고리/적합도/스테이지/한글 메모/출처)
@@ -109,33 +151,42 @@ tft-helper-android/
         │   │   ├── external_comp_stats.json     # [v2] MetaTFT/TFTCodex 19.2b 요약 통계(겹침 delta 포함) — 참고용
         │   │   ├── icon_templates_19_2.bin      # [v3] 챔피언 104×3 + 아이템 40 + 조각 10 = 69,504 bytes (8×8 RGB)
         │   │   ├── icon_templates_19_2.json     # [v3] 템플릿 인덱스(이름·출처 URL·offset·임계값·sha256)
-        │   │   └── roi_profile_2048x945.json    # 검증 ROI 8개 + [v2] augment_cards + [v3] damage_header_left/right
+        │   │   └── roi_profile_2048x945.json    # 검증 ROI 8개 + [v2] augment_cards + [v3] damage_header_left/right + [v3.1] anvil_cards(미보정 휴리스틱)
         │   └── java/com/tfthelper/
         │       ├── MainActivity.kt              # 권한 · 시작/종료 · 메타 최신화 버튼 · 투명도 SeekBar · 새 판 초기화
         │       ├── meta/MetaUpdater.kt          # [v2] lolchess __NEXT_DATA__ → meta JSON 변환 + 원자적 저장 + 24h 자동
-        │       ├── augment/AugmentAdvisor.kt    # [v2] AugmentInfo/AugmentBook · 퍼지 매칭 · 점수화/사유
+        │       ├── augment/AugmentAdvisor.kt    # [v2] AugmentInfo/AugmentBook · 퍼지 매칭 · 점수화/사유 + [v3.1] planSlots(집기/보험/리롤 루트)
+        │       ├── item/ItemCatalog.kt          # [v3.1] item_catalog_19_2.json 파서 · ItemStats(from_desc) · 유물/빛나는 이름 엄격 매칭
+        │       ├── item/ItemProfiles.kt         # [v3.1] 아키타입별 능력치 가중치 · 적합도(0~99) · 캐리 프로필 추정
+        │       ├── item/ItemPriorityAdvisor.kt  # [v3.1] 캐리별 3신기 · 제작 조각 차감 · 초밥 조각 1·2·3순위 · 🧪 조합 가능
+        │       ├── item/SpecialItemAdvisor.kt   # [v3.1] 걸작 업그레이드 우선순위 · 유물/빛나는 아이템 프로필 추천
+        │       ├── item/AnvilChoiceEvaluator.kt # [v3.1] 모루 3~4지선다 평가 · ✅ 바로 선택 / 🔄 리롤 고려
         │       ├── guide/BuildGuide.kt          # [v2] 해금/챔피언/특성/레벨 플랜/대체 기물
+        │       ├── guide/TransitionAdvisor.kt   # [v3.1] 하위 캐리(템 홀더) → 최종 캐리 이행 플랜(보유 우선 · 프로필 매칭)
+        │       ├── guide/UnlockBridgeAdvisor.kt # [v3.1] 실제 해금 조건 파싱 · 진행도 · 징검다리 · 정직한 미측정 표시
+        │       ├── guide/NextActionHint.kt      # [v3.1] 추천 1위 카드 한 줄 힌트(초밥 \| 템홀더 \| 해금)
         │       ├── guide/TempoAdvisor.kt        # [v2] 스테이지·레벨·골드 운영 한 줄 힌트
         │       ├── contest/ContestTracker.kt    # [v2] 상대 닉네임→기물/특성 관찰 맵 · 겹침 분석 · 페널티
         │       ├── contest/CounterAdvisor.kt    # [v2] 🔀 빈집 우회 추천 · 🛡️ 구조적 카운터 팁 · 외부 통계
         │       ├── service/OverlayService.kt    # 오버레이 + 4탭 + 칩 + 알림 액션(일시정지/재개·새 판·종료) + 투명도
         │       ├── capture/ScreenCaptureController.kt  # MediaProjection+VirtualDisplay+ImageReader (1500ms)
-        │       ├── vision/OcrTextProcessor.kt   # [v2] OcrTextParser(순수) + MlKitOcrEngine + KoreanMlKitOcrHooks(+[v3] readHeaderText)
-        │       ├── vision/FrameAnalyzer.kt      # DetectedGameState · 데모 6종 · [v3] 헤더 OCR 패널 판별 → 내 보드/상대 보드 라우팅
+        │       ├── vision/OcrTextProcessor.kt   # [v2] OcrTextParser(순수) + MlKitOcrEngine + KoreanMlKitOcrHooks(+[v3] readHeaderText, [v3.1] readAnvilOffers)
+        │       ├── vision/FrameAnalyzer.kt      # DetectedGameState · [v3.1] 데모 8종(+하위캐리 이행·모루 3지선다) · 헤더 OCR 패널 판별 → 내 보드/상대 보드 라우팅
         │       ├── vision/RgbImage.kt           # [v3] 순수 Kotlin RGB 버퍼 · 면적평균 리샘플
         │       ├── vision/IconTemplateMatcher.kt  # [v3] 8×8 코사인 템플릿 매처(챔피언 변형 3개 · 아이템/조각)
         │       ├── vision/BoardIconExtractor.kt # [v3] 초상화 카드 검출(열/행 밴드) · 아이템 슬롯 검출(금색 테두리)
         │       ├── vision/PanelOwnership.kt     # [v3] 피해량 창 헤더 OCR → 내 팀 열/상대 닉네임 판별(폴백 포함)
         │       ├── vision/AndroidIconHooks.kt   # [v3] Bitmap→RgbImage · assets 로더 · PortraitHooks 구현
-        │       ├── vision/RoiProfile.kt         # ROI 로더 (+ AUGMENT_CARDS · [v3] DAMAGE_HEADER_LEFT/RIGHT)
-        │       └── matcher/                     # MetaModels · MetaMatcher(v1 1:1 포팅 유지) · MetaRepository(v2 filesDir 우선)
-        ├── res/layout/                          # activity_main(+[v3] 닉네임 입력) / overlay_panel(4탭·칩·겹침·운영힌트) / item_comp_card
+        │       ├── vision/RoiProfile.kt         # ROI 로더 (+ AUGMENT_CARDS · [v3] DAMAGE_HEADER_LEFT/RIGHT · [v3.1] ANVIL_CARDS)
+        │       └── matcher/                     # MetaModels(+[v3.1] unitItems/unitStars) · MetaMatcher(v1 1:1 포팅 유지) · MetaRepository(v2 filesDir 우선)
+        ├── res/layout/                          # activity_main(+[v3] 닉네임 입력) / overlay_panel(4탭·칩·겹침·운영힌트·[v3.1] 모루 배너·스크롤·빌드업 4섹션) / item_comp_card(+[v3.1] 한 줄 힌트)
         ├── res/values/ · res/drawable/          # strings/colors/themes + 칩·탭·우회 카드 배경
         └── test/
             ├── java/com/tfthelper/V2LogicTest.kt          # [v2] JVM 단위 테스트 14개 (유지)
-            ├── java/com/tfthelper/IconMatchingV3Test.kt   # [v3] JVM 단위 테스트 19개
+            ├── java/com/tfthelper/IconMatchingV3Test.kt   # [v3] JVM 단위 테스트 19개 (유지)
+            ├── java/com/tfthelper/TransitionV31Test.kt    # [v3.1] JVM 단위 테스트 14개
             ├── java/com/tfthelper/TestPng.kt              # [v3] AWT 없이 PNG 픽스처를 읽는 최소 디코더(테스트 전용)
-            └── resources/fixtures/                        # [v3] 실스샷 ROI 픽스처 + provenance.json (출처·픽셀 박스)
+            └── resources/fixtures/                        # [v3] 실스샷 ROI 픽스처 + provenance.json · [v3.1] lolchess_meta_sample.html(MetaUpdater unit_items 검증)
 ```
 
 ---
@@ -240,6 +291,19 @@ tft-helper-android/
 | Ionic Spark Jazz Jinx | Ionic Spark 징크스 (`lc_a75926b6c3`) | 4.08–4.35 | 53.2–58.2% | 10.2–14.9% | 3.94 vs 4.37 (**-0.43**) |
 | Gu Feng Xayah & Wukong | 고풍 자야 (`lc_760131acc9`) | 4.04–4.19 | 53.9–57.0% | 9.9–11.0% | 4.13 vs 4.44 (**-0.31**) |
 
+### v3.1 데이터 출처와 정직한 한계
+
+- **기물별 슬롯 아이템(`unit_items`/`unit_stars`)**: `meta_comps_cache.json` 41덱 중 40덱에 lolchess guideDeck `slots[].items`/`star` 원문을 보존했습니다(중복 아이템도 순서 그대로, 예: 키아나 정의의 손길×2). 2026-12-23 조회 시 라이브 로테이션에서 빠진 1덱(`lc_f3899d5ee4`, 레넥톤 레나타 리롤)은 기물별 배정이 없어 **덱 단위 `core_items` 폴백 + 노트 표시**로 처리합니다. `MetaUpdater` 가 매일 갱신할 때도 `unit_items`/`unit_stars` 를 함께 생성합니다(기존 스키마/점수 불변 — v1 골든 점수 테스트 유지).
+- **`item_catalog_19_2.json`**: 2026-12-23 lolchess.gg `/meta` `__NEXT_DATA__` `itemRefs` 에서 추출한 **실제 데이터** — 일반 완성 39(제작 조각 `compositions`), 유물(`isArtifact`) 32, 빛나는 아이템(`isRadiant`) 36(원본 일반 아이템 `base_key` 100% 매칭), 조각 10, `MasterworkUpgrade` 설명. 능력치는 `fromDesc` 원문 수치를 파싱했습니다. **lolchess 는 유물/빛나는 아이템 승률·픽률 통계를 제공하지 않으므로 적합도는 순수 능력치 가중 규칙 점수(0~99)이며 Riot 공식 통계가 아닙니다.**
+- **메인 캐리/탱커 분류**: lolchess `core_units` 순서(롤체지지가 캐리 아이템을 많이 든 기물 우선으로 매긴 순서)를 1차 기준, 아이템 능력치 점수를 2차 기준으로 분류합니다.
+- **초밥(조각) 우선순위**: 목표 아이템을 실제 제작 조각으로 분해하고 보유 완성 아이템·조각을 역할 우선순위(메인 캐리 > 탱커 > 서브 캐리)대로 먼저 차감한 **남은 수요**입니다. 조합 조각 정보가 없는 아이템(도적의 장갑 등)은 "조각 정보 없음/제작 불가"로 표시합니다.
+- **하위 캐리(템 홀더) 이행**: 보유 보드·특성·코스트·프로필 기반 **규칙 추천**이며 승률 통계가 아닙니다. 보유 기물을 우선(+1000)하고, 없으면 같은 프로필의 1~3코 기물을 추천합니다.
+- **해금 징검다리**: 자동 측정 가능한 항목은 레벨 / 서로 다른 특성 기물 수 / 별 레벨 총합(성급 미인식 → 보유 기물 최소 1성 합) / 비고유 특성 활성 수 / 배치 필요 기물 / 활성화 특성뿐입니다. 스킬 사용 횟수·킬·골드·블링·아이템 장착·포지셔닝 같은 진행형 조건은 **원문 그대로 + "그 외 조건(자동 측정 불가 · 직접 확인)" + "부분 달성 — 나머지 직접 확인"** 으로만 표시합니다(달성 단정 안 함). 징검다리 기물은 1~3코 실데이터 기반 규칙 제안입니다.
+- **모루(유물/빛나는 아이템) 3~4지선다 OCR**: `anvil_cards` ROI(0.14,0.14,0.86,0.88)는 **실제 모루 선택 스크린샷이 아직 없어 `augment_cards` 모달을 참고한 미보정 휴리스틱**입니다. OCR 은 lolchess 실데이터 유물/빛나는 아이템 한국어 이름과 **엄격 일치**하고 후보가 2개 이상일 때만 채택하므로 일반 아이템·증강·게임 텍스트로는 트리거되지 않습니다(단위 테스트 검증). 실기기에서 모달 위치가 다르면 놓칠 수 있으며, **모루 스크린샷 1장을 받으면 좌표를 확정할 수 있습니다.**
+- **모루 리롤 판단**: "바로 선택" 기준은 메인 캐리 적합도 ≥50, "리롤 고려"는 <32인 **경험적 규칙 임계값**입니다(공식 통계 아님).
+- **증강 집기/보험/리롤**: 편집자 티어(S/A/B/C) + 희귀도·스테이지 + 아키타입 적합도 점수로 S=집기, C/D·궁합 이탈·저점수=리롤, 나머지=보험으로 나누는 **규칙 휴리스틱**입니다. 리롤 순서는 약한 슬롯 우선(동률이면 뒤 슬롯 먼저)입니다.
+- **미검증**: 실기기·에뮬레이터에서 v3.1 오버레이 UI(스크롤 높이 제한·배너·슬롯 배지 렌더링)와 `anvil_cards` OCR 은 실행해 보지 못했습니다.
+
 ### OCR(ML Kit) · v3 2D 템플릿 매칭과 남은 한계
 
 - **연결된 것(v2)**: `OcrTextProcessor.kt` — `TextRecognition.getClient(KoreanTextRecognizerOptions…)` + `InputImage.fromBitmap` + `Tasks.await(4초)` 로
@@ -251,6 +315,7 @@ tft-helper-android/
 - **연결된 것(v3)**: `AndroidIconHooks` + `BoardIconExtractor` + `IconTemplateMatcher` — `damage_right`/`damage_left` 초상화(챔피언 104종, 세로 변형 3)와 `item_bench` 아이콘(완성 40 + 조각 10)을 **매 프레임 수 ms 내**(8×8×3=192차원 코사인 × 154 템플릿)에 매칭. 검출 실패/저점수는 조용히 빈 목록(오탐 방지 임계값). `damage_header_left/right` OCR 로 내 팀 열·상대 닉네임 판별(실패 시 우측=내 팀 폴백).
 - **한계 / 미검증**: ① 헤더 ROI(`damage_header_left/right` = 0.80~0.88 / 0.923~0.985, y 0.114~0.16)는 실스샷 2장에서 추정한 **휴리스틱**이며 실기기 OCR 동작은 미검증 ② 실스샷 220 우 1행처럼 아트가 확대돼 렌더링된 초상화는 점수가 낮아 거부됨(오인은 아니지만 미검출) ③ 올라프/드레이븐처럼 팔레트가 비슷한 챔피언은 마진이 작아질 수 있음 ④ 실기기/에뮬레이터 실행과 다른 해상도 기기 검증은 못 함.
 - `augment_cards` ROI(0.18,0.16,0.82,0.86)는 **휴리스틱**이며 기기/해상도에 따라 미세 조정이 필요할 수 있습니다.
+- `anvil_cards` ROI(0.14,0.14,0.86,0.88, status `heuristic_uncalibrated`)도 **미보정 휴리스틱**입니다. `parseAnvilOffers` 는 유물 32종·빛나는 아이템 36종 한국어 이름과 엄격 일치(정확 또는 꼬리표 2자 이하)만 채택하고 2개 미만이면 버립니다.
 - `shop_5_slots` ROI 는 v1 과 같이 사용자 결정으로 제외(`pending`).
 
 ---
@@ -283,6 +348,34 @@ v2 에서는 시나리오 1~5 에 골드·특성·상대 관찰(시뮬레이션)
 ---
 
 ## 8. 검증 결과 (실제 실행)
+
+### v3.1 검증 (2026-12-23)
+
+1. **JVM 단위 테스트 47개 중 46개 통과, 0개 실패, 1개 skip** (`gradle clean testDebugUnitTest`, `app/build/test-results/`) — skip 1건은 v2 라이브 HTML 스냅샷 비교(스냅샷 파일이 없을 때만 자동 skip)
+   - **[v3.1] `TransitionV31Test` 14개 전부 통과**:
+     - `itemPriority_realCompCarriesRecipeBreakdownAndHeldSubtraction`: 무법자 키아나 리롤 — 에블린(메인 캐리·마법/마나) · 에코(탱커) · 키아나/오로라(서브), 라바돈 보유 차감, 내셔의 이빨(허리띠+곡궁 → 곡궁 보유 차감 → 허리띠 부족), 타격대의 철퇴(허리띠+장갑), 초밥 우선순위 수요 내림차순
+     - `itemPriority_syntheticCarouselSubtractsHeldComponentsAndMarksCraftable`: 무한의 대검(대검+장갑) 🧪 조합 가능 → 피바라기(대검 부족) → 워모그(허리띠×2) → `초밥: 허리띠×2 > 대검`
+     - `transitionAdvisor_prefersOwnedMatchingHoldersForApCarryAndTank`: 재즈 케일 스미치 — 케일(마법/마나)·미보유 → **현재 보유 바드(3코, 목표 덱 기물, 재즈/신속타격대 공유) → 케일** · 요릭(탱커)은 이미 보유 → 바로 템 몰아주기 · fast8 4-2 타이밍
+     - `transitionAdvisor_recommendsLowCostHolderWhenNoneOwnedAndMatchesProfile`: 보드가 전부 탱커일 때 물리 캐리(재주꾼 카이사 드레이븐) → 미보유 1~3코 물리 논탱커 홀더 + 대안
+     - `unlockBridge_parsesRealSet19UnlockConditionsAndProgress`: 스미치(Lv.8/9 미달 · 비고유 특성 3/9 = 재즈/전쟁기계/프론트맨 · 징검다리) · 케일(Lv.8/7 달성 · 펜타킬/신속타격대 3/4명 = 요릭/올라프/바드 · 징검다리)
+     - `unlockBridge_marksUnmeasurableConditionsHonestly`: 알리스타(레벨 충족이지만 장착 조건 미측정 → `부분 달성 — 나머지 직접 확인`, achieved=null) · 소나(레벨 미달 + 카운터 조건 → 진행 중)
+     - `specialItems_masterworkRanksMainCarryBeforeTankAndSecondary`: 재주꾼 카이사 드레이븐 — 1순위 카이사 구인수의 격노검→찬란한 구인수의 격노검 · 2순위 카이사 최후의 속삭임 · 3순위 브라움(탱커) 가고일 돌갑옷, 서브 캐리는 그 뒤, 미완성 안내
+     - `specialItems_artifactAndRadiantProfileMatching`: 카탈로그 실데이터 개수(유물 32 · 빛나는 36 · 일반 39 · 조각 10, 빛나는→원본 100% 매핑), 물리 캐리 #1 은빛 여명(≥60)·빛나는 #1 찬란한 무한의 대검, 마법 캐리 루덴의 폭풍/리치베인 > 순수 방어 유물, 탱커 상위 생존 유물
+     - `anvilChoice_fittingPickNow_mismatchedTankOnlyReroll`: 마법 캐리 덱에 루덴의 폭풍 포함 → **✅ 바로 선택**·#1 루덴의 폭풍(메인 캐리 적합 ≥50) / 순수 탱커 유물(선체분쇄자·불굴·새벽의 방패) → **🔄 리롤 고려**(모두 메인 캐리 적합 <32) / 리롤 불가 → 차선 선택 / 일반 아이템·단일 매칭은 null
+     - `ocrStrictAnvilMatching_ignoresNormalGameplayText`: 유물 3종 줄만 통과, 일반 아이템(무한의 대검 등)·증강·스테이지·설명문·긴 잡문은 0건, 꼬리표 2자 이하만 허용
+     - `augmentPlan_mixedStrong1AndWeak3_keeps1Rerolls3`: #1 서사적 새로고침(S) ✅ 집기 · #2 무작위 상자 II(B) 🟡 보험 · #3 피냐타(C) 🔄 리롤 → `#1 냅두고 → #3 리롤`
+     - `augmentPlan_allWeak_rerollsFrom3First`: 피냐타·전기 충전 II·무법자 머리띠 → 전부 🔄 리롤 · `3개 전부 약함 → #3 → #2 → #1 순서대로 리롤 추천`
+     - `augmentPlan_allStrongS_picksImmediatelyWithoutWastingReroll`: 서사적 새로고침·부스터 팩+·남작의 소굴 → 전부 ✅ 집기 · `#1 바로 선택 추천 (리롤 아껴 두기)` · rerollSlots 비어 있음
+     - `v31_assetsDemoScenariosAndMetaUpdaterEndToEnd`: 41덱 중 40덱 `unit_items` 보존 · 1덱 폴백 노트 · 데모 8개(시나리오 7 `초밥: … \| 템홀더: 바드 → 케일 \| 해금: 스미치 Lv.8/9·특성 3/9`, 시나리오 8 모루 `은빛 여명` ✅ 바로 선택) · 기존 6개 시나리오 통합 · `MetaUpdater.buildMetaJsonFromHtml` 샘플 HTML → `unit_items.Qiyana` 3개(정의의 손길·밤의 끝자락·정의의 손길 순서/중복 보존) + `unit_stars` 생성 + 스키마 검증 통과
+   - 기존 `V2LogicTest` 14개(그중 라이브 HTML 스냅샷 1건만 자동 skip) · `IconMatchingV3Test` 19개 전부 유지 통과 — v1 골든 점수 5개 시나리오 그대로
+2. **실제 APK 빌드(v3.1)**: JDK 17 + Gradle 8.2 + Android SDK 34(`platforms;android-34`, `build-tools;34.0.0`) → `clean testDebugUnitTest assembleDebug` **BUILD SUCCESSFUL, 경고 0**
+   - `app-debug.apk` **24,324,700 bytes** → `/workspace/downloads/tft-helper-v3.1-debug.apk` (sha256 `5777f12e65e97bfaa6c9c018240a1451c94f02abceca86c448bea5418d16f2cc`)
+   - `aapt2 dump badging`: **versionCode 4 / versionName 3.1** / minSdk 26 / targetSdk 34 / native-code `arm64-v8a, armeabi-v7a` / label `TFT 메타 도우미`
+   - APK 내부: `assets/item_catalog_19_2.json`(42,176 B) · `meta_comps_cache.json`(84,412 B, v3 대비 +25KB — `unit_items`/`unit_stars`) · `roi_profile_2048x945.json`(3,543 B, `anvil_cards` 포함) + 기존 assets/ML Kit 모델 · dex 에 `ItemPriorityAdvisor`·`SpecialItemAdvisor`·`AnvilChoiceEvaluator`·`TransitionAdvisor`·`UnlockBridgeAdvisor`·`NextActionHint`·`ItemCatalog`·`AnvilVerdict`·`AugmentRerollPlan` 포함 확인
+3. **정적 교차 검증**: XML/Kotlin `R.id/string/color/drawable/layout/style` 참조 누락 0, 미사용 v3.1 문자열 0, assets JSON 파싱 검증
+4. 빌드용 임시 툴체인(JDK 17 / Gradle 8.2 / Android SDK 34 / Gradle 캐시)·작업 파일은 검증 후 정리했습니다.
+
+### v3.0 검증 (2026-12-22)
 
 1. **JVM 단위 테스트 33개 중 32개 통과 + 1개 skip** (`gradle testDebugUnitTest`, `app/build/test-results/`) — skip 1건은 라이브 HTML 스냅샷이 없을 때만 자동 skip 되는 v2 테스트
    - **[v3] `IconMatchingV3Test` 19개**: 템플릿 라이브러리(104/40/10·69,504 bytes·offset 연속·한글명=메타 별칭 104/104 일치), 특징 벡터(평균 0·단위길이·단색 0벡터), 실스샷 픽스처 검출/매칭(아래 표), 빈 ROI 오탐 0, 패널 소유자 판별(헤더 우측/좌측/폴백·닉네임 추출)

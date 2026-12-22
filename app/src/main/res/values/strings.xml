@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">TFT 메타 도우미</string>
     <string name="app_title">TFT 메타 도우미</string>
-    <string name="app_subtitle">롤토체스(TFT) 화면을 읽고 메타 덱 Top 3 · 증강 우선순위 · 운영 힌트 · 빈집 우회/카운터 팁을 떠 있는 카드로 보여줍니다.</string>
+    <string name="app_subtitle">롤토체스(TFT) 화면을 읽고 메타 덱 Top 3 · 캐리별 템/초밥 조각 우선순위 · 하위 캐리 이행 · 해금 징검다리 · 특수 아이템/모루 선택 · 증강 집기/리롤 루트 · 운영 힌트 · 빈집 우회/카운터 팁을 떠 있는 카드로 보여줍니다.</string>
 
     <!-- 시작 화면 -->
     <string name="section_status_title">권한 · 서비스 상태</string>
@@ -25,7 +25,7 @@
     <string name="btn_stop_service">오버레이 종료</string>
 
     <string name="guide_title">사용 순서</string>
-    <string name="guide_body">① 오버레이 권한을 허용해 주세요.\n② (Android 13 이상) 알림 권한을 허용하면 실행 중 알림이 표시됩니다.\n③ TFT를 켜기 전에 \'화면 캡처 + 오버레이 시작\'을 누르고, 시스템 화면 캡처 동의 창에서 \'지금 시작\'을 눌러 주세요.\n④ TFT 게임 중 접힌 배지를 누르면 추천 카드가 펼쳐지고, 헤더를 끌어 화면 위치를 옮길 수 있어요.\n⑤ TFT를 켜지 않고 먼저 테스트하려면 \'데모 추천 보기\'를 눌러 보세요. 새로고침(↻)을 누르면 5개 데모 시나리오가 차례로 바뀝니다.</string>
+    <string name="guide_body">① 오버레이 권한을 허용해 주세요.\n② (Android 13 이상) 알림 권한을 허용하면 실행 중 알림이 표시됩니다.\n③ TFT를 켜기 전에 \'화면 캡처 + 오버레이 시작\'을 누르고, 시스템 화면 캡처 동의 창에서 \'지금 시작\'을 눌러 주세요.\n④ TFT 게임 중 접힌 배지를 누르면 추천 카드가 펼쳐지고, 헤더를 끌어 화면 위치를 옮길 수 있어요.\n⑤ TFT를 켜지 않고 먼저 테스트하려면 \'데모 추천 보기\'를 눌러 보세요. 새로고침(↻)을 누르면 8개 데모 시나리오가 차례로 바뀝니다(마지막 두 개는 v3.1 하위캐리 이행·모루 3지선다).</string>
 
     <string name="meta_loading">메타 데이터 확인 중…</string>
     <string name="meta_summary_fmt">메타 데이터: 세트 %1$s · 패치 %2$s · 덱 %3$d개 (%4$s · %5$s)</string>
@@ -151,4 +151,14 @@
     <string name="section_nickname_title">🎮 내 인게임 닉네임 (v3 피해량 창 판별용)</string>
     <string name="nickname_hint">난쟁이</string>
     <string name="nickname_note">피해량 창 헤더 OCR과 대조해 어느 열이 내 팀인지 판별합니다. 비우면 기본값(난쟁이)을 사용합니다.</string>
+
+    <!-- v3.1: 아이템·하위캐리·해금 이행 · 특수 아이템 · 모루 선택 · 증강 리롤 루트 -->
+    <string name="v31_items_title">🎯 캐리별 핵심 템 &amp; 초밥 조각 1·2·3순위</string>
+    <string name="v31_special_title">✨ 특수 아이템 — 걸작 업그레이드 · 유물 · 빛나는 아이템</string>
+    <string name="v31_transition_title">🔁 하위 캐리 → 최종 캐리 이행 플랜</string>
+    <string name="v31_unlock_bridge_title">🔒 상위 해금 징검다리 &amp; 진행도</string>
+    <string name="v31_anvil_title">🛠️ 모루 선택지 평가</string>
+    <string name="v31_source_note">v3.1 캐리별 템·초밥·이행·해금 징검다리·특수 아이템 추천은 lolchess 실데이터(guideDeck 슬롯 아이템 · itemRefs)와 규칙 점수 기반 참고이며 공식 승률 통계가 아닙니다. 모루 anvil_cards ROI는 실스샷 없이 추정한 미보정 휴리스틱입니다.</string>
+    <string name="augment_reroll_note">집기/보험/리롤 구분과 리롤 우선순위 루트는 편집자 티어·희귀도/스테이지·아키타입 적합도 기반 규칙 휴리스틱입니다 (Riot 공식 승률 통계 아님).</string>
+    <string name="augment_route_fmt">🔀 리롤 우선순위 루트: %1$s</string>
 </resources>

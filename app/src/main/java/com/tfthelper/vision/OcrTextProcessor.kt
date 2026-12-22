@@ -155,6 +155,48 @@ object OcrTextParser {
         }
         return found.toList()
     }
+
+    /**
+     * v3.1: 모루(유물/빛나는 아이템) 3~4지선다 OCR 줄에서 **엄격 일치**하는 아이템만 뽑는다.
+     *
+     * @param nameIndex (정규화 아이템 한국어 이름 → 표시 이름) — [com.tfthelper.item.ItemCatalog.strictSpecialNameIndex].
+     *   정규화 줄이 이름과 정확히 같거나, 이름 앞부분 + 남는 글자 2자 이하(OCR 꼬리표)일 때만 채택한다.
+     *   그래서 일반 아이템 이름(무한의 대검) · 증강 이름 · 스테이지/골드 같은 게임 텍스트는 매칭되지 않는다.
+     */
+    fun parseAnvilOffers(lines: List<String>, nameIndex: List<Pair<String, String>>): List<String> {
+        if (nameIndex.isEmpty()) return emptyList()
+        val map = HashMap<String, String>(nameIndex.size)
+        for ((name, display) in nameIndex) {
+            if (name.length >= 2) map.putIfAbsent(name, display)
+        }
+        val found = LinkedHashSet<String>()
+        for (raw in lines) {
+            val line = raw.trim()
+            if (line.isEmpty()) continue
+            strictItemMatch(line, map)?.let { found.add(it) }
+            for (part in line.split(PART_SPLIT_RE)) {
+                val p = part.trim()
+                if (p.isNotEmpty()) strictItemMatch(p, map)?.let { found.add(it) }
+            }
+        }
+        return found.toList()
+    }
+
+    private fun strictItemMatch(candidate: String, map: Map<String, String>): String? {
+        val n = normalize(candidate)
+        if (n.length < 2) return null
+        map[n]?.let { return it }
+        var best: String? = null
+        var bestLen = 0
+        for ((name, display) in map) {
+            if (name.length < 2) continue
+            if (n.startsWith(name) && n.length - name.length <= 2 && name.length > bestLen) {
+                best = display
+                bestLen = name.length
+            }
+        }
+        return best
+    }
 }
 
 /**
@@ -221,6 +263,7 @@ class KoreanMlKitOcrHooks(
     private val engine: MlKitOcrEngine,
     private val guideProvider: () -> BuildGuide? = { null },
     private val augmentMatcher: (String) -> String? = { null },
+    private val anvilNameIndexProvider: () -> List<Pair<String, String>> = { emptyList() },
 ) : OcrHooks {
 
     @Volatile
@@ -268,6 +311,14 @@ class KoreanMlKitOcrHooks(
     override fun readAugmentOffers(crop: Bitmap): List<String> {
         val lines = engine.recognize(crop).lines
         return OcrTextParser.parseAugmentOffers(lines, augmentMatcher)
+    }
+
+    /** v3.1: 모루/빛나는 아이템 선택지 OCR — lolchess 실데이터 이름 엄격 일치만. */
+    override fun readAnvilOffers(crop: Bitmap): List<String> {
+        val idx = anvilNameIndexProvider()
+        if (idx.isEmpty()) return emptyList()
+        val lines = engine.recognize(crop).lines
+        return OcrTextParser.parseAnvilOffers(lines, idx)
     }
 
     /** v3: 피해량 창 헤더(닉네임 등) 한 줄 텍스트. 줄들을 공백으로 이어 돌려준다. */

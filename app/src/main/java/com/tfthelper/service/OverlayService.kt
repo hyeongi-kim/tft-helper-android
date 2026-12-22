@@ -26,16 +26,21 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import com.tfthelper.MainActivity
 import com.tfthelper.R
+import com.tfthelper.augment.AugmentAction
 import com.tfthelper.augment.AugmentAdvisor
 import com.tfthelper.augment.AugmentBook
 import com.tfthelper.augment.AugmentRecommendation
+import com.tfthelper.augment.AugmentRerollPlan
+import com.tfthelper.augment.AugmentSlotAdvice
 import com.tfthelper.capture.ScreenCaptureController
 import com.tfthelper.contest.CounterAdvisor
 import com.tfthelper.contest.CounterReport
@@ -43,12 +48,28 @@ import com.tfthelper.contest.ContestReport
 import com.tfthelper.contest.ContestTracker
 import com.tfthelper.contest.ExternalCompStat
 import com.tfthelper.guide.BuildGuide
+import com.tfthelper.guide.NextActionHint
 import com.tfthelper.guide.TempoAdvisor
+import com.tfthelper.guide.TransitionAdvisor
+import com.tfthelper.guide.TransitionReport
+import com.tfthelper.guide.UnlockBridgeAdvisor
+import com.tfthelper.guide.UnlockBridgeReport
+import com.tfthelper.item.AnvilChoiceEvaluator
+import com.tfthelper.item.AnvilEvaluation
+import com.tfthelper.item.CarryGroup
+import com.tfthelper.item.ItemCatalog
+import com.tfthelper.item.ItemPriorityAdvisor
+import com.tfthelper.item.ItemPriorityReport
+import com.tfthelper.item.MasterworkPick
+import com.tfthelper.item.SpecialItemAdvisor
+import com.tfthelper.item.SpecialItemPick
+import com.tfthelper.item.SpecialItemReport
 import com.tfthelper.matcher.CompDefinition
 import com.tfthelper.matcher.LoadedMeta
 import com.tfthelper.matcher.MatchResult
 import com.tfthelper.matcher.MetaMatcher
 import com.tfthelper.matcher.MetaRepository
+import com.tfthelper.matcher.PlayerState
 import com.tfthelper.matcher.ScoredComp
 import com.tfthelper.vision.AndroidIconHooks
 import com.tfthelper.vision.AndroidIconTemplates
@@ -96,6 +117,7 @@ class OverlayService : Service() {
         val missing: TextView,
         val craftable: TextView,
         val externalStat: TextView,
+        val nextAction: TextView,
     )
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -133,11 +155,17 @@ class OverlayService : Service() {
     private var contentAugments: View? = null
     private var contentBuild: View? = null
     private var contentCounter: View? = null
+    private var contentScroll: ScrollView? = null
+    private var tvAnvilBanner: TextView? = null
     private var compContainer: LinearLayout? = null
     private var tvFooter: TextView? = null
     private var tvAugmentOffers: TextView? = null
     private var augmentContainer: LinearLayout? = null
     private var tvAugmentNote: TextView? = null
+    private var tvBuildItems: TextView? = null
+    private var tvBuildSpecial: TextView? = null
+    private var tvBuildTransition: TextView? = null
+    private var tvBuildUnlockBridge: TextView? = null
     private var tvBuildLevels: TextView? = null
     private var tvBuildSubs: TextView? = null
     private var tvBuildUnlock: TextView? = null
@@ -156,6 +184,7 @@ class OverlayService : Service() {
     private var mediaProjection: MediaProjection? = null
     private var augmentAdvisor: AugmentAdvisor? = null
     private var guide: BuildGuide? = null
+    private var itemCatalog: ItemCatalog? = null
     private var externalStats: Map<String, ExternalCompStat> = emptyMap()
     private var contestTracker: ContestTracker? = null
     private val ocrEngine: MlKitOcrEngine by lazy { MlKitOcrEngine() }
@@ -190,12 +219,14 @@ class OverlayService : Service() {
                 val profile = RoiProfile.loadFromAssets(this)
                 val book = runCatching { AugmentBook.loadFromAssets(this) }.getOrNull()
                 val guideData = runCatching { BuildGuide.loadFromAssets(this) }.getOrNull()
+                val catalog = runCatching { ItemCatalog.loadFromAssets(this) }.getOrNull()
                 val extStats = runCatching { CounterAdvisor.loadExternalStats(this) }.getOrDefault(emptyMap())
                 mainHandler.post {
                     loadedMeta = meta
                     roiProfile = profile
                     augmentAdvisor = book?.let { AugmentAdvisor(it) }
                     guide = guideData
+                    itemCatalog = catalog
                     externalStats = extStats
                     contestTracker = ContestTracker(meta.document.aliases.units)
                     updateMetaInfo()
@@ -345,6 +376,7 @@ class OverlayService : Service() {
                 val matched = advisor?.matchOne(raw, strict = true)
                 matched?.let { if (it.nameKo.isNotBlank()) it.nameKo else it.nameEn }
             },
+            anvilNameIndexProvider = { itemCatalog?.strictSpecialNameIndex() ?: emptyList() },
         )
         val iconHooks: PortraitHooks = try {
             val matcher = iconMatcher ?: IconTemplateMatcher(AndroidIconTemplates.loadFromAssets(this)).also { iconMatcher = it }
@@ -569,11 +601,17 @@ class OverlayService : Service() {
         contentAugments = root.findViewById(R.id.contentAugments)
         contentBuild = root.findViewById(R.id.contentBuild)
         contentCounter = root.findViewById(R.id.contentCounter)
+        contentScroll = root.findViewById(R.id.contentScroll)
+        tvAnvilBanner = root.findViewById(R.id.tvAnvilBanner)
         compContainer = root.findViewById(R.id.compContainer)
         tvFooter = root.findViewById(R.id.tvFooter)
         tvAugmentOffers = root.findViewById(R.id.tvAugmentOffers)
         augmentContainer = root.findViewById(R.id.augmentContainer)
         tvAugmentNote = root.findViewById(R.id.tvAugmentNote)
+        tvBuildItems = root.findViewById(R.id.tvBuildItems)
+        tvBuildSpecial = root.findViewById(R.id.tvBuildSpecial)
+        tvBuildTransition = root.findViewById(R.id.tvBuildTransition)
+        tvBuildUnlockBridge = root.findViewById(R.id.tvBuildUnlockBridge)
         tvBuildLevels = root.findViewById(R.id.tvBuildLevels)
         tvBuildSubs = root.findViewById(R.id.tvBuildSubs)
         tvBuildUnlock = root.findViewById(R.id.tvBuildUnlock)
@@ -596,6 +634,7 @@ class OverlayService : Service() {
                 missing = row.findViewById(R.id.tvMissing),
                 craftable = row.findViewById(R.id.tvCraftable),
                 externalStat = row.findViewById(R.id.tvExternalStat),
+                nextAction = row.findViewById(R.id.tvNextAction),
             )
             container.addView(row)
             views
@@ -742,11 +781,53 @@ class OverlayService : Service() {
     // 결과 바인딩 (탭 전체를 한 번에 갱신)
     // -------------------------------------------------------------------------
 
+    private data class V31Reports(
+        val item: ItemPriorityReport?,
+        val special: SpecialItemReport?,
+        val transition: TransitionReport?,
+        val unlock: UnlockBridgeReport?,
+        val anvil: AnvilEvaluation?,
+        val nextAction: String,
+    )
+
+    private fun computeV31Reports(
+        topComp: CompDefinition?,
+        state: DetectedGameState,
+        result: MatchResult,
+        meta: LoadedMeta,
+    ): V31Reports {
+        val g = guide
+        val catalog = itemCatalog
+        val canonical = PlayerState(
+            units = result.input.units,
+            items = result.input.items,
+            components = result.input.components,
+            stage = result.input.stage,
+            level = result.input.level,
+        )
+        val itemReport = if (topComp != null) runCatching {
+            ItemPriorityAdvisor(catalog, g).analyze(topComp, canonical, meta.document)
+        }.getOrNull() else null
+        val special = if (itemReport != null) runCatching { SpecialItemAdvisor(catalog).analyze(itemReport) }.getOrNull() else null
+        val transition = if (topComp != null && itemReport != null && g != null) runCatching {
+            TransitionAdvisor(g).build(topComp, itemReport, canonical, state.traits)
+        }.getOrNull() else null
+        val unlock = if (topComp != null && g != null) runCatching {
+            UnlockBridgeAdvisor(g).build(topComp, canonical, state.traits, externalStats[topComp.id])
+        }.getOrNull() else null
+        val anvil = if (state.anvilOffers.size >= 2 && itemReport != null) runCatching {
+            AnvilChoiceEvaluator(catalog).evaluate(state.anvilOffers, itemReport, rerollAvailable = true)
+        }.getOrNull() else null
+        val next = NextActionHint.compose(itemReport, transition, unlock)
+        return V31Reports(itemReport, special, transition, unlock, anvil, next)
+    }
+
     private fun bindResult(result: MatchResult, state: DetectedGameState, meta: LoadedMeta) {
         val top = result.recommendations.firstOrNull()
         val compById = meta.document.comps.associateBy { it.id }
         val topComp = top?.let { compById[it.compId] }
         val tracker = contestTracker
+        val v31 = computeV31Reports(topComp, state, result, meta)
 
         // 우회/카운터 계산
         val counterReport: CounterReport? = if (tracker != null) {
@@ -787,6 +868,15 @@ class OverlayService : Service() {
         tvMetaInfo?.text = metaInfoText(result)
         tvStateLine?.text = buildStateLine(result, state)
 
+        // v3.1: 모루(유물/빛나는 아이템) 선택지 감지 배너
+        val anvilEval = v31.anvil
+        if (anvilEval != null) {
+            tvAnvilBanner?.visibility = View.VISIBLE
+            tvAnvilBanner?.text = anvilEval.bannerTextKo() + "\n" + anvilEval.rerollAdviceKo
+        } else {
+            tvAnvilBanner?.visibility = View.GONE
+        }
+
         // 3) 조합 가능 칩 + 상태 칩
         bindChips(result, state, top, tracker)
 
@@ -816,7 +906,7 @@ class OverlayService : Service() {
             val contest = rec?.let { r -> topContest.takeIf { i == 0 } ?: tracker?.let { tr ->
                 compById[r.compId]?.let { c -> tr.analyze(c, koUnitMap(meta)) }
             } }
-            bindCompRow(compRows[i], rec, contest, externalStats[rec?.compId ?: ""])
+            bindCompRow(compRows[i], rec, contest, externalStats[rec?.compId ?: ""], if (i == 0) v31.nextAction else null)
         }
 
         // 7) 푸터
@@ -831,12 +921,13 @@ class OverlayService : Service() {
         // 8) 증강 탭
         bindAugmentTab(state, top)
         // 9) 빌드업/해금 탭
-        bindBuildTab(compById[top?.compId ?: ""], top, state, meta)
+        bindBuildTab(compById[top?.compId ?: ""], top, state, meta, v31)
         // 10) 우회/카운터 탭
         bindCounterTab(counterReport)
 
         // 11) 증강 감지 시 자동으로 증강 탭 전환
         maybeAutoSwitchForAugments(state)
+        updateContentScrollHeight()
     }
 
     private fun bindChips(result: MatchResult, state: DetectedGameState, top: ScoredComp?, tracker: ContestTracker?) {
@@ -881,6 +972,7 @@ class OverlayService : Service() {
         comp: ScoredComp?,
         contest: ContestReport?,
         external: ExternalCompStat?,
+        nextAction: String? = null,
     ) {
         if (comp == null) {
             row.root.visibility = View.GONE
@@ -947,6 +1039,13 @@ class OverlayService : Service() {
         } else {
             row.externalStat.visibility = View.GONE
         }
+
+        if (!nextAction.isNullOrBlank()) {
+            row.nextAction.visibility = View.VISIBLE
+            row.nextAction.text = "▶ $nextAction"
+        } else {
+            row.nextAction.visibility = View.GONE
+        }
     }
 
     private fun bindAugmentTab(state: DetectedGameState, top: ScoredComp?) {
@@ -955,17 +1054,22 @@ class OverlayService : Service() {
         val offers = state.augmentOffers
         if (offers.isEmpty()) {
             tvAugmentOffers?.text = getString(R.string.augment_offers_placeholder)
+            tvAugmentNote?.text = getString(R.string.augment_source_note)
             return
         }
-        tvAugmentOffers?.text = getString(R.string.augment_offers_fmt, offers.size, offers.joinToString(", "))
         val advisor = augmentAdvisor ?: return
-        val recs = advisor.recommend(offers, top?.archetype, state.stage, topN = 3)
-        for (rec in recs) {
-            addAugmentRow(container, rec)
+        // v3.1: 슬롯별 집기/보험/리롤 + 리롤 우선순위 루트
+        val plan = advisor.planSlots(offers, top?.archetype, state.stage, rerollAvailable = true)
+        tvAugmentOffers?.text = getString(R.string.augment_route_fmt, plan.routeKo) +
+            "\n" + getString(R.string.augment_offers_fmt, offers.size, offers.joinToString(", "))
+        for (slot in plan.slots) {
+            addAugmentRow(container, slot)
         }
+        tvAugmentNote?.text = getString(R.string.augment_reroll_note) + "\n" + getString(R.string.augment_source_note)
     }
 
-    private fun addAugmentRow(container: LinearLayout, rec: AugmentRecommendation) {
+    private fun addAugmentRow(container: LinearLayout, advice: AugmentSlotAdvice) {
+        val rec = advice.rec
         val aug = rec.augment
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -976,17 +1080,21 @@ class OverlayService : Service() {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
             ).apply { bottomMargin = dp(4) }
         }
+        val actionColor = when (advice.action) {
+            AugmentAction.PICK -> getColor(R.color.status_ok)
+            AugmentAction.HOLD -> getColor(R.color.status_warn)
+            AugmentAction.REROLL -> getColor(R.color.text_muted)
+        }
         val title = TextView(this).apply {
             textSize = 10f
             setTypeface(null, Typeface.BOLD)
-            setTextColor(getColor(R.color.text_primary))
             if (aug != null) {
                 val tierLabel = aug.tier.ifBlank { "-" }
-                text = "#${rec.rank} [$tierLabel] ${aug.displayName} · ${aug.rarityKo} · ${formatScore(rec.score)}점"
-                setTextColor(colorForTier(aug.tier))
+                text = "#${advice.slot} ${advice.action.labelKo} · [$tierLabel] ${aug.displayName} · ${aug.rarityKo} · ${formatScore(rec.score)}점"
+                setTextColor(actionColor)
             } else {
-                text = getString(R.string.augment_unknown_fmt, rec.offeredText)
-                setTextColor(getColor(R.color.text_muted))
+                text = "#${advice.slot} ${advice.action.labelKo} · " + getString(R.string.augment_unknown_fmt, rec.offeredText)
+                setTextColor(actionColor)
             }
         }
         val body = TextView(this).apply {
@@ -995,7 +1103,8 @@ class OverlayService : Service() {
             setLineSpacing(0f, 1.08f)
         }
         val bodyText = StringBuilder()
-        bodyText.append(rec.reasonKo)
+        bodyText.append(advice.actionReasonKo)
+        bodyText.append("\n").append(rec.reasonKo)
         if (aug != null && aug.noteKo.isNotBlank()) {
             bodyText.append("\n").append(getString(R.string.augment_note_prefix)).append(aug.noteKo)
         }
@@ -1009,20 +1118,40 @@ class OverlayService : Service() {
         container.addView(card)
     }
 
-    private fun bindBuildTab(comp: CompDefinition?, top: ScoredComp?, state: DetectedGameState, meta: LoadedMeta) {
+    private fun bindBuildTab(comp: CompDefinition?, top: ScoredComp?, state: DetectedGameState, meta: LoadedMeta, v31: V31Reports) {
         val g = guide
         val levelView = tvBuildLevels
         val subView = tvBuildSubs
         val unlockView = tvBuildUnlock
         val noteView = tvBuildNote
+        val itemsView = tvBuildItems
+        val specialView = tvBuildSpecial
+        val transitionView = tvBuildTransition
+        val unlockBridgeView = tvBuildUnlockBridge
         if (g == null || top == null || comp == null) {
             levelView?.text = getString(R.string.build_no_comp)
             subView?.text = ""
             unlockView?.text = ""
+            itemsView?.text = ""
+            specialView?.text = ""
+            transitionView?.text = ""
+            unlockBridgeView?.text = ""
             noteView?.text = getString(R.string.build_source_note)
             return
         }
         val koUnit = koUnitMap(meta)
+
+        // v3.1: ① 캐리별 핵심 템 & 초밥 조각 1·2·3순위
+        itemsView?.text = buildItemSection(v31.item)
+
+        // v3.1: ② 특수 아이템(걸작 업그레이드 · 유물 · 빛나는 아이템) + 모루 선택지 평가
+        specialView?.text = buildSpecialSection(v31.special, v31.anvil)
+
+        // v3.1: ③ 하위 캐리 → 최종 캐리 이행 플랜
+        transitionView?.text = buildTransitionSection(v31.transition)
+
+        // v3.1: ④ 상위 해금 징검다리 & 진행도
+        unlockBridgeView?.text = buildUnlockBridgeSection(v31.unlock)
 
         // 레벨별 빌드업
         val steps = g.levelPlanLines(top.archetype, state.level, state.stage)
@@ -1077,7 +1206,167 @@ class OverlayService : Service() {
             }
         }
         unlockView?.text = unlockSb.toString().trimEnd()
-        noteView?.text = getString(R.string.build_source_note)
+        noteView?.text = getString(R.string.build_source_note) + "\n" + getString(R.string.v31_source_note)
+    }
+
+    // -------------------------------------------------------------------------
+    // v3.1 빌드업·해금 탭 섹션 텍스트
+    // -------------------------------------------------------------------------
+
+    private fun buildItemSection(report: ItemPriorityReport?): String {
+        val sb = StringBuilder()
+        sb.append(getString(R.string.v31_items_title)).append("\n")
+        if (report == null || report.carries.isEmpty()) {
+            sb.append("캐리/아이템 정보를 찾지 못했어요.")
+            return sb.toString()
+        }
+        for (c in report.carries) {
+            val star = c.star?.let { " ${it}★" } ?: ""
+            val itemsTxt = if (c.itemNamesKo.isEmpty()) "아이템 없음" else c.itemNamesKo.joinToString(" / ")
+            sb.append("· ${c.roleLabelKo}: ${c.unitNameKo}${star}(${c.cost}코 · ${c.archetype.labelKo}) — $itemsTxt\n")
+            val targets = report.targets.filter { it.unitKey == c.unitKey }
+            if (targets.isNotEmpty()) {
+                val states = targets.joinToString(" · ") { t ->
+                    val tag = when {
+                        t.held -> "✅보유"
+                        t.craftableNow -> "🧪조합가능"
+                        t.componentsKo.isEmpty() -> "조각정보없음"
+                        t.missingComponentsKo.isNotEmpty() -> "부족:" + t.missingComponentsKo.joinToString("+")
+                        else -> "-"
+                    }
+                    "${t.nameKo}[$tag]"
+                }
+                sb.append("   $states\n")
+            }
+        }
+        if (report.craftableNowKo.isNotEmpty()) {
+            sb.append("🧪 지금 조합 가능: ${report.craftableNowKo.joinToString(", ")}\n")
+        }
+        if (report.heldTargetsKo.isNotEmpty()) {
+            sb.append("✅ 이미 보유한 목표 아이템: ${report.heldTargetsKo.joinToString(", ")}\n")
+        }
+        if (report.componentRanks.isNotEmpty()) {
+            sb.append("🍣 초밥 조각 우선순위:\n")
+            for (r in report.componentRanks.take(3)) {
+                val cnt = if (r.count > 1) " ×${r.count}" else ""
+                sb.append("  ${r.rank}순위 ${r.nameKo}$cnt — ${r.forItemsKo.joinToString(", ")} (수요 ${formatFixed(r.demand)})\n")
+            }
+        } else {
+            sb.append("🍣 초밥 조각: 부족한 조각 없음(또는 조각 정보 없음)\n")
+        }
+        for (n in report.notesKo) sb.append("ℹ️ $n\n")
+        return sb.toString().trimEnd()
+    }
+
+    private fun buildSpecialSection(special: SpecialItemReport?, anvil: AnvilEvaluation?): String {
+        val sb = StringBuilder()
+        sb.append(getString(R.string.v31_special_title)).append("\n")
+        if (special != null) {
+            if (special.masterworkPicks.isNotEmpty()) {
+                sb.append("🗡️ 걸작 업그레이드 우선순위 (→ 빛나는 아이템 승급):\n")
+                for (p in special.masterworkPicks) {
+                    sb.append("  ${p.rank}순위 ${p.unitNameKo} ${p.targetItemNameKo} → ${p.radiantItemNameKo} · ${p.reasonKo}\n")
+                }
+            } else {
+                sb.append("🗡️ 걸작 업그레이드: 빛나는 대응이 있는 목표 아이템이 없어요.\n")
+            }
+            fun appendPicks(label: String, picks: List<SpecialItemPick>, take: Int = 3) {
+                if (picks.isEmpty()) return
+                sb.append("$label: ")
+                sb.append(picks.take(take).joinToString(" · ") { "#${it.rank} ${it.nameKo}(${it.fitScore})" })
+                sb.append("\n    #1 근거: ${picks.first().reasonKo}\n")
+            }
+            appendPicks("🟣 유물 · 메인 캐리", special.artifactPicksMainCarry)
+            appendPicks("🟣 유물 · 탱커", special.artifactPicksTank, take = 2)
+            appendPicks("🌟 빛나는 아이템 · 메인 캐리", special.radiantPicksMainCarry, take = 2)
+            appendPicks("🌟 빛나는 아이템 · 탱커", special.radiantPicksTank, take = 2)
+            if (special.disclaimerKo.isNotBlank()) sb.append("ℹ️ ${special.disclaimerKo}\n")
+        } else {
+            sb.append("특수 아이템 카탈로그를 불러오지 못했어요.\n")
+        }
+        if (anvil != null) {
+            sb.append(getString(R.string.v31_anvil_title)).append(" (${anvil.modalTitleKo}) — ${anvil.verdictKo}\n")
+            for (c in anvil.choices) {
+                sb.append("  #${c.rank} ${c.nameKo}(${c.kindLabelKo}, 적합 ${c.fitScore}) ${c.roleKo} — ${c.reasonKo}\n")
+            }
+            sb.append("  판단: ${anvil.rerollAdviceKo}\n")
+            sb.append("  ℹ️ ${anvil.sourceNoteKo}\n")
+        }
+        return sb.toString().trimEnd()
+    }
+
+    private fun buildTransitionSection(transition: TransitionReport?): String {
+        val sb = StringBuilder()
+        sb.append(getString(R.string.v31_transition_title)).append("\n")
+        if (transition == null || transition.plans.isEmpty()) {
+            sb.append("이행 플랜을 계산할 캐리가 없어요.")
+            return sb.toString()
+        }
+        for (p in transition.plans) {
+            val line = when {
+                p.targetOwned -> "${p.roleLabelKo}: ${p.targetNameKo} 이미 보유 — 바로 템 몰아주기"
+                p.holder != null -> "${p.roleLabelKo}: ${p.holder.nameKo}(${p.holder.cost}코 · ${p.holderKindKo}) → ${p.targetNameKo}(${p.targetCost}코)"
+                else -> "${p.roleLabelKo}: 홀더 후보 없음 → ${p.targetNameKo}"
+            }
+            sb.append("· $line\n")
+            sb.append("  ${p.profileReasonKo}\n")
+            if (p.holder != null) sb.append("  홀더 근거: ${p.holder.reasonKo}\n")
+            if (p.alternatives.isNotEmpty()) {
+                sb.append("  대안 홀더: ")
+                sb.append(p.alternatives.joinToString(", ") { "${it.nameKo}(${it.cost}코${if (it.owned) ", 보유" else ""})" })
+                sb.append("\n")
+            }
+            sb.append("  타이밍: ${p.timingKo}\n")
+            sb.append("  교체: ${p.swapKo}\n")
+        }
+        sb.append("ℹ️ ${transition.disclaimerKo}")
+        return sb.toString().trimEnd()
+    }
+
+    private fun buildUnlockBridgeSection(report: UnlockBridgeReport?): String {
+        val sb = StringBuilder()
+        sb.append(getString(R.string.v31_unlock_bridge_title)).append("\n")
+        if (report == null) {
+            sb.append("해금 정보를 계산할 수 없어요.")
+            return sb.toString()
+        }
+        if (report.entries.isEmpty()) {
+            sb.append("이 덱에는 해금 기물이 없어요. (Set 19 해금 기물 32종 중 해당 없음)\n")
+        }
+        for (e in report.entries) {
+            val coreTag = if (e.inCore) " · 코어" else ""
+            sb.append("· ${e.unitNameKo}(${e.unlock.cost}코$coreTag) — ${e.statusKo}\n")
+            for (line in e.conditionLinesKo) sb.append("   ▸ $line\n")
+            sb.append("   원문: ${e.progressTextKo}\n")
+            if (e.bridgeUnits.isNotEmpty()) {
+                sb.append("   징검다리: ")
+                sb.append(e.bridgeUnits.joinToString(" · ") { "${it.nameKo}(${it.cost}코) — ${it.gainKo}" })
+                sb.append("\n")
+            }
+        }
+        if (!report.externalStatLineKo.isNullOrBlank()) {
+            sb.append(report.externalStatLineKo).append("\n")
+        }
+        sb.append("ℹ️ ${report.disclaimerKo}")
+        return sb.toString().trimEnd()
+    }
+
+    /** v3.1: 현재 탭 내용이 길면 스크롤 영역 높이를 화면의 약 55%로 제한한다. */
+    private fun updateContentScrollHeight() {
+        val scroll = contentScroll ?: return
+        val visible = listOf(contentComps, contentAugments, contentBuild, contentCounter)
+            .firstOrNull { it?.visibility == View.VISIBLE } ?: return
+        scroll.post {
+            val desired = visible.height
+            if (desired <= 0) return@post
+            val maxPx = (resources.displayMetrics.heightPixels * 0.55f).toInt()
+            val lp = scroll.layoutParams ?: return@post
+            val target = if (desired > maxPx) maxPx else ViewGroup.LayoutParams.WRAP_CONTENT
+            if (lp.height != target) {
+                lp.height = target
+                scroll.layoutParams = lp
+            }
+        }
     }
 
     private fun bindCounterTab(report: CounterReport?) {
@@ -1199,6 +1488,13 @@ class OverlayService : Service() {
         styleTab(btnTabAugments, tab == Tab.AUGMENTS)
         styleTab(btnTabBuild, tab == Tab.BUILD)
         styleTab(btnTabCounter, tab == Tab.COUNTER)
+        // 탭 전환 시 스크롤 영역 높이를 새로 계산(탭마다 내용 길이가 다름)
+        val lp = contentScroll?.layoutParams
+        if (lp != null && lp.height != ViewGroup.LayoutParams.WRAP_CONTENT) {
+            lp.height = ViewGroup.LayoutParams.WRAP_CONTENT
+            contentScroll?.layoutParams = lp
+        }
+        updateContentScrollHeight()
     }
 
     private fun styleTab(view: TextView?, selected: Boolean) {

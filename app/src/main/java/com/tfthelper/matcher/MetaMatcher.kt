@@ -230,6 +230,25 @@ object MetaMatcher {
                     hints[item] = recipe.toStringList()
                 }
             }
+            val unitItems = LinkedHashMap<String, List<String>>()
+            o.optJSONObject("unit_items")?.let { ui ->
+                val keys = ui.keys()
+                while (keys.hasNext()) {
+                    val unit = keys.next()
+                    val itemsArr = ui.optJSONArray(unit) ?: continue
+                    val items = itemsArr.toStringList().filter { it.isNotBlank() }
+                    if (items.isNotEmpty()) unitItems[unit] = items
+                }
+            }
+            val unitStars = LinkedHashMap<String, Int>()
+            o.optJSONObject("unit_stars")?.let { us ->
+                val keys = us.keys()
+                while (keys.hasNext()) {
+                    val unit = keys.next()
+                    val star = us.optInt(unit, 0)
+                    if (star > 0) unitStars[unit] = star
+                }
+            }
             out.add(
                 CompDefinition(
                     id = o.optText("id") ?: "",
@@ -244,6 +263,8 @@ object MetaMatcher {
                     allUnits = o.optJSONArray("all_units")?.toStringList() ?: emptyList(),
                     coreItems = o.optJSONArray("core_items")?.toStringList() ?: emptyList(),
                     componentsHint = hints,
+                    unitItems = unitItems,
+                    unitStars = unitStars,
                     notesKo = o.optText("notes_ko") ?: "",
                     sourceId = o.optText("source_id"),
                 )

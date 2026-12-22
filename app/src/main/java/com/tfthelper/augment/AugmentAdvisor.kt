@@ -165,6 +165,31 @@ data class AugmentRecommendation(
     val reasonKo: String,
 )
 
+/** v3.1: 슬롯별 권장 행동(집기 / 보험 / 리롤). */
+enum class AugmentAction(val labelKo: String) {
+    PICK("✅ 집기"),
+    HOLD("🟡 보험"),
+    REROLL("🔄 리롤"),
+}
+
+/** v3.1: 증강 선택지 한 칸(슬롯 번호 = 제시 순서)에 대한 행동 추천. */
+data class AugmentSlotAdvice(
+    val slot: Int,
+    val rec: AugmentRecommendation,
+    val action: AugmentAction,
+    val actionReasonKo: String,
+)
+
+/** v3.1: 3장 선택지 리롤 우선순위 루트. */
+data class AugmentRerollPlan(
+    val slots: List<AugmentSlotAdvice>,
+    val routeKo: String,
+    val rerollSlots: List<Int>,
+    val keepSlot: Int?,
+) {
+    val hasReroll: Boolean get() = rerollSlots.isNotEmpty()
+}
+
 /**
  * OCR(또는 데모)로 읽은 증강 3개 이름을 매칭하고, 티어 + 희귀도(스테이지 기대값) + 현재 1위 덱의
  * 아키타입(slowroll/hyperroll/fast8) · 스테이지(2-1/3-2/4-2) 적합도로 순위를 매긴다.
@@ -216,49 +241,144 @@ class AugmentAdvisor(private val book: AugmentBook) {
         topN: Int = 3,
     ): List<AugmentRecommendation> {
         if (offered.isEmpty()) return emptyList()
-        val archetype = compArchetype?.lowercase(Locale.ROOT)?.takeIf { it.isNotBlank() } ?: "standard"
+        val archetype = normalizeArchetype(compArchetype)
         val stageKey = normalizeStage(stage)
-        val results = offered.distinct().map { text ->
-            val aug = matchOne(text)
-            if (aug == null) {
-                AugmentRecommendation(
-                    rank = 0,
-                    offeredText = text,
-                    augment = null,
-                    matchScore = 0.0,
-                    score = 3.0,
-                    tierScore = 3.0,
-                    rarityScore = 0.0,
-                    fitScore = 0.0,
-                    stageScore = 0.0,
-                    reasonKo = "목록에 없는 증강 — 티어 정보 없음(참고용 중립 점수)",
-                )
-            } else {
-                val tierScore = tierBase(aug.tier)
-                val rarityScore = rarityParityScore(aug.rarity, stageKey)
-                val fitScore = fitScore(aug, archetype)
-                val stageScore = stageMatchScore(aug, stageKey)
-                val total = round2(tierScore + rarityScore + fitScore + stageScore)
-                AugmentRecommendation(
-                    rank = 0,
-                    offeredText = text,
-                    augment = aug,
-                    matchScore = 1.0,
-                    score = total,
-                    tierScore = tierScore,
-                    rarityScore = rarityScore,
-                    fitScore = fitScore,
-                    stageScore = stageScore,
-                    reasonKo = buildReason(aug, archetype, stageKey, fitScore),
-                )
-            }
-        }
+        val results = offered.distinct().map { text -> scoreOne(text, archetype, stageKey) }
         val sorted = results.sortedWith(
             compareBy<AugmentRecommendation> { -it.score }
                 .thenBy { tierRank(it.augment?.tier) }
                 .thenBy { it.augment?.nameEn ?: it.offeredText }
         )
         return sorted.take(topN).mapIndexed { i, r -> r.copy(rank = i + 1) }
+    }
+
+    /** v3.1: 제시된 3~4장을 슬롯 순서 그대로 각각 집기/보험/리롤로 분류하고 리롤 우선순위 루트를 만든다. */
+    fun planSlots(
+        offered: List<String>,
+        compArchetype: String?,
+        stage: String?,
+        rerollAvailable: Boolean = true,
+    ): AugmentRerollPlan {
+        if (offered.isEmpty()) {
+            return AugmentRerollPlan(emptyList(), "감지된 증강이 없습니다", emptyList(), null)
+        }
+        val archetype = normalizeArchetype(compArchetype)
+        val stageKey = normalizeStage(stage)
+        val slots = offered.mapIndexed { i, text ->
+            val rec = scoreOne(text, archetype, stageKey)
+            val (action, reason) = classify(rec, archetype)
+            AugmentSlotAdvice(slot = i + 1, rec = rec, action = action, actionReasonKo = reason)
+        }
+
+        val rerollSlots = slots.filter { it.action == AugmentAction.REROLL }
+        val keepSlots = slots.filter { it.action != AugmentAction.REROLL }
+        val bestKeep = keepSlots.maxByOrNull { it.rec.score }
+
+        val route = when {
+            !rerollAvailable -> {
+                val pick = bestKeep ?: slots.first()
+                "리롤 불가 — #${pick.slot} ${if (pick.action == AugmentAction.PICK) "바로 선택" else "우선 선택"} 추천 (리롤 토큰 없음)"
+            }
+            rerollSlots.isEmpty() -> {
+                val pick = bestKeep ?: slots.maxByOrNull { it.rec.score }!!
+                if (keepSlots.any { it.action == AugmentAction.PICK }) {
+                    "#${pick.slot} 바로 선택 추천 (리롤 아껴 두기)"
+                } else {
+                    "#${pick.slot} 우선 선택 추천 (전부 보험권 — 리롤 아껴 두기)"
+                }
+            }
+            keepSlots.isEmpty() -> {
+                val order = rerollSlots.sortedWith(
+                    compareBy<AugmentSlotAdvice> { it.rec.score }.thenByDescending { it.slot }
+                ).map { "#${it.slot}" }
+                "${slots.size}개 전부 약함 → ${order.joinToString(" → ")} 순서대로 리롤 추천"
+            }
+            else -> {
+                val order = rerollSlots.sortedWith(
+                    compareBy<AugmentSlotAdvice> { it.rec.score }.thenByDescending { it.slot }
+                ).map { "#${it.slot}" }
+                val keepPart = "#${bestKeep!!.slot} 냅두고"
+                val rerollPart = if (order.size == 1) {
+                    "${order[0]} 리롤"
+                } else {
+                    "${order[0]} 먼저 리롤 → 다음 ${order.drop(1).joinToString(" → ")} 리롤"
+                }
+                "$keepPart → $rerollPart"
+            }
+        }
+        return AugmentRerollPlan(
+            slots = slots,
+            routeKo = route,
+            rerollSlots = rerollSlots.map { it.slot },
+            keepSlot = bestKeep?.slot,
+        )
+    }
+
+    private fun normalizeArchetype(compArchetype: String?): String =
+        compArchetype?.lowercase(Locale.ROOT)?.takeIf { it.isNotBlank() } ?: "standard"
+
+    private fun scoreOne(text: String, archetype: String, stageKey: String?): AugmentRecommendation {
+        val aug = matchOne(text)
+        if (aug == null) {
+            return AugmentRecommendation(
+                rank = 0,
+                offeredText = text,
+                augment = null,
+                matchScore = 0.0,
+                score = 3.0,
+                tierScore = 3.0,
+                rarityScore = 0.0,
+                fitScore = 0.0,
+                stageScore = 0.0,
+                reasonKo = "목록에 없는 증강 — 티어 정보 없음(참고용 중립 점수)",
+            )
+        }
+        val tierScore = tierBase(aug.tier)
+        val rarityScore = rarityParityScore(aug.rarity, stageKey)
+        val fitScore = fitScore(aug, archetype)
+        val stageScore = stageMatchScore(aug, stageKey)
+        val total = round2(tierScore + rarityScore + fitScore + stageScore)
+        return AugmentRecommendation(
+            rank = 0,
+            offeredText = text,
+            augment = aug,
+            matchScore = 1.0,
+            score = total,
+            tierScore = tierScore,
+            rarityScore = rarityScore,
+            fitScore = fitScore,
+            stageScore = stageScore,
+            reasonKo = buildReason(aug, archetype, stageKey, fitScore),
+        )
+    }
+
+    /** v3.1 집기/보험/리롤 규칙 (편집자 티어 + 희귀도·스테이지 + 아키타입 적합도 기반 휴리스틱). */
+    private fun classify(rec: AugmentRecommendation, archetype: String): Pair<AugmentAction, String> {
+        val aug = rec.augment ?: return AugmentAction.REROLL to "목록에 없는 증강(티어 정보 없음) — 리롤 대상"
+        val tier = aug.tier.trim().uppercase(Locale.ROOT)
+        val action = when {
+            tier == "S" -> AugmentAction.PICK
+            tier == "A" && rec.fitScore >= 2.0 && rec.score >= 9.0 -> AugmentAction.PICK
+            rec.score >= 10.5 -> AugmentAction.PICK
+            tier == "C" || tier == "D" -> AugmentAction.REROLL
+            rec.fitScore == 0.0 -> AugmentAction.REROLL
+            rec.score <= 5.0 -> AugmentAction.REROLL
+            else -> AugmentAction.HOLD
+        }
+        val reason = when (action) {
+            AugmentAction.PICK -> when {
+                tier == "S" -> "S티어 핵심 픽 — 지금 집기"
+                else -> "${archetypeLabel(archetype)} 아키타입 궁합 높음 — 지금 집기"
+            }
+            AugmentAction.HOLD -> "${tier}티어 안전한 대체 픽 — 남겨두고 약한 슬롯부터 리롤"
+            AugmentAction.REROLL -> when {
+                tier == "C" || tier == "D" -> "${tier}티어 — 가치 낮음, 리롤 대상"
+                rec.fitScore == 0.0 -> "${archetypeLabel(archetype)} 아키타입과 어긋남 — 리롤 대상"
+                rec.score <= 5.0 -> "점수 ${rec.score} — 리롤 대상"
+                else -> "약한 선택지 — 리롤 대상"
+            }
+        }
+        return action to reason
     }
 
     private fun buildReason(aug: AugmentInfo, archetype: String, stageKey: String?, fitScore: Double): String {

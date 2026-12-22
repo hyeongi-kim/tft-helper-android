@@ -22,6 +22,8 @@ data class DetectedGameState(
     val traits: List<String> = emptyList(),
     /** 증강 선택 화면에서 읽은 3장의 증강 이름 (v2). */
     val augmentOffers: List<String> = emptyList(),
+    /** v3.1: 모루(유물/빛나는 아이템) 3~4지선다에서 엄격 매칭된 실데이터 아이템 이름. 2개 이상일 때만 채운다. */
+    val anvilOffers: List<String> = emptyList(),
     /** 스카우팅으로 관찰한 상대 보드/특성 (v2 ContestTracker 입력). */
     val opponents: List<OpponentObservation> = emptyList(),
     /** 0.0~1.0 인식 신뢰도(선택). */
@@ -107,9 +109,11 @@ class DemoFrameAnalyzer(
 
     companion object {
         /**
-         * 6개 데모 시나리오.
+         * 8개 데모 시나리오.
          *  1~5: v1에서 검증한 5개 오프너(점수는 assets/meta_comps_cache.json 기준 그대로) + v2 필드(골드·상대 관찰·특성)
          *  6  : v2 증강 선택 팝업(3장) + 겹침 상대 데모
+         *  7  : v3.1 하위 캐리 → 해금 → 템 넘기기 → 초밥 우선도 풀 코스 데모(재즈 케일 스미치, Lv.8 · 4-1)
+         *  8  : v3.1 모루(유물) 3지선다 평가 데모 — 재주꾼 카이사 드레이븐(물리 캐리)에 유물 3장 제시
          * 상대 닉네임/기물은 v2 ContestTracker · CounterAdvisor 데모용으로 넣은 시뮬레이션 데이터다.
          */
         val DEFAULT_SCENARIOS: List<DemoScenario> = listOf(
@@ -292,6 +296,51 @@ class DemoFrameAnalyzer(
                     confidence = 1.0f,
                 ),
             ),
+            DemoScenario(
+                label = "v3.1 하위캐리→해금 이행 (재즈 케일 스미치 · Lv.8)",
+                state = DetectedGameState(
+                    units = listOf("케넨", "룰루", "갈리오", "요릭", "올라프", "스웨인", "바드"),
+                    items = listOf("구인수의 격노검"),
+                    components = listOf("곡궁", "쓸데없이 큰 지팡이", "거인의 허리띠", "연습용 장갑"),
+                    stage = "4-1",
+                    level = 8,
+                    gold = 42,
+                    traits = listOf("Jazz", "Frontman", "Juggernaut"),
+                    opponents = listOf(
+                        OpponentObservation(
+                            nickname = "재즈선점",
+                            units = listOf("케일", "바드", "요릭", "갈리오"),
+                            traits = listOf("Jazz", "Swiftstriker"),
+                            level = 8,
+                            stage = "4-1",
+                        ),
+                    ),
+                    confidence = 1.0f,
+                ),
+            ),
+            DemoScenario(
+                label = "v3.1 모루 유물 3지선다 (물리 캐리 · 카이사/드레이븐)",
+                state = DetectedGameState(
+                    units = listOf("드레이븐", "카이사", "올라프", "스웨인"),
+                    items = listOf("무한의 대검", "푸른 파수꾼"),
+                    components = listOf("곡궁", "연습용 장갑"),
+                    stage = "4-1",
+                    level = 7,
+                    gold = 36,
+                    traits = listOf("Trickshot"),
+                    anvilOffers = listOf("은빛 여명", "새벽의 방패", "금지된 우상"),
+                    opponents = listOf(
+                        OpponentObservation(
+                            nickname = "모정글",
+                            units = listOf("카이사", "드레이븐", "브라움"),
+                            traits = listOf("Bodyguard"),
+                            level = 7,
+                            stage = "4-1",
+                        ),
+                    ),
+                    confidence = 1.0f,
+                ),
+            ),
         )
     }
 }
@@ -324,6 +373,9 @@ interface OcrHooks {
 
     /** `augment_cards` 크롭(증강 선택 3장)에서 증강 이름을 읽는다. */
     fun readAugmentOffers(crop: Bitmap): List<String> = emptyList()
+
+    /** v3.1: `anvil_cards` 크롭(모루/빛나는 아이템 3~4지선다)에서 엄격 매칭된 아이템 이름. */
+    fun readAnvilOffers(crop: Bitmap): List<String> = emptyList()
 
     /** v3: 피해량 창 헤더(닉네임/체력) 크롭의 텍스트. 패널 소유자 판별([PanelOwnershipResolver])에 쓴다. */
     fun readHeaderText(crop: Bitmap): String? = null
@@ -477,6 +529,20 @@ class MlKitFrameAnalyzer(
             notes.add("증강 선택 감지: ${augmentOffers.joinToString(", ")}")
         }
 
+        // v3.1: 모루(유물/빛나는 아이템) 선택 화면 — 같은 중앙 모달 영역을 OCR 하고,
+        // lolchess 실데이터 유물/빛나는 아이템 한국어 이름과 엄격 일치하는 2개 이상이 잡힐 때만 채택한다.
+        // (ROI anvil_cards 는 실스샷이 없어 휴리스틱/미보정 — 오매칭 방지를 위해 후보가 2개 미만이면 버린다)
+        val anvilRaw = if (augmentOffers.isEmpty()) {
+            rois.crop(frame, RoiNames.ANVIL_CARDS)?.let { ocrHooks.readAnvilOffers(it) } ?: emptyList()
+        } else {
+            emptyList()
+        }
+        val anvilOffers = if (anvilRaw.size >= 2) anvilRaw else emptyList()
+        if (anvilOffers.isNotEmpty()) {
+            confidences.add(0.6f)
+            notes.add("모루/빛나는 아이템 선택 감지(휴리스틱 ROI): ${anvilOffers.joinToString(", ")}")
+        }
+
         val units = (synergyUnits + boardUnits).distinct()
         val confidence = if (confidences.isEmpty()) 0f else confidences.average().toFloat()
 
@@ -493,6 +559,7 @@ class MlKitFrameAnalyzer(
             gold = gold,
             traits = traits.distinct(),
             augmentOffers = augmentOffers.distinct(),
+            anvilOffers = anvilOffers.distinct(),
             opponents = if (opponentUnits.isEmpty()) emptyList() else listOf(
                 OpponentObservation(
                     nickname = ownership.opponentNickname ?: "관찰 상대",

@@ -544,7 +544,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 66 · 주력 캐리: Evelynn, Qiyana, Aurora · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "97635f91dc0a3eb9a300f92edeb9c4f4894b5f87"
+      "source_id": "97635f91dc0a3eb9a300f92edeb9c4f4894b5f87",
+      "unit_items": {
+        "Qiyana": [
+          "HandofJustice",
+          "GuardianAngel",
+          "HandofJustice"
+        ],
+        "Ekko": [
+          "SunfireCape",
+          "Evenshroud",
+          "Crownguard"
+        ],
+        "Evelynn": [
+          "RabadonsDeathcap",
+          "NashorsTooth",
+          "Guardbreaker"
+        ],
+        "Graves": [
+          "ThiefsGloves"
+        ],
+        "Aurora": [
+          "VoidStaff"
+        ]
+      },
+      "unit_stars": {
+        "Qiyana": 3,
+        "Ekko": 3,
+        "KSante": 2,
+        "Evelynn": 3,
+        "Kennen": 2,
+        "Gragas": 3,
+        "Graves": 2,
+        "Aurora": 2
+      }
     },
     {
       "id": "lc_f989a09ce9",
@@ -590,7 +623,35 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 72 · 주력 캐리: KaiSa, Draven, Braum · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "f989a09ce99cb24e364e59985261664f0f4e3df2"
+      "source_id": "f989a09ce99cb24e364e59985261664f0f4e3df2",
+      "unit_items": {
+        "Braum": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "KaiSa": [
+          "GuinsoosRageblade",
+          "LastWhisper",
+          "RunaansHurricane"
+        ],
+        "Draven": [
+          "InfinityEdge",
+          "Guardbreaker",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Braum": 3,
+        "Illaoi": 2,
+        "Swain": 2,
+        "Olaf": 2,
+        "InfernalIdol": 1,
+        "KaiSa": 3,
+        "Draven": 3,
+        "TwistedFate": 2,
+        "Vayne": 2
+      }
     },
     {
       "id": "lc_9ad9e2d801",
@@ -637,7 +698,44 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 99 · 주력 캐리: Kayle, Mel, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "9ad9e2d8012723a57861af212e2a60c4c2cc03e9"
+      "source_id": "9ad9e2d8012723a57861af212e2a60c4c2cc03e9",
+      "unit_items": {
+        "Yorick": [
+          "IronWill",
+          "WarmogsArmor",
+          "Fimbulwinter"
+        ],
+        "Locke": [
+          "ThiefsGloves"
+        ],
+        "Kayle": [
+          "GuinsoosRageblade",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Mel": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Yorick": 2,
+        "Olaf": 2,
+        "Swain": 2,
+        "Locke": 2,
+        "Galio": 2,
+        "InfernalIdol": 1,
+        "Kayle": 2,
+        "Smeech": 2,
+        "Mel": 2,
+        "Bard": 2
+      }
     },
     {
       "id": "lc_8c5d66f780",
@@ -684,7 +782,42 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 87 · 주력 캐리: Vayne, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "8c5d66f780a4487af72a21708a69467051cdbc4b"
+      "source_id": "8c5d66f780a4487af72a21708a69467051cdbc4b",
+      "unit_items": {
+        "Zac": [
+          "IronWill",
+          "WarmogsArmor",
+          "Fimbulwinter"
+        ],
+        "Yorick": [
+          "Evenshroud"
+        ],
+        "Pyke": [
+          "GuardianAngel"
+        ],
+        "Graves": [
+          "HandofJustice",
+          "Guardbreaker",
+          "SteraksGage"
+        ],
+        "Vayne": [
+          "GuinsoosRageblade",
+          "RunaansHurricane",
+          "LordsEdge"
+        ]
+      },
+      "unit_stars": {
+        "Zac": 2,
+        "Taric": 2,
+        "Yorick": 2,
+        "Pyke": 2,
+        "Graves": 2,
+        "Gnar": 2,
+        "Olaf": 2,
+        "InfernalIdol": 1,
+        "TwistedFate": 2,
+        "Vayne": 2
+      }
     },
     {
       "id": "lc_a2aa4a8111",
@@ -730,7 +863,37 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d"
+      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d",
+      "unit_items": {
+        "Nasus": [
+          "WarmogsArmor",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Vi": [
+          "ThiefsGloves"
+        ],
+        "Jax": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SpearofShojin"
+        ],
+        "Seraphine": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Nasus": 3,
+        "Leona": 2,
+        "KSante": 2,
+        "Vi": 2,
+        "Lillia": 2,
+        "Kennen": 3,
+        "Jax": 3,
+        "Seraphine": 3
+      }
     },
     {
       "id": "lc_2de13f9d96",
@@ -776,7 +939,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f"
+      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f",
+      "unit_items": {
+        "Annie": [
+          "IronWill",
+          "IronWill",
+          "Crownguard"
+        ],
+        "Ashe": [
+          "LordsEdge",
+          "LastWhisper",
+          "InfinityEdge"
+        ],
+        "Lulu": [
+          "SpearofShojin",
+          "LudensEcho",
+          "AdaptiveHelm"
+        ]
+      },
+      "unit_stars": {
+        "Annie": 3,
+        "Yorick": 2,
+        "Taric": 2,
+        "Syndra": 2,
+        "Zac": 2,
+        "Ashe": 3,
+        "Lulu": 3,
+        "Ziggs": 2
+      }
     },
     {
       "id": "lc_760131acc9",
@@ -823,7 +1013,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 117 · 주력 캐리: Janna, Xayah, LeeSin · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "760131acc99623db568020b660ea72ab513f0cd6"
+      "source_id": "760131acc99623db568020b660ea72ab513f0cd6",
+      "unit_items": {
+        "LeeSin": [
+          "GuardianAngel",
+          "SteraksGage",
+          "Heavenscale19DangerousItem"
+        ],
+        "Wukong": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Janna": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Xayah": [
+          "InfinityEdge",
+          "LastWhisper",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "KSante": 2,
+        "Leona": 2,
+        "DrMundo": 2,
+        "LeeSin": 2,
+        "Wukong": 2,
+        "MissFortune": 2,
+        "Alune": 2,
+        "Janna": 2,
+        "Xayah": 2
+      }
     },
     {
       "id": "lc_7f017db2aa",
@@ -870,7 +1093,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Jhin, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d"
+      "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d",
+      "unit_items": {
+        "Thresh": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Vladimir": [
+          "Morellonomicon",
+          "BlueSentinel",
+          "AdaptiveHelm"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Jhin": [
+          "LastWhisper",
+          "InfinityEdge",
+          "LordsEdge"
+        ]
+      },
+      "unit_stars": {
+        "Galio": 2,
+        "KSante": 2,
+        "Nasus": 2,
+        "Thresh": 2,
+        "Vladimir": 2,
+        "Lucian": 2,
+        "Mel": 2,
+        "Smeech": 2,
+        "Jhin": 2
+      }
     },
     {
       "id": "lc_98271c2420",
@@ -917,7 +1173,43 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Yuumi, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "98271c2420a4a52fb6e8ca2eda01b2a72be2ee62"
+      "source_id": "98271c2420a4a52fb6e8ca2eda01b2a72be2ee62",
+      "unit_items": {
+        "Garen": [
+          "IronWill",
+          "SteraksGage",
+          "SteraksGage"
+        ],
+        "Leona": [
+          "IronWill",
+          "Crownguard",
+          "Fimbulwinter"
+        ],
+        "Yuumi": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Smeech": [
+          "ThiefsGloves"
+        ],
+        "Ahri": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Garen": 2,
+        "KSante": 2,
+        "Illaoi": 2,
+        "Galio": 2,
+        "Leona": 2,
+        "Lucian": 2,
+        "Yuumi": 2,
+        "Smeech": 2,
+        "Ahri": 2
+      }
     },
     {
       "id": "lc_f3899d5ee4",
@@ -1011,7 +1303,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 141 · 주력 캐리: Rakan, Sona, DrMundo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "80cc4da8e3f627e57aa202b95a1360e4e74636f2"
+      "source_id": "80cc4da8e3f627e57aa202b95a1360e4e74636f2",
+      "unit_items": {
+        "DrMundo": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Rakan": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Smeech": [
+          "ThiefsGloves"
+        ],
+        "Sona": [
+          "BlueSentinel",
+          "ArcaneGauntlet",
+          "AdaptiveHelm"
+        ]
+      },
+      "unit_stars": {
+        "Garen": 2,
+        "KSante": 2,
+        "Galio": 2,
+        "Swain": 2,
+        "Leona": 2,
+        "DrMundo": 2,
+        "Rakan": 2,
+        "Smeech": 2,
+        "Mel": 2,
+        "Sona": 2
+      }
     },
     {
       "id": "lc_91a7bcef7a",
@@ -1058,7 +1382,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Zeri, NunuWillump, Vi · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "91a7bcef7ab954f7cdec0cef2fe4b4f6550d7184"
+      "source_id": "91a7bcef7ab954f7cdec0cef2fe4b4f6550d7184",
+      "unit_items": {
+        "Vi": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "DrMundo": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "NunuWillump": [
+          "IonicSpark",
+          "Morellonomicon",
+          "AdaptiveHelm"
+        ],
+        "Zeri": [
+          "InfinityEdge",
+          "SpearofShojin",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Galio": 2,
+        "Gragas": 2,
+        "Leona": 2,
+        "Vi": 2,
+        "DrMundo": 2,
+        "Jax": 2,
+        "NunuWillump": 2,
+        "Bard": 2,
+        "Zeri": 2
+      }
     },
     {
       "id": "lc_1b68cebd10",
@@ -1104,7 +1461,38 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Mel, Aurora, Alistar · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3"
+      "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3",
+      "unit_items": {
+        "Alistar": [
+          "Fimbulwinter",
+          "Fimbulwinter",
+          "Fimbulwinter"
+        ],
+        "Locke": [
+          "ThiefsGloves"
+        ],
+        "Mel": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Aurora": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Alistar": 2,
+        "Locke": 2,
+        "Galio": 2,
+        "Swain": 2,
+        "InfernalIdol": 1,
+        "Pyke": 2,
+        "Bard": 2,
+        "Mel": 2,
+        "Aurora": 2
+      }
     },
     {
       "id": "lc_748b7f15a8",
@@ -1151,7 +1539,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 87 · 주력 캐리: Aphelios, Alune, DrMundo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "748b7f15a870d7d1e566b0b368f677b5618b0c3d"
+      "source_id": "748b7f15a870d7d1e566b0b368f677b5618b0c3d",
+      "unit_items": {
+        "DrMundo": [
+          "IronWill",
+          "Crownguard",
+          "HeartsteelEmblem"
+        ],
+        "Alune": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Yone": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Aphelios": [
+          "GuinsoosRageblade",
+          "RunaansHurricane",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "KSante": 2,
+        "Sett": 2,
+        "Leona": 2,
+        "DrMundo": 2,
+        "Neeko": 2,
+        "Ezreal": 2,
+        "Alune": 2,
+        "Yone": 2,
+        "Aphelios": 2
+      }
     },
     {
       "id": "lc_cb74846964",
@@ -1198,7 +1619,43 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Taliyah, Graves, Yuumi · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "cb74846964161825480c1257f3ab4c60636d91c1"
+      "source_id": "cb74846964161825480c1257f3ab4c60636d91c1",
+      "unit_items": {
+        "Zac": [
+          "IronWill",
+          "Evenshroud",
+          "WarmogsArmor"
+        ],
+        "Pyke": [
+          "ThiefsGloves"
+        ],
+        "Graves": [
+          "LordsEdge",
+          "HandofJustice",
+          "GuardianAngel"
+        ],
+        "Taliyah": [
+          "SpearofShojin",
+          "RabadonsDeathcap",
+          "ArcaneGauntlet"
+        ],
+        "Yuumi": [
+          "Morellonomicon",
+          "VoidStaff",
+          "BeachPopEmblem"
+        ]
+      },
+      "unit_stars": {
+        "Zac": 2,
+        "Taric": 2,
+        "Illaoi": 2,
+        "Syndra": 2,
+        "Pyke": 2,
+        "Graves": 2,
+        "Renekton": 2,
+        "Taliyah": 2,
+        "Yuumi": 2
+      }
     },
     {
       "id": "lc_7e630ee1ef",
@@ -1244,7 +1701,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Locke, Kayle, Mordekaiser · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "7e630ee1ef8a9ec888295014312cd047f24d643a"
+      "source_id": "7e630ee1ef8a9ec888295014312cd047f24d643a",
+      "unit_items": {
+        "Yorick": [
+          "IronWill",
+          "Redemption",
+          "WarmogsArmor"
+        ],
+        "Locke": [
+          "PentakillEmblem",
+          "ArcaneGauntlet",
+          "HandofJustice"
+        ],
+        "Mordekaiser": [
+          "GuardianAngel",
+          "GuinsoosRageblade",
+          "Bloodthirster"
+        ],
+        "Kayle": [
+          "GuinsoosRageblade",
+          "ArcaneGauntlet",
+          "VoidStaff"
+        ]
+      },
+      "unit_stars": {
+        "Yorick": 2,
+        "Locke": 2,
+        "Mordekaiser": 2,
+        "Swain": 2,
+        "InfernalIdol": 1,
+        "Olaf": 2,
+        "Viego": 2,
+        "Kayle": 2,
+        "Karthus": 2
+      }
     },
     {
       "id": "lc_4dbfd00a2d",
@@ -1291,7 +1781,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Mel, Jinx, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "4dbfd00a2d43b1a52f8af22e0d37229936cd696c"
+      "source_id": "4dbfd00a2d43b1a52f8af22e0d37229936cd696c",
+      "unit_items": {
+        "Shyvana": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Mel": [
+          "BlueSentinel",
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Jinx": [
+          "GuinsoosRageblade",
+          "InfinityEdge",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Galio": 2,
+        "Annie": 2,
+        "Braum": 2,
+        "Shyvana": 2,
+        "Yuumi": 2,
+        "Lucian": 2,
+        "Mel": 2,
+        "Smeech": 2,
+        "Jinx": 2
+      }
     },
     {
       "id": "lc_a75926b6c3",
@@ -1338,7 +1861,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 111 · 주력 캐리: Gwen, MissFortune, Jinx · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a75926b6c3357e2930930bdcc049acbfbdfae775"
+      "source_id": "a75926b6c3357e2930930bdcc049acbfbdfae775",
+      "unit_items": {
+        "Shyvana": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Gwen": [
+          "ArcaneGauntlet",
+          "HandofJustice",
+          "RabadonsDeathcap"
+        ],
+        "MissFortune": [
+          "SpearofShojin",
+          "InfinityEdge",
+          "RedBuffItem"
+        ],
+        "Jinx": [
+          "InfinityEdge",
+          "LastWhisper",
+          "GuinsoosRageblade"
+        ]
+      },
+      "unit_stars": {
+        "Leona": 2,
+        "Shyvana": 2,
+        "Annie": 2,
+        "Gwen": 2,
+        "DrMundo": 2,
+        "NunuWillump": 2,
+        "Tibbers": 2,
+        "MissFortune": 2,
+        "Jinx": 2
+      }
     },
     {
       "id": "lc_ba97be94f9",
@@ -1385,7 +1941,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: TwistedFate, Vayne, Zac · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ba97be94f9a786f4581bc62bd0a7de286adce965"
+      "source_id": "ba97be94f9a786f4581bc62bd0a7de286adce965",
+      "unit_items": {
+        "Zac": [
+          "IronWill",
+          "WarmogsArmor",
+          "Fimbulwinter"
+        ],
+        "Pyke": [
+          "ThiefsGloves"
+        ],
+        "TwistedFate": [
+          "GuinsoosRageblade",
+          "VoidStaff",
+          "RabadonsDeathcap"
+        ],
+        "Vayne": [
+          "GuinsoosRageblade",
+          "RunaansHurricane",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Olaf": 2,
+        "InfernalIdol": 1,
+        "Braum": 2,
+        "Yorick": 2,
+        "Zac": 2,
+        "Gnar": 2,
+        "Pyke": 2,
+        "Draven": 2,
+        "TwistedFate": 2,
+        "Vayne": 2
+      }
     },
     {
       "id": "lc_504ce7eb27",
@@ -1432,7 +2020,42 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Alune, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "504ce7eb270af402d3c8deb522df0b55d98d407d"
+      "source_id": "504ce7eb270af402d3c8deb522df0b55d98d407d",
+      "unit_items": {
+        "Leona": [
+          "Crownguard",
+          "Fimbulwinter"
+        ],
+        "Garen": [
+          "IronWill",
+          "SteraksGage",
+          "SteraksGage"
+        ],
+        "Nidalee": [
+          "ThiefsGloves"
+        ],
+        "Alune": [
+          "Morellonomicon",
+          "SpearofShojin",
+          "LudensEcho"
+        ],
+        "Ahri": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "DrMundo": 2,
+        "KSante": 2,
+        "Leona": 2,
+        "Garen": 2,
+        "Nidalee": 2,
+        "Yone": 2,
+        "Alune": 2,
+        "Malzahar": 2,
+        "Ahri": 2
+      }
     },
     {
       "id": "lc_6fb00f0924",
@@ -1478,7 +2101,37 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Seraphine, Neeko, Gragas · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "6fb00f0924d25e33ebb14701fc63daa387acaf2d"
+      "source_id": "6fb00f0924d25e33ebb14701fc63daa387acaf2d",
+      "unit_items": {
+        "Gragas": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "AkaliAP": [
+          "ThiefsGloves"
+        ],
+        "Seraphine": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Neeko": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Gragas": 3,
+        "Lillia": 3,
+        "Ekko": 2,
+        "AkaliAP": 2,
+        "Leona": 2,
+        "Evelynn": 2,
+        "Seraphine": 3,
+        "Neeko": 3
+      }
     },
     {
       "id": "lc_6210a52e05",
@@ -1524,7 +2177,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Viego, Draven, TwistedFate · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "6210a52e05c41b23ecf2133a4e0c6cf8dc7dc3d5"
+      "source_id": "6210a52e05c41b23ecf2133a4e0c6cf8dc7dc3d5",
+      "unit_items": {
+        "Braum": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Viego": [
+          "InfinityEdge",
+          "HandofJustice",
+          "GuardianAngel"
+        ],
+        "TwistedFate": [
+          "GuinsoosRageblade",
+          "RabadonsDeathcap",
+          "VoidStaff"
+        ],
+        "Draven": [
+          "InfinityEdge",
+          "LastWhisper",
+          "BlueSentinel"
+        ]
+      },
+      "unit_stars": {
+        "Braum": 3,
+        "Viego": 3,
+        "Yorick": 2,
+        "Gnar": 2,
+        "KaiSa": 2,
+        "Yone": 2,
+        "TwistedFate": 2,
+        "Draven": 3
+      }
     },
     {
       "id": "lc_66368b098e",
@@ -1570,7 +2255,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Viego, Briar, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "66368b098edc5fee606967b3a732007ff37214a8"
+      "source_id": "66368b098edc5fee606967b3a732007ff37214a8",
+      "unit_items": {
+        "Amumu": [
+          "IronWill",
+          "SunfireCape",
+          "Evenshroud"
+        ],
+        "Briar": [
+          "Bloodthirster",
+          "TitansResolve",
+          "GuardianAngel"
+        ],
+        "Viego": [
+          "GuardianAngel",
+          "HandofJustice",
+          "InfinityEdge"
+        ]
+      },
+      "unit_stars": {
+        "Amumu": 3,
+        "Garen": 2,
+        "Kayn": 2,
+        "Camille": 2,
+        "Yasuo": 2,
+        "Yone": 2,
+        "Briar": 3,
+        "Viego": 3
+      }
     },
     {
       "id": "lc_78372d7b53",
@@ -1615,7 +2327,38 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Malzahar, Alune, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "78372d7b533edbd3278341f09811c4b170a49893"
+      "source_id": "78372d7b533edbd3278341f09811c4b170a49893",
+      "unit_items": {
+        "Amumu": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Ekko": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Alune": [
+          "SpearofShojin",
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Malzahar": [
+          "HextechGunblade",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Amumu": 3,
+        "Ekko": 3,
+        "Braum": 2,
+        "Neeko": 2,
+        "Lux": 2,
+        "Alune": 2,
+        "Malzahar": 3
+      }
     },
     {
       "id": "lc_81777acba1",
@@ -1661,7 +2404,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Ziggs, Teemo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "81777acba188f7df0f5a6bbd3ee5902a2c58b6d2"
+      "source_id": "81777acba188f7df0f5a6bbd3ee5902a2c58b6d2",
+      "unit_items": {
+        "Kobuko": [
+          "IronWill",
+          "IronWill",
+          "Redemption"
+        ],
+        "Ziggs": [
+          "GuinsoosRageblade",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ],
+        "Seraphine": [
+          "SpearofShojin",
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Teemo": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Kobuko": 3,
+        "Swain": 2,
+        "Garen": 2,
+        "Ziggs": 3,
+        "Seraphine": 3,
+        "Teemo": 2,
+        "Lulu": 3,
+        "Tristana": 3
+      }
     },
     {
       "id": "lc_79f437336a",
@@ -1708,7 +2483,43 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Mel, Mordekaiser, Rell · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "79f437336a235cd68cbaa2f18b76b056d939fa73"
+      "source_id": "79f437336a235cd68cbaa2f18b76b056d939fa73",
+      "unit_items": {
+        "Rell": [
+          "IronWill",
+          "Crownguard",
+          "Redemption"
+        ],
+        "Garen": [
+          "IronWill",
+          "SteraksGage",
+          "SteraksGage"
+        ],
+        "Mordekaiser": [
+          "GuardianAngel",
+          "GuinsoosRageblade",
+          "Bloodthirster"
+        ],
+        "Nidalee": [
+          "ThiefsGloves"
+        ],
+        "Mel": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Rell": 2,
+        "Olaf": 2,
+        "Yorick": 2,
+        "Garen": 2,
+        "Mordekaiser": 2,
+        "Nidalee": 2,
+        "Karthus": 2,
+        "Viego": 2,
+        "Mel": 2
+      }
     },
     {
       "id": "lc_ada999833d",
@@ -1755,7 +2566,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 105 · 주력 캐리: Yuumi, Xayah, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ada999833d67cca8cbfdad98c7101f39f9af5dc4"
+      "source_id": "ada999833d67cca8cbfdad98c7101f39f9af5dc4",
+      "unit_items": {
+        "Wukong": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Yuumi": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Xayah": [
+          "InfinityEdge",
+          "LastWhisper",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Galio": 2,
+        "Illaoi": 2,
+        "Rell": 2,
+        "Wukong": 2,
+        "Lucian": 2,
+        "Yone": 2,
+        "Yuumi": 2,
+        "Smeech": 2,
+        "Xayah": 2
+      }
     },
     {
       "id": "lc_ff6f176da9",
@@ -1802,7 +2646,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Zeri, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ff6f176da97232acf9942aace8192ce494d8b283"
+      "source_id": "ff6f176da97232acf9942aace8192ce494d8b283",
+      "unit_items": {
+        "Rell": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Vladimir": [
+          "BlueSentinel",
+          "Morellonomicon",
+          "AdaptiveHelm"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Zeri": [
+          "InfinityEdge",
+          "SpearofShojin",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Rell": 2,
+        "KSante": 2,
+        "Nasus": 2,
+        "Vladimir": 2,
+        "Galio": 2,
+        "Swain": 2,
+        "Bard": 2,
+        "Smeech": 2,
+        "Zeri": 2
+      }
     },
     {
       "id": "lc_e2f6add78f",
@@ -1848,7 +2725,47 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Senna, MissFortune, Ekko · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e2f6add78fedd1c2b875422d17682a3123e8e699"
+      "source_id": "e2f6add78fedd1c2b875422d17682a3123e8e699",
+      "unit_items": {
+        "Ekko": [
+          "IronWill",
+          "Evenshroud",
+          "Crownguard"
+        ],
+        "Amumu": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Akali": [
+          "ThiefsGloves"
+        ],
+        "Senna": [
+          "SpearofShojin",
+          "InfinityEdge",
+          "SpearofShojin"
+        ],
+        "MissFortune": [
+          "SpearofShojin",
+          "RedBuffItem",
+          "InfinityEdge"
+        ],
+        "Yasuo": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ]
+      },
+      "unit_stars": {
+        "Ekko": 3,
+        "Amumu": 3,
+        "Akali": 2,
+        "Senna": 3,
+        "MissFortune": 2,
+        "Yasuo": 2,
+        "Yone": 2,
+        "Kennen": 2
+      }
     },
     {
       "id": "lc_2ad386aaed",
@@ -1894,7 +2811,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: RenataGlasc, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "2ad386aaed3f2b3381b7a8429136cc2195793f84"
+      "source_id": "2ad386aaed3f2b3381b7a8429136cc2195793f84",
+      "unit_items": {
+        "Nasus": [
+          "SunfireCape",
+          "IonicSpark",
+          "Redemption"
+        ],
+        "Jax": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SpearofShojin"
+        ],
+        "RenataGlasc": [
+          "LudensEcho",
+          "LudensEcho",
+          "HextechGunblade"
+        ]
+      },
+      "unit_stars": {
+        "Nasus": 3,
+        "KSante": 2,
+        "Leona": 2,
+        "Tibbers": 2,
+        "Lillia": 2,
+        "Garen": 2,
+        "Jax": 3,
+        "RenataGlasc": 3
+      }
     },
     {
       "id": "lc_33c95566a7",
@@ -1941,7 +2885,40 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 96 · 주력 캐리: Aurora, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "33c95566a7cb0d85766c4cf9fb2c5f319c05d0de"
+      "source_id": "33c95566a7cb0d85766c4cf9fb2c5f319c05d0de",
+      "unit_items": {
+        "Zac": [
+          "IronWill",
+          "Crownguard",
+          "SteadfastHeart"
+        ],
+        "Graves": [
+          "LastWhisper",
+          "GuardianAngel",
+          "SteraksGage"
+        ],
+        "Aurora": [
+          "SpearofShojin",
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Pyke": [
+          "Bloodthirster",
+          "GuardianAngel",
+          "SteraksGage"
+        ]
+      },
+      "unit_stars": {
+        "Zac": 2,
+        "Yorick": 2,
+        "Graves": 2,
+        "Vi": 2,
+        "Aurora": 2,
+        "Pyke": 2,
+        "Samira": 2,
+        "Evelynn": 2,
+        "Taric": 2
+      }
     },
     {
       "id": "lc_e6a1447186",
@@ -1987,7 +2964,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Ezreal, Lucian, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e6a14471866ea185c7dbdf4c9d9cd46b8aa04537"
+      "source_id": "e6a14471866ea185c7dbdf4c9d9cd46b8aa04537",
+      "unit_items": {
+        "Nasus": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Ezreal": [
+          "InfinityEdge",
+          "BlueSentinel",
+          "Guardbreaker"
+        ],
+        "Lucian": [
+          "LastWhisper",
+          "RedBuffItem",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Nasus": 3,
+        "Galio": 2,
+        "Sett": 2,
+        "KSante": 2,
+        "Ezreal": 3,
+        "Lucian": 3,
+        "Jhin": 2,
+        "Yuumi": 2
+      }
     },
     {
       "id": "lc_fe93f034c6",
@@ -2034,7 +3038,41 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 75 · 주력 캐리: Locke, Vayne, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "fe93f034c6162d43ac5753bb254edfcf9c561be0"
+      "source_id": "fe93f034c6162d43ac5753bb254edfcf9c561be0",
+      "unit_items": {
+        "Locke": [
+          "ArcaneGauntlet",
+          "HandofJustice",
+          "GuardianAngel"
+        ],
+        "Yorick": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Pyke": [
+          "Bloodthirster",
+          "GuardianAngel",
+          "InfinityEdge"
+        ],
+        "Vayne": [
+          "GuinsoosRageblade",
+          "RunaansHurricane",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Olaf": 2,
+        "Camille": 2,
+        "InfernalIdol": 4,
+        "Swain": 2,
+        "Locke": 2,
+        "Yorick": 2,
+        "Pyke": 2,
+        "Varus": 2,
+        "Gnar": 2,
+        "Vayne": 2
+      }
     },
     {
       "id": "lc_748914af14",
@@ -2079,7 +3117,33 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Bard, Mel, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "748914af14e886521a5808126b64d742bb6cd975"
+      "source_id": "748914af14e886521a5808126b64d742bb6cd975",
+      "unit_items": {
+        "Amumu": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Mel": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Bard": [
+          "GuinsoosRageblade",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Amumu": 3,
+        "KSante": 3,
+        "Galio": 2,
+        "Swain": 2,
+        "Jax": 2,
+        "Mel": 2,
+        "Bard": 3
+      }
     },
     {
       "id": "lc_16291c63c9",
@@ -2125,7 +3189,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Ashe, Renekton, Jax · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "16291c63c90db2bc5983ec8e9d7edbc78b171bc4"
+      "source_id": "16291c63c90db2bc5983ec8e9d7edbc78b171bc4",
+      "unit_items": {
+        "Zac": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Renekton": [
+          "InfinityEdge",
+          "HandofJustice",
+          "SteraksGage"
+        ],
+        "Ashe": [
+          "GuinsoosRageblade",
+          "LastWhisper",
+          "RedBuffItem"
+        ],
+        "Jax": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Zac": 2,
+        "KSante": 2,
+        "Galio": 2,
+        "Renekton": 3,
+        "Vi": 2,
+        "Ashe": 3,
+        "Jax": 3,
+        "Bard": 2
+      }
     },
     {
       "id": "lc_0197e6cd36",
@@ -2171,7 +3267,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Olaf, Graves, Taric · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "0197e6cd365f8b7d2ffff7b89e5bf52e8edea7b4"
+      "source_id": "0197e6cd365f8b7d2ffff7b89e5bf52e8edea7b4",
+      "unit_items": {
+        "Taric": [
+          "Evenshroud",
+          "Fimbulwinter",
+          "Crownguard"
+        ],
+        "Graves": [
+          "InfinityEdge",
+          "HandofJustice",
+          "Guardbreaker"
+        ],
+        "Olaf": [
+          "GuinsoosRageblade",
+          "RunaansHurricane",
+          "InfinityEdge"
+        ]
+      },
+      "unit_stars": {
+        "Zac": 2,
+        "Yorick": 2,
+        "Braum": 2,
+        "Annie": 2,
+        "Taric": 3,
+        "Graves": 2,
+        "Karthus": 2,
+        "Olaf": 3
+      }
     },
     {
       "id": "lc_1f909b7828",
@@ -2217,7 +3340,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Elise, Gwen, Aurora · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "1f909b7828541f2398dc7cdf4fdab5dff5631b6e"
+      "source_id": "1f909b7828541f2398dc7cdf4fdab5dff5631b6e",
+      "unit_items": {
+        "Shyvana": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Elise": [
+          "ArcaneGauntlet",
+          "HandofJustice",
+          "Guardbreaker"
+        ],
+        "Gwen": [
+          "ArcaneGauntlet",
+          "HandofJustice",
+          "Guardbreaker"
+        ],
+        "Aurora": [
+          "SpearofShojin",
+          "Morellonomicon",
+          "VoidStaff"
+        ]
+      },
+      "unit_stars": {
+        "Swain": 2,
+        "Shyvana": 2,
+        "Elise": 3,
+        "Annie": 2,
+        "Gwen": 2,
+        "Tibbers": 2,
+        "Aurora": 2,
+        "Jinx": 2
+      }
     },
     {
       "id": "lc_a9011eb679",
@@ -2263,7 +3418,39 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Neeko, Lillia · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a9011eb679df6c0c31887459fa65dd0e0854cca4"
+      "source_id": "a9011eb679df6c0c31887459fa65dd0e0854cca4",
+      "unit_items": {
+        "Lillia": [
+          "Bloodthirster",
+          "TitansResolve",
+          "LudensEcho"
+        ],
+        "Gragas": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Seraphine": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Neeko": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Evelynn": 2,
+        "Leona": 2,
+        "Ekko": 2,
+        "Lillia": 3,
+        "Gragas": 3,
+        "Ahri": 2,
+        "Seraphine": 3,
+        "Neeko": 3
+      }
     },
     {
       "id": "lc_e4ac9c104b",
@@ -2309,7 +3496,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Kennen, Akali, Leona · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e4ac9c104bba3c9b864041536fe8b77976259df2"
+      "source_id": "e4ac9c104bba3c9b864041536fe8b77976259df2",
+      "unit_items": {
+        "Kennen": [
+          "ArcaneGauntlet",
+          "HandofJustice",
+          "Guardbreaker"
+        ],
+        "Leona": [
+          "IronWill",
+          "WarmogsArmor",
+          "Fimbulwinter"
+        ],
+        "Akali": [
+          "Morellonomicon",
+          "IonicSpark",
+          "GuardianAngel"
+        ]
+      },
+      "unit_stars": {
+        "Kennen": 3,
+        "Leona": 2,
+        "Akali": 2,
+        "Jax": 2,
+        "Ekko": 2,
+        "Lillia": 2,
+        "Nasus": 2,
+        "KSante": 2
+      }
     },
     {
       "id": "lc_b632ece222",
@@ -2355,7 +3569,34 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Sett, Aphelios, Leona · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "b632ece222724ac269c892f44717627fca666996"
+      "source_id": "b632ece222724ac269c892f44717627fca666996",
+      "unit_items": {
+        "Leona": [
+          "IronWill",
+          "WarmogsArmor",
+          "Fimbulwinter"
+        ],
+        "Aphelios": [
+          "GuinsoosRageblade",
+          "LastWhisper",
+          "RedBuffItem"
+        ],
+        "Sett": [
+          "InfinityEdge",
+          "Guardbreaker",
+          "HandofJustice"
+        ]
+      },
+      "unit_stars": {
+        "Leona": 2,
+        "Ezreal": 2,
+        "KSante": 2,
+        "Kayn": 2,
+        "Alune": 2,
+        "Yone": 2,
+        "Aphelios": 2,
+        "Sett": 3
+      }
     },
     {
       "id": "lc_71a8e36bc5",
@@ -2402,7 +3643,35 @@
         ]
       },
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Annie, Gwen, Shyvana · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "71a8e36bc5aa89912f49b5cb8d1fb12d650c3c50"
+      "source_id": "71a8e36bc5aa89912f49b5cb8d1fb12d650c3c50",
+      "unit_items": {
+        "Shyvana": [
+          "IronWill",
+          "WarmogsArmor",
+          "Fimbulwinter"
+        ],
+        "Gwen": [
+          "Morellonomicon",
+          "VoidStaff",
+          "AdaptiveHelm"
+        ],
+        "Annie": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Elise": 2,
+        "Shyvana": 2,
+        "Tibbers": 2,
+        "Gwen": 2,
+        "KSante": 2,
+        "Annie": 3,
+        "Aurora": 2,
+        "Lux": 2,
+        "Mel": 2
+      }
     }
   ]
 }

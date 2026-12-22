@@ -102,4 +102,16 @@
         android:textColor="@color/text_muted"
         android:textSize="8sp"
         android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvNextAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:lineSpacingExtra="1dp"
+        android:maxLines="2"
+        android:textColor="@color/accent"
+        android:textSize="8.5sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 </LinearLayout>

@@ -559,6 +559,15 @@ object MetaUpdater {
             put("all_units", JSONArray(orderedUnits))
             put("core_items", JSONArray(coreItems))
             put("components_hint", componentsHint)
+            // v3.1: 기물별 실제 슬롯 아이템/성급 보존 (캐리별 3신기 · 초밥 조각 · 하위캐리 이행용)
+            val unitItemsJson = JSONObject()
+            val unitStarsJson = JSONObject()
+            for (c in candidates) {
+                if (c.items.isNotEmpty()) unitItemsJson.put(c.champ, JSONArray(c.items))
+                if (c.star > 0) unitStarsJson.put(c.champ, c.star)
+            }
+            put("unit_items", unitItemsJson)
+            put("unit_stars", unitStarsJson)
             put("notes_ko", noteBits.joinToString(" · "))
             put("source_id", deck.strOrNull("teamBuilderKey")?.takeIf { it.isNotEmpty() } ?: JSONObject.NULL)
         }

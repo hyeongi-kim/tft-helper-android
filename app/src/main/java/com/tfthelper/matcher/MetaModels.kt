@@ -34,6 +34,10 @@ data class CompDefinition(
     val coreItems: List<String> = emptyList(),
     /** 핵심 아이템 → 필요 조각 2개 (예: "Infinity Edge" -> ["B.F. Sword", "Sparring Gloves"]). */
     val componentsHint: Map<String, List<String>> = emptyMap(),
+    /** v3.1: 롤체지지 guideDeck slots[].items 실제 기물별 아이템 배정 (unit key → item key 목록, 슬롯 순서·중복 보존). */
+    val unitItems: Map<String, List<String>> = emptyMap(),
+    /** v3.1: 롤체지지 guideDeck slots[].star 실제 성급 (unit key → star). */
+    val unitStars: Map<String, Int> = emptyMap(),
     val notesKo: String = "",
     val sourceId: String? = null,
 )

@@ -97,6 +97,16 @@
       "status": "heuristic",
       "note": "증강 선택 화면(3장 카드) 중앙 영역 — 기기/해상도에 따라 미세 조정이 필요할 수 있는 휴리스틱 ROI (OCR 보조용)"
     },
+    "anvil_cards": {
+      "box": [
+        0.14,
+        0.14,
+        0.86,
+        0.88
+      ],
+      "status": "heuristic_uncalibrated",
+      "note": "v3.1: 모루(유물/빛나는 아이템) 3~4지선다 중앙 모달 추정 ROI — 실제 모루 스크린샷이 아직 없어 미보정(heuristic)입니다. OCR은 lolchess 실데이터 유물/빛나는 아이템 이름과 엄격 일치하는 후보가 2개 이상일 때만 채택합니다. 1장의 실스샷을 받으면 좌표를 확정할 수 있습니다."
+    },
     "damage_header_left": {
       "box": [
         0.8,

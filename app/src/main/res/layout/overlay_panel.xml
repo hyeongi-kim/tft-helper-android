@@ -212,6 +212,24 @@
                 android:textSize="9sp" />
         </LinearLayout>
 
+        <!-- v3.1: 모루(유물/빛나는 아이템) 선택지 평가 배너 — 2개 이상 엄격 매칭될 때만 보임 -->
+        <TextView
+            android:id="@+id/tvAnvilBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_chip_warn"
+            android:lineSpacingExtra="1dp"
+            android:maxLines="3"
+            android:paddingStart="6dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/status_warn"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <!-- 탭: 추천 / 증강 / 빌드업·해금 / 우회·카운터 -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -239,6 +257,18 @@
                 style="@style/OverlayTabChip"
                 android:text="@string/tab_counter" />
         </LinearLayout>
+
+        <!-- v3.1: 내용 영역(탭별) — 길어지면 스크롤(최대 화면의 55% 높이로 코드에서 제한) -->
+        <ScrollView
+            android:id="@+id/contentScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
         <!-- 탭 1: 추천 Top 3 -->
         <LinearLayout
@@ -306,6 +336,41 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvBuildItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvBuildSpecial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvBuildTransition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvBuildUnlockBridge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
 
             <TextView
                 android:id="@+id/tvBuildLevels"
@@ -390,5 +455,8 @@
                 android:textColor="@color/text_muted"
                 android:textSize="8sp" />
         </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
 </FrameLayout>
