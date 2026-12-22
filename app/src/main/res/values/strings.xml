@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TFT 메타 도우미</string>
+    <string name="app_title">TFT 메타 도우미</string>
+    <string name="app_subtitle">롤토체스(TFT) 화면을 읽고 메타 덱 Top 3 · 증강 우선순위 · 운영 힌트 · 빈집 우회/카운터 팁을 떠 있는 카드로 보여줍니다.</string>
+
+    <!-- 시작 화면 -->
+    <string name="section_status_title">권한 · 서비스 상태</string>
+    <string name="status_label_overlay">오버레이 권한</string>
+    <string name="status_label_notification">알림 권한</string>
+    <string name="status_label_service">오버레이 서비스</string>
+    <string name="status_granted">허용됨</string>
+    <string name="status_not_granted">필요</string>
+    <string name="status_service_stopped">중지됨</string>
+    <string name="status_service_running">실행 중</string>
+    <string name="status_service_demo">실행 중 (데모 모드)</string>
+    <string name="status_service_capture">실행 중 (화면 캡처 모드)</string>
+    <string name="status_stop_requested">오버레이 종료를 요청했어요.</string>
+
+    <string name="section_controls_title">시작하기</string>
+    <string name="btn_overlay_permission">1. 오버레이 권한 설정</string>
+    <string name="btn_notification_permission">2. 알림 권한 요청 (Android 13+)</string>
+    <string name="btn_start_capture">3. 화면 캡처 + 오버레이 시작</string>
+    <string name="btn_start_demo">데모 추천 보기 (TFT 없이 테스트)</string>
+    <string name="btn_stop_service">오버레이 종료</string>
+
+    <string name="guide_title">사용 순서</string>
+    <string name="guide_body">① 오버레이 권한을 허용해 주세요.\n② (Android 13 이상) 알림 권한을 허용하면 실행 중 알림이 표시됩니다.\n③ TFT를 켜기 전에 \'화면 캡처 + 오버레이 시작\'을 누르고, 시스템 화면 캡처 동의 창에서 \'지금 시작\'을 눌러 주세요.\n④ TFT 게임 중 접힌 배지를 누르면 추천 카드가 펼쳐지고, 헤더를 끌어 화면 위치를 옮길 수 있어요.\n⑤ TFT를 켜지 않고 먼저 테스트하려면 \'데모 추천 보기\'를 눌러 보세요. 새로고침(↻)을 누르면 5개 데모 시나리오가 차례로 바뀝니다.</string>
+
+    <string name="meta_loading">메타 데이터 확인 중…</string>
+    <string name="meta_summary_fmt">메타 데이터: 세트 %1$s · 패치 %2$s · 덱 %3$d개 (%4$s · %5$s)</string>
+    <string name="meta_load_failed_fmt">메타 데이터 로드 실패: %1$s</string>
+
+    <string name="policy_notice">Riot 정책 안내 · 이 앱은 Android 화면 캡처(MediaProjection)와 정보 표시만 사용합니다. 게임 메모리나 네트워크 패킷을 읽지 않고, 자동 클릭·자동 입력·자동 조작을 하지 않습니다. 화면에 보이는 정보를 읽어 추천을 보여주는 개인용 도우미이며, 라이엇의 제3자 앱 정책을 존중합니다.</string>
+
+    <string name="msg_need_overlay_permission">먼저 \'다른 앱 위에 표시\' 권한을 허용해 주세요.</string>
+    <string name="msg_notification_not_needed">Android 13 미만에서는 알림 권한 요청이 필요 없어요.</string>
+    <string name="msg_notification_granted">알림 권한이 허용되었어요.</string>
+    <string name="msg_notification_denied">알림 권한이 거부되었어요. 서비스는 실행되지만 알림이 보이지 않을 수 있어요.</string>
+    <string name="msg_capture_launch_failed">화면 캡처 창을 열지 못했어요: %1$s</string>
+    <string name="msg_capture_denied">화면 캡처 권한이 허락되지 않았어요.</string>
+    <string name="msg_capture_started">화면 캡처 + 오버레이를 시작했어요. TFT를 켜고 접힌 배지를 눌러 추천 카드를 펼쳐 보세요.</string>
+    <string name="msg_demo_started">데모 오버레이를 표시하고 있어요. 배지를 누르면 추천 카드가 펼쳐집니다.</string>
+    <string name="msg_no_running_service">실행 중인 오버레이가 없어요.</string>
+
+    <!-- 오버레이 카드 -->
+    <string name="overlay_title">TFT 메타 추천</string>
+    <string name="overlay_meta_loading">메타 불러오는 중…</string>
+    <string name="overlay_badge_placeholder">추천 대기</string>
+    <string name="overlay_badge_label">TFT</string>
+    <string name="overlay_state_waiting">추천을 준비하고 있어요…</string>
+    <string name="overlay_refresh_symbol">↻</string>
+    <string name="overlay_refresh_desc">수동 새로고침</string>
+    <string name="overlay_collapse_symbol">—</string>
+    <string name="overlay_collapse_desc">접기</string>
+    <string name="overlay_close_symbol">✕</string>
+    <string name="overlay_close_desc">오버레이 종료</string>
+    <string name="overlay_rank_fmt">#%1$d</string>
+    <string name="overlay_score_fmt">%1$s점</string>
+    <string name="overlay_missing_none">부족 없음 — 핵심 구성 완성</string>
+    <string name="overlay_missing_prefix">부족: </string>
+    <string name="overlay_missing_core_prefix">핵심 </string>
+    <string name="overlay_missing_item_prefix">아이템 </string>
+    <string name="overlay_missing_separator"> / </string>
+    <string name="overlay_craftable_fmt">조합 가능: %1$s</string>
+    <string name="overlay_state_demo">데모</string>
+    <string name="overlay_state_capture">캡처</string>
+    <string name="overlay_state_fmt">%1$s · %2$s · Lv.%3$s · G%4$s · 기물 %5$d · 아이템 %6$d</string>
+    <string name="overlay_warning_prefix">⚠ </string>
+    <string name="overlay_no_recommendations">표시할 추천이 없어요.</string>
+    <string name="overlay_meta_info_fmt">세트 %1$s · %2$s · %3$s</string>
+
+    <!-- 오류/안내 -->
+    <string name="overlay_meta_load_error">메타 데이터를 불러오지 못했어요: %1$s</string>
+    <string name="overlay_capture_consent_missing">화면 캡처 동의 결과가 없어요. 다시 시도해 주세요.</string>
+    <string name="overlay_capture_start_error">화면 캡처를 시작하지 못했어요: %1$s</string>
+    <string name="overlay_capture_error">캡처 오류: %1$s</string>
+    <string name="overlay_analysis_error">분석 오류: %1$s</string>
+    <string name="overlay_add_failed">오버레이를 표시하지 못했어요: %1$s</string>
+
+    <!-- 알림 -->
+    <string name="notification_channel_name">TFT 메타 도우미 오버레이</string>
+    <string name="notification_channel_desc">오버레이가 실행 중임을 알리는 알림</string>
+    <string name="notification_action_stop">종료</string>
+    <string name="notification_demo_title">TFT 메타 도우미 (데모)</string>
+    <string name="notification_demo_text">데모 추천을 표시하고 있어요</string>
+    <string name="notification_capture_title">TFT 메타 도우미 (화면 분석)</string>
+    <string name="notification_capture_text">화면을 분석해 추천을 표시하고 있어요</string>
+
+    <!-- 목록 샘플 -->
+    <string name="comp_rank_placeholder">#1</string>
+    <string name="comp_missing_placeholder">부족: 핵심 기물 / 아이템</string>
+    <string name="comp_craftable_placeholder">조합 가능: </string>
+
+    <!-- v2: 메타 최신화 / 새 판 초기화 / 투명도 -->
+    <string name="btn_meta_update">메타 최신화 (lolchess.gg · 하루 1회 자동)</string>
+    <string name="meta_update_idle">메타 최신화: 아직 앱 내 갱신 기록 없음 (번들 데이터 사용 중)</string>
+    <string name="meta_update_running">메타 최신화 중… (lolchess.gg/meta)</string>
+    <string name="meta_update_status_fmt">마지막 갱신: %1$s</string>
+    <string name="meta_update_failed_fmt">최신화 실패: %1$s</string>
+    <string name="btn_reset_match">🔄 새 판 초기화 (상대 겹침 기록 지우기)</string>
+    <string name="msg_reset_match_sent">새 판 초기화를 요청했어요. 상대 관찰 기록을 지웁니다.</string>
+    <string name="msg_reset_match_none">실행 중인 오버레이가 없어 지울 관찰 기록이 없어요.</string>
+    <string name="section_opacity_title">오버레이 투명도</string>
+    <string name="opacity_value_fmt">%1$d%%</string>
+    <string name="opacity_value_100">100%</string>
+    <string name="opacity_hint" formatted="false">30% ~ 100% · 바꾸면 떠 있는 오버레이에 바로 반영됩니다. (게임 화면이 보이도록 60~80% 권장)</string>
+
+    <!-- v2: 오버레이 탭/칩/증강/빌드업/우회·카운터 -->
+    <string name="overlay_contest_waiting">겹침 분석 대기 · 상대 관찰 0명</string>
+    <string name="overlay_reset_match">새 판</string>
+    <string name="overlay_contest_fmt">%1$s · 관찰 상대 %2$d명</string>
+    <string name="overlay_state_paused">일시정지됨 · 알림의 \'재개\'를 누르세요</string>
+    <string name="tab_comps">추천</string>
+    <string name="tab_augments">증강</string>
+    <string name="tab_build">빌드업·해금</string>
+    <string name="tab_counter">우회·카운터</string>
+    <string name="chip_craftable_prefix">조합 가능</string>
+    <string name="chip_opponents_fmt">관찰 상대 %1$d명</string>
+    <string name="chip_traits_fmt">특성 %1$d</string>
+    <string name="chip_augment_fmt">증강 %1$d장 감지</string>
+    <string name="augment_offers_placeholder">증강 선택 화면이 감지되지 않았어요. 2-1 / 3-2 / 4-2 에서 증강 3장이 읽히면 여기에 우선순위가 표시됩니다.</string>
+    <string name="augment_offers_fmt">감지된 증강 %1$d장: %2$s</string>
+    <string name="augment_source_note">티어 출처: PivotTFT · SeeMeta · TFT Build (Set 19 / 19.2b 편집자 티어, Riot 승률 통계 아님) · 이름·효과: lolchess.gg</string>
+    <string name="augment_note_prefix">메모: </string>
+    <string name="augment_unknown_fmt">%1$s — 목록에 없는 증강(참고용)</string>
+    <string name="build_source_note">빌드업·배치·대체 기물은 참고용 큐레이션/추정이고, 🔒 해금 조건은 lolchess.gg championRefs[].unlock 실제 값입니다.</string>
+    <string name="build_levels_title">📈 레벨별 빌드업 (▶ 현재 단계)</string>
+    <string name="build_subs_title">🔁 대체 기물 (같은 특성 · 코스트 ±1, 참고)</string>
+    <string name="build_unlock_title">🔒 해금 기물</string>
+    <string name="build_no_comp">추천 덱이 준비되면 빌드업 안내가 표시됩니다.</string>
+    <string name="build_position_fmt">📍 배치: %1$s</string>
+    <string name="build_slot_order_fmt">🧩 덱 구성(롤체지지 슬롯 순): %1$s</string>
+    <string name="build_sub_line_fmt">· %1$s → %2$s</string>
+    <string name="build_unlock_line_fmt">🔒 %1$s — %2$s</string>
+    <string name="build_unlock_level_fmt">🔒 %1$s · Lv.%2$d 요구 — %3$s</string>
+    <string name="build_unlock_none">이 덱에는 해금 기물이 없어요. (Set 19 해금 기물 32종 중 해당 없음)</string>
+    <string name="penalty_toggle_on">겹침 페널티 ON (무거운 겹침 1명당 -5점 · 최대 -15점) — 탭하여 끄기</string>
+    <string name="penalty_toggle_off">겹침 페널티 OFF — 탭하여 켜기</string>
+    <string name="counter_disclaimer">ℹ️ 구조·특성·아이템 기반 참고 팁입니다. Riot 매치 데이터에는 1:1 라운드 상대별 승률이 없어, 외부 통계의 \'겹침 시 평균 순위 차이\'와 함께 참고하세요.</string>
+    <string name="counter_no_pivots">우회 추천을 계산할 덱이 없어요.</string>
+    <string name="counter_no_hints">관찰된 상대가 없어 카운터 팁이 없습니다.</string>
+
+    <!-- v2: 알림 액션 -->
+    <string name="notification_action_pause">일시정지</string>
+    <string name="notification_action_resume">재개</string>
+    <string name="notification_action_reset">새 판</string>
+    <string name="notification_paused_text">일시정지됨 — 알림의 \'재개\'를 누르세요</string>
+</resources>

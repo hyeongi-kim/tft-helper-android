@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  떠 있는 오버레이 패널 (v2).
+  · layoutCollapsed : 접힌 미니 배지 (티어 · 점수 · 1위 덱 이름 · 겹침 배지) — 탭하면 펼침, 드래그하면 이동
+  · layoutExpanded  : 펼친 추천 카드 (헤더 드래그로 이동, ↻ 새로고침 / — 접기 / ✕ 종료)
+      - chipContainer : 조합 가능 아이템 강조 칩 + 상태 칩 (코드에서 동적 추가)
+      - tvTempoTip    : 스테이지·레벨·골드·아키타입 한 줄 운영 힌트
+      - tvContestBadge / tvContestReset : ✅ 빈집 / ⚠️ N명 겹침 (탭하면 새 판 초기화)
+      - 탭 4개: 추천 / 증강 / 빨드업·해금 / 우회·카운터
+      - contentComps   : Top 3 추천 카드 (item_comp_card.xml)
+      - contentAugments: 증강 3개 우선순위 (augmentContainer 에 코드로 추가)
+      - contentBuild   : 레벨별 빌드업 · 대체 기물 · 🔒 해금
+      - contentCounter : 🔀 우회 추천 (pivotContainer) · 🛡️ 카운터 팁
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- 접힌 미니 배지 -->
+    <LinearLayout
+        android:id="@+id/layoutCollapsed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_overlay_badge"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="7dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="5dp">
+
+        <TextView
+            android:id="@+id/tvBadgeTier"
+            style="@style/TierBadge"
+            android:text="S" />
+
+        <TextView
+            android:id="@+id/tvBadgeScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/overlay_badge_placeholder"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvBadgeLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:ellipsize="end"
+            android:maxWidth="120dp"
+            android:singleLine="true"
+            android:text="@string/overlay_badge_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvBadgeContest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:textColor="@color/status_warn"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 펼친 추천 카드 -->
+    <LinearLayout
+        android:id="@+id/layoutExpanded"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_overlay_card"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <!-- 헤더: 드래그 핸들 + 새로고침/접기/닫기 -->
+        <LinearLayout
+            android:id="@+id/headerDrag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="3dp"
+            android:paddingBottom="4dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/overlay_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMetaInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="@string/overlay_meta_loading"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnRefresh"
+                style="@style/OverlayIconButton"
+                android:contentDescription="@string/overlay_refresh_desc"
+                android:text="@string/overlay_refresh_symbol" />
+
+            <TextView
+                android:id="@+id/btnCollapse"
+                style="@style/OverlayIconButton"
+                android:contentDescription="@string/overlay_collapse_desc"
+                android:text="@string/overlay_collapse_symbol" />
+
+            <TextView
+                android:id="@+id/btnClose"
+                style="@style/OverlayIconButton"
+                android:contentDescription="@string/overlay_close_desc"
+                android:text="@string/overlay_close_symbol" />
+        </LinearLayout>
+
+        <!-- 현재 모드 · 스테이지 · 레벨 · 골드 · 인식 수 -->
+        <TextView
+            android:id="@+id/tvStateLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/overlay_state_waiting"
+            android:textColor="@color/text_secondary"
+            android:textSize="9sp" />
+
+        <!-- 조합 가능 아이템 강조 칩 + 상태 칩 (동적) -->
+        <HorizontalScrollView
+            android:id="@+id/chipScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/chipContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- 운영 한 줄 힌트 -->
+        <TextView
+            android:id="@+id/tvTempoTip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
+            android:lineSpacingExtra="1dp"
+            android:textColor="@color/accent"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <!-- 겹침 배지 (탭: 새 판 초기화) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvContestBadge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_chip_muted"
+                android:paddingStart="6dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="3dp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:text="@string/overlay_contest_waiting"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvContestReset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_icon_button"
+                android:paddingStart="6dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="3dp"
+                android:text="@string/overlay_reset_match"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- 탭: 추천 / 증강 / 빌드업·해금 / 우회·카운터 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnTabComps"
+                style="@style/OverlayTabChip"
+                android:text="@string/tab_comps" />
+
+            <TextView
+                android:id="@+id/btnTabAugments"
+                style="@style/OverlayTabChip"
+                android:text="@string/tab_augments" />
+
+            <TextView
+                android:id="@+id/btnTabBuild"
+                style="@style/OverlayTabChip"
+                android:text="@string/tab_build" />
+
+            <TextView
+                android:id="@+id/btnTabCounter"
+                style="@style/OverlayTabChip"
+                android:text="@string/tab_counter" />
+        </LinearLayout>
+
+        <!-- 탭 1: 추천 Top 3 -->
+        <LinearLayout
+            android:id="@+id/contentComps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/compContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvFooter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="1dp"
+                android:maxLines="4"
+                android:textColor="@color/accent"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- 탭 2: 증강 -->
+        <LinearLayout
+            android:id="@+id/contentAugments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvAugmentOffers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:text="@string/augment_offers_placeholder"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+
+            <LinearLayout
+                android:id="@+id/augmentContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvAugmentNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:lineSpacingExtra="1dp"
+                android:text="@string/augment_source_note"
+                android:textColor="@color/text_muted"
+                android:textSize="8sp" />
+        </LinearLayout>
+
+        <!-- 탭 3: 빌드업 / 해금 -->
+        <LinearLayout
+            android:id="@+id/contentBuild"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvBuildLevels"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvBuildSubs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvBuildUnlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/status_warn"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvBuildNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:lineSpacingExtra="1dp"
+                android:text="@string/build_source_note"
+                android:textColor="@color/text_muted"
+                android:textSize="8sp" />
+        </LinearLayout>
+
+        <!-- 탭 4: 우회 / 카운터 -->
+        <LinearLayout
+            android:id="@+id/contentCounter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvPenaltyToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:background="@drawable/bg_chip_info"
+                android:paddingStart="6dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="3dp"
+                android:text="@string/penalty_toggle_on"
+                android:textColor="@color/accent"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/pivotContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/counterHintContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvCounterDisclaimer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:lineSpacingExtra="1dp"
+                android:text="@string/counter_disclaimer"
+                android:textColor="@color/text_muted"
+                android:textSize="8sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

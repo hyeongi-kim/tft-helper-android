@@ -1,0 +1,128 @@
+{
+ "schema_version": 1,
+ "set": 19,
+ "patch": "19.2b",
+ "retrieved": "2026-12-22",
+ "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약)",
+ "note_ko": "공개 통계 사이트의 덱 평균 순위·4강률·승률과 '혼자 갔을 때(alone) vs 2명 이상 겹쳤을 때(2+ contested)' 평균 순위 차이입니다. lolchess 가이드 덱 이름과 유사한 덱에 근사 매칭했고, Riot 매치 데이터에는 1:1 라운드 상대별 승률이 없으므로 참고 지표로만 표시합니다.",
+ "entries": [
+  {
+   "comp_ids": [
+    "lc_97635f91dc",
+    "deadly_duet"
+   ],
+   "comp_name_ko": "무법자 키아나 리롤",
+   "external_name": "Qiyana & Evelynn Reroll (True Damage)",
+   "avg_place": "4.22",
+   "top4_rate": "56.0%",
+   "win_rate": "13.3%",
+   "alone_avg": "4.21",
+   "contested_avg": "5.25",
+   "contested_delta": "-1.04",
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_f989a09ce9",
+    "draven_n_bass"
+   ],
+   "comp_name_ko": "재주꾼 카이사 드레이븐",
+   "external_name": "Draven & Braum (Illbeats)",
+   "avg_place": "4.22–4.25",
+   "top4_rate": "53.7–54.3%",
+   "win_rate": "16.4–17.2%",
+   "alone_avg": null,
+   "contested_avg": null,
+   "contested_delta": null,
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_7f017db2aa",
+    "classical_jhin"
+   ],
+   "comp_name_ko": "클래식 재즈 진",
+   "external_name": "Classical Jhin & Thresh",
+   "avg_place": "4.18–4.29",
+   "top4_rate": "53.5–55.7%",
+   "win_rate": "14.7–15.7%",
+   "alone_avg": null,
+   "contested_avg": null,
+   "contested_delta": null,
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_2de13f9d96",
+    "juggernaut_ashe"
+   ],
+   "comp_name_ko": "룰루 애쉬 리롤",
+   "external_name": "Juggernaut Ashe",
+   "avg_place": "4.17",
+   "top4_rate": "57.9%",
+   "win_rate": "9.3%",
+   "alone_avg": null,
+   "contested_avg": null,
+   "contested_delta": null,
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_9ad9e2d801",
+    "swiftstriker_kayle"
+   ],
+   "comp_name_ko": "재즈 케일 스미치",
+   "external_name": "Swiftstriker Kayle",
+   "avg_place": "4.23",
+   "top4_rate": "56.5%",
+   "win_rate": "9.9%",
+   "alone_avg": null,
+   "contested_avg": null,
+   "contested_delta": null,
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_a2aa4a8111",
+    "bodyguard_jax"
+   ],
+   "comp_name_ko": "잭스 세라핀 리롤",
+   "external_name": "Bodyguard Jax & Nasus",
+   "avg_place": "4.29–4.30",
+   "top4_rate": "53.3–53.5%",
+   "win_rate": "17.1–18.5%",
+   "alone_avg": null,
+   "contested_avg": null,
+   "contested_delta": null,
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_a75926b6c3"
+   ],
+   "comp_name_ko": "Ionic Spark 징크스",
+   "external_name": "Ionic Spark Jazz Jinx",
+   "avg_place": "4.08–4.35",
+   "top4_rate": "53.2–58.2%",
+   "win_rate": "10.2–14.9%",
+   "alone_avg": "3.94",
+   "contested_avg": "4.37",
+   "contested_delta": "-0.43",
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  },
+  {
+   "comp_ids": [
+    "lc_760131acc9"
+   ],
+   "comp_name_ko": "고풍 자야",
+   "external_name": "Gu Feng Xayah & Wukong",
+   "avg_place": "4.04–4.19",
+   "top4_rate": "53.9–57.0%",
+   "win_rate": "9.9–11.0%",
+   "alone_avg": "4.13",
+   "contested_avg": "4.44",
+   "contested_delta": "-0.31",
+   "source": "MetaTFT / TFTCodex 19.2b (웹 검색 요약, 2026-12-22)"
+  }
+ ]
+}

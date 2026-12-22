@@ -1,0 +1,108 @@
+{
+  "profile_id": "android_wide_2.17_v2",
+  "reference_size": {
+    "width": 2048,
+    "height": 945,
+    "aspect": 2.167
+  },
+  "coordinate_format": "normalized [x1, y1, x2, y2] in 0.0..1.0",
+  "verified_rois": {
+    "stage_round": {
+      "box": [
+        0.36,
+        0.0,
+        0.67,
+        0.08
+      ],
+      "status": "verified",
+      "note": "전투 중엔 전설이 초상화가 스테이지 숫자를 가릴 수 있음(라운드 준비 시점 캡처 권장)"
+    },
+    "synergy_panel": {
+      "box": [
+        0.04,
+        0.12,
+        0.17,
+        0.66
+      ],
+      "status": "verified",
+      "note": "좌측 시너지 창 펼친 상태(인디/경호대/KDA 등)"
+    },
+    "item_bench": {
+      "box": [
+        0.03,
+        0.12,
+        0.16,
+        0.64
+      ],
+      "status": "verified",
+      "note": "좌측 아이템 창(6번째 보라색 슬롯까지 여유 포함)"
+    },
+    "damage_left": {
+      "box": [
+        0.72,
+        0.2,
+        0.85,
+        0.72
+      ],
+      "status": "verified",
+      "note": "상대팀 2D 기물 초상화 + 성급"
+    },
+    "damage_right": {
+      "box": [
+        0.86,
+        0.2,
+        0.99,
+        0.72
+      ],
+      "status": "verified",
+      "note": "내 팀 2D 기물 초상화 + 성급(3D 보드 대신 활용 권장)"
+    },
+    "level_xp": {
+      "box": [
+        0.01,
+        0.72,
+        0.16,
+        0.99
+      ],
+      "status": "verified",
+      "note": "현재 레벨·경험치·구매 버튼"
+    },
+    "gold_streak": {
+      "box": [
+        0.83,
+        0.73,
+        0.98,
+        0.99
+      ],
+      "status": "verified",
+      "note": "골드 및 연승/연패 카운터"
+    },
+    "lobby_list": {
+      "box": [
+        0.88,
+        0.1,
+        0.99,
+        0.72
+      ],
+      "status": "verified",
+      "note": "우측 플레이어 체력/레벨 목록(데미지 창 닫힘 시)"
+    },
+    "augment_cards": {
+      "box": [
+        0.18,
+        0.16,
+        0.82,
+        0.86
+      ],
+      "status": "heuristic",
+      "note": "증강 선택 화면(3장 카드) 중앙 영역 — 기기/해상도에 따라 미세 조정이 필요할 수 있는 휴리스틱 ROI (OCR 보조용)"
+    }
+  },
+  "pending_rois": {
+    "shop_5_slots": {
+      "box": null,
+      "status": "pending",
+      "note": "상점 5칸이 열린 스샷 확보 후 확정"
+    }
+  }
+}

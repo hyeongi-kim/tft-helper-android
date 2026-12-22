@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 화면/카드 -->
+    <color name="bg_screen">#0E1118</color>
+    <color name="bg_card">#171C27</color>
+    <color name="bg_card_stroke">#2A3140</color>
+    <color name="comp_card_bg">#991B2233</color>
+
+    <!-- 떠 있는 오버레이 -->
+    <color name="overlay_bg">#E6121620</color>
+    <color name="overlay_badge_bg">#F0141926</color>
+    <color name="overlay_stroke">#33FFFFFF</color>
+    <color name="overlay_badge_stroke">#806EC1FF</color>
+    <color name="icon_button_bg">#26FFFFFF</color>
+
+    <!-- 텍스트 -->
+    <color name="text_primary">#F3F6FA</color>
+    <color name="text_secondary">#B4BECE</color>
+    <color name="text_muted">#7F8A9C</color>
+    <color name="accent">#6EC1FF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- 상태 -->
+    <color name="status_ok">#34D399</color>
+    <color name="status_denied">#F87171</color>
+    <color name="status_warn">#FBBF24</color>
+
+    <!-- 티어 배지 -->
+    <color name="tier_s">#F5A524</color>
+    <color name="tier_a">#A78BFA</color>
+    <color name="tier_b">#60A5FA</color>
+    <color name="tier_c">#94A3B8</color>
+    <color name="tier_unknown">#64748B</color>
+    <color name="tier_badge_text">#0B0F17</color>
+
+    <!-- 버튼 -->
+    <color name="button_primary">#2F7FD1</color>
+    <color name="button_primary_pressed">#2568AC</color>
+    <color name="button_secondary">#232B3B</color>
+    <color name="button_secondary_pressed">#2E384C</color>
+    <color name="button_danger">#7F2D35</color>
+    <color name="button_danger_pressed">#6A242B</color>
+
+    <!-- v2: 칩/탭/우회 카드 -->
+    <color name="chip_craftable_bg">#1E4636</color>
+    <color name="chip_muted_bg">#22FFFFFF</color>
+    <color name="chip_warn_bg">#4A3720</color>
+    <color name="chip_info_bg">#1B3550</color>
+    <color name="pivot_card_bg">#2A1E2E46</color>
+    <color name="pivot_card_stroke">#806EC1FF</color>
+    <color name="contest_ok">#34D399</color>
+    <color name="contest_warn">#FBBF24</color>
+</resources>

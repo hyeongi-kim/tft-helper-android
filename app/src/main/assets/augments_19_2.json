@@ -1,0 +1,4482 @@
+{
+ "schema_version": 1,
+ "set": 19,
+ "patch": "19.2b",
+ "updated_at": "2026-12-22",
+ "sources": [
+  {
+   "name": "PivotTFT Augment Tier List (Set 19, Patch 19.2b)",
+   "url": "https://www.pivottft.com/augments/",
+   "used_for": "S/A/B 티어 및 영문 편집자 한 줄 메모 (Updated 22 Dec)",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "name": "SeeMeta TFT Augments Tier List (Set 19, Patch 19.2)",
+   "url": "https://seemeta.com/en/tft/set-19/augments",
+   "used_for": "S 티어 목록 (Last Updated 21 Dec 2026) — 웹 검색 요약 기준",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "name": "TFT Build Augment Tier List (Set 19, Patch 19.2)",
+   "url": "https://tft.build/augments/",
+   "used_for": "S 티어(희귀도별) 목록 — 웹 검색 요약 기준",
+   "retrieved": "2026-12-22"
+  },
+  {
+   "name": "lolchess.gg augmentRefs (Set 19)",
+   "url": "https://lolchess.gg/augments/set19",
+   "used_for": "한글 이름·한글 효과 설명·희귀도(tier 1/2/3)·등장 스테이지(isRound21/32/42)",
+   "retrieved": "2026-12-22"
+  }
+ ],
+ "rarity_map": {
+  "1": "silver",
+  "2": "gold",
+  "3": "prismatic"
+ },
+ "note_ko": "증강 티어는 PivotTFT/SeeMeta/TFT Build 편집자 티어이며 Riot 공식 승률 통계가 아닙니다(Riot이 증강별 승률을 공개하지 않음). 한글 이름·효과·희귀도·등장 스테이지는 롤체지지 /augments/set19 에서 가져왔습니다.",
+ "count": 149,
+ "tier_counts": {
+  "S": 18,
+  "A": 95,
+  "B": 33,
+  "C": 3
+ },
+ "items": [
+  {
+   "id": "BaronsLair",
+   "key": "BaronsLair",
+   "name_en": "Baron's Lair",
+   "name_ko": "남작의 소굴",
+   "aliases": [
+    "남작의 소굴",
+    "Baron's Lair"
+   ],
+   "tier": "S",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "무작위 탱커 아이템 1개를 획득합니다. 전투 시작 8초 후, 아군이 전투가 끝날 때까지 매초 추가 공격력 및 주문력을 4% 얻습니다.",
+   "note_ko": "탱커 아이템 1개 + 8초 후 팀 전체 공격력·주문력이 매초 성장. 어느 보드에나 강력.",
+   "note_en": "A tank item and a growing damage boost for the whole team in longer fights: strong on almost every board."
+  },
+  {
+   "id": "BoosterPackPlus",
+   "key": "BoosterPackPlus",
+   "name_en": "Booster Pack+",
+   "name_ko": "부스터 팩+",
+   "aliases": [
+    "부스터 팩+",
+    "Booster Pack+"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "총 18골드 가치의 무작위 챔피언을 획득합니다. (4단계 유닛 최소 1명 보장!)",
+   "note_ko": "4코스트 포함 18골드 챔피언. 3-2 이후 보드가 급할 때 최고의 템포.",
+   "note_en": "18 gold of champions with a 4-cost: big tempo for any board."
+  },
+  {
+   "id": "BoosterPackPlusPlus",
+   "key": "BoosterPackPlusPlus",
+   "name_en": "Booster Pack++",
+   "name_ko": "부스터 팩++",
+   "aliases": [
+    "부스터 팩++",
+    "Booster Pack++"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "총 26골드 가치의 무작위 챔피언을 획득합니다. (5단계 유닛 최소 1명 보장!)",
+   "note_ko": "5코스트 포함 26골드 챔피언. 즉시 강한 보드로 후반을 압박.",
+   "note_en": "26 gold of champions with a 5-cost: a strong board right away."
+  },
+  {
+   "id": "BranchingOut",
+   "key": "BranchingOut",
+   "name_en": "Branching Out",
+   "name_ko": "가지 뻗기",
+   "aliases": [
+    "가지 뻗기",
+    "Branching Out"
+   ],
+   "tier": "S",
+   "rarity": "silver",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "무작위 상징 1개를 획득합니다.",
+   "note_ko": "무작위 상징 1개. 특성 한 칸이 부족할 때 어느 덱에나 꽂기 좋음.",
+   "note_en": "A random emblem: put it where it adds a trait step, or let it point you to a comp. Strong because it fits almost any board."
+  },
+  {
+   "id": "BranchingOutPlus",
+   "key": "BranchingOutPlus",
+   "name_en": "Branching Out+",
+   "name_ko": "가지 뻗기+",
+   "aliases": [
+    "가지 뻗기+",
+    "Branching Out+"
+   ],
+   "tier": "S",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "items"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "무작위 상징과 재조합기를 획득합니다.",
+   "note_ko": "무작위 상징 + 재조합기. 유연성 최고, 아이템까지 고칠 수 있음.",
+   "note_en": "A random emblem and a Reforger: the emblem's flexibility and a chance to fix an item."
+  },
+  {
+   "id": "BronzeForLifeII",
+   "key": "BronzeForLifeII",
+   "name_en": "Bronze For Life II",
+   "name_ko": "청동 인생 II",
+   "aliases": [
+    "청동 인생 II",
+    "Bronze For Life II",
+    "청동 특성"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat",
+    "trait"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "seemeta": "S"
+   },
+   "effect_ko": "청동 등급 특성 하나당 아군이 피해 증폭 2.5%, 방어력 및 마법 저항력 2.5%를 얻습니다.",
+   "note_ko": "청동 등급 특성 수만큼 피해 증폭·방어력·마저 +2.5%씩. SeeMeta S(19.2).",
+   "note_en": "Your team gains 2.5% Damage Amp and 2.5 Armor and Magic Resist for each Bronze-tier trait.",
+   "external_only": true
+  },
+  {
+   "id": "EpicRolldown",
+   "key": "EpicRolldown",
+   "name_en": "Epic Rolldown",
+   "name_ko": "서사적 새로고침",
+   "aliases": [
+    "서사적 새로고침",
+    "Epic Rolldown"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "tempo"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "seemeta": "S"
+   },
+   "effect_ko": "8레벨에 도달하면 상점 새로고침을 20회 얻습니다.",
+   "note_ko": "8레벨 도달 시 새로고침 20회. Fast 8 핵심.",
+   "note_en": "A big batch of free rerolls when you reach level 8: excellent for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "FrontlineFoundation",
+   "key": "FrontlineFoundation",
+   "name_en": "Frontline Foundation",
+   "name_ko": "전방의 토대",
+   "aliases": [
+    "전방의 토대",
+    "Frontline Foundation"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "1단계 2성 탱커 챔피언 및 해당 챔피언의 직업 특성과 동일한 상징을 획득합니다.",
+   "note_ko": "2성 1코스트 탱커 + 직업 상징. 초반 전열과 특성 한 칸을 동시에.",
+   "note_en": "A 2-star 1-cost tank and its class Emblem: a strong early front line and a trait step for any board."
+  },
+  {
+   "id": "LatentForge",
+   "key": "LongTimeCrafting",
+   "name_en": "Latent Forge",
+   "name_ko": "신중한 제작",
+   "aliases": [
+    "신중한 제작",
+    "Latent Forge"
+   ],
+   "tier": "S",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "플레이어 대상 전투 8회 후 유물 모루 1개를 획득합니다.",
+   "note_ko": "8전투 후 유물 모루. 초반엔 약하지만 후반 캐리템 가치가 큼.",
+   "note_en": "An Artifact Anvil after eight fights: a strong item for any board."
+  },
+  {
+   "id": "LevelUp",
+   "key": "MaxLevel10",
+   "name_en": "Level Up!",
+   "name_ko": "레벨 업!",
+   "aliases": [
+    "레벨 업!",
+    "Level Up!"
+   ],
+   "tier": "S",
+   "rarity": "prismatic",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "경험치를 구매하면 2의 추가 경험치를 얻습니다. 즉시 8 얻습니다.",
+   "note_ko": "경험치 구매 시 +2 경험치, 즉시 8 경험치. 레벨업 운영 최고.",
+   "note_en": "Extra XP every time you buy it, and 10 now: the best leveling augment; fits every line."
+  },
+  {
+   "id": "MagicRoll",
+   "key": "AMagicRoll",
+   "name_en": "Magic Roll",
+   "name_ko": "마법 주사위",
+   "aliases": [
+    "마법 주사위",
+    "Magic Roll"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "주사위 3개를 굴립니다. 결과 총합에 따라 보상을 획득합니다.",
+   "note_ko": "주사위 3개 보상. 평균 가치가 높아 어느 보드에나 무난.",
+   "note_en": "Three dice for rewards: on average a lot of value for any board."
+  },
+  {
+   "id": "PortableForge",
+   "key": "PortableForge",
+   "name_en": "Portable Forge",
+   "name_ko": "휴대용 대장간",
+   "aliases": [
+    "휴대용 대장간",
+    "Portable Forge"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1",
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "유물 4개 중 1개를 선택합니다. 유물은 고유한 효과를 지닌 강력한 아이템입니다.",
+   "note_ko": "유물 4개 중 택1. 캐리에게 유연한 강템을 바로 줄 수 있음.",
+   "note_en": "Choose one of four Artifacts: a strong, flexible item for any carry."
+  },
+  {
+   "id": "RollingForDays",
+   "key": "Commander_RollingForDays",
+   "name_en": "Rolling For Days",
+   "name_ko": "새로고침의 날",
+   "aliases": [
+    "새로고침의 날",
+    "Rolling For Days"
+   ],
+   "tier": "S",
+   "rarity": "silver",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S"
+   },
+   "effect_ko": "무료 상점 새로고침을 10회 얻습니다.",
+   "note_ko": "무료 새로고침 10회. 리롤 덱과 대형 롤다운 모두에 좋음.",
+   "note_en": "10 free rerolls: excellent for reroll lines and big rolldowns alike."
+  },
+  {
+   "id": "SpreadingRoots",
+   "key": "SpreadingRoots",
+   "name_en": "Spreading Roots",
+   "name_ko": "뻗어가는 뿌리",
+   "aliases": [
+    "뻗어가는 뿌리",
+    "Spreading Roots"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 1개를 획득합니다. 전투 3회 후 1개 더 획득합니다.",
+   "note_ko": "상징 1개 + 3전투 후 1개 더. 특성 확장에 유연.",
+   "note_en": "An emblem now and another after three fights: flexible trait steps for any board."
+  },
+  {
+   "id": "SpreadingRootsPlus",
+   "key": "SpreadingRootsPlus",
+   "name_en": "Spreading Roots+",
+   "name_ko": "뻗어가는 뿌리+",
+   "aliases": [
+    "뻗어가는 뿌리+",
+    "Spreading Roots+"
+   ],
+   "tier": "S",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "trait"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 2개와 2골드를 획득합니다.",
+   "note_ko": "상징 2개 + 2골드. 즉시 특성 2칸 확보.",
+   "note_en": "Two emblems and gold now: excellent flexibility for any board."
+  },
+  {
+   "id": "TacticiansKitchen",
+   "key": "TacticiansKitchen",
+   "name_en": "Tactician's Kitchen",
+   "name_ko": "전략가의 주방",
+   "aliases": [
+    "전략가의 주방",
+    "Tactician's Kitchen"
+   ],
+   "tier": "S",
+   "rarity": "prismatic",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 1개를 획득합니다. 3라운드 후 전략가의 망토 1개를 획득합니다.",
+   "note_ko": "상징 1개 + 전략가의 망토(유닛 +1).",
+   "note_en": "An emblem now and a Tactician's Cape later for an extra unit: excellent for any board."
+  },
+  {
+   "id": "TheTraitTree",
+   "key": "TheTraitTree",
+   "name_en": "The Trait Tree",
+   "name_ko": "특성 나무",
+   "aliases": [
+    "특성 나무",
+    "The Trait Tree"
+   ],
+   "tier": "S",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "seemeta": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 3개와 2골드를 획득합니다.",
+   "note_ko": "무작위 상징 3개 + 2골드. 큰 특성 점프.",
+   "note_en": "Three random emblems and gold: big trait steps for any board."
+  },
+  {
+   "id": "TheTraitTreePlus",
+   "key": "TraitTreePlus",
+   "name_en": "The Trait Tree+",
+   "name_ko": "특성 나무+",
+   "aliases": [
+    "특성 나무+",
+    "The Trait Tree+"
+   ],
+   "tier": "S",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "trait"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "S",
+    "seemeta": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 3개, 재조합기 1개, 4골드를 획득합니다.",
+   "note_ko": "상징 3개 + 재조합기 + 4골드. 최고의 유연성.",
+   "note_en": "Three emblems, a Reforger and gold: excellent flexibility."
+  },
+  {
+   "id": "FourFourTime",
+   "key": "FourFourTime",
+   "name_en": "4/4 Time",
+   "name_ko": "4/4박자",
+   "aliases": [
+    "4/4박자",
+    "4/4 Time"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "즉시 4골드, 플레이어 체력 4, 새로고침 4회를 얻고 4라운드 후 무작위 4단계 챔피언 1명을 획득합니다.",
+   "note_ko": "즉시 4골드, 플레이어 체력 4, 새로고침 4회를 얻고 4라운드 후 무작위 4단…",
+   "note_en": "More gold, rerolls and Health than 3/4 Time, plus a random 4-cost later: good value for a silver, fits most boards."
+  },
+  {
+   "id": "BacklineBlueprint",
+   "key": "BacklineBlueprint",
+   "name_en": "Backline Blueprint",
+   "name_ko": "후방 설계도",
+   "aliases": [
+    "후방 설계도",
+    "Backline Blueprint"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "3단계 비탱커 챔피언 및 해당 챔피언의 직업 특성과 동일한 상징을 획득합니다.",
+   "note_ko": "3단계 비탱커 챔피언 및 해당 챔피언의 직업 특성과 동일한 상징을 획득합니다.",
+   "note_en": "A 3-cost carry and its class Emblem: strong if the champion fits your plan, since the Emblem adds a trait step."
+  },
+  {
+   "id": "BandOfThieves",
+   "key": "BandofThievesI",
+   "name_en": "Band of Thieves",
+   "name_ko": "도둑 무리",
+   "aliases": [
+    "도둑 무리",
+    "Band of Thieves"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1",
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "도적의 장갑 1개를 획득합니다.",
+   "note_ko": "도적의 장갑 1개를 획득합니다.",
+   "note_en": "A Thief's Gloves: two random items every round on one unit. Strong early tempo; give it to a carry until its items are built."
+  },
+  {
+   "id": "BandOfThievesII",
+   "key": "BandofThieves2",
+   "name_en": "Band of Thieves II",
+   "name_ko": "도둑 무리 II",
+   "aliases": [
+    "도둑 무리 II",
+    "Band of Thieves II"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 5회 후 1개 더 획득합니다.",
+   "note_ko": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 5회 후 1개 더 획득합니다…",
+   "note_en": "Two Thief's Gloves now and a third later: lots of early strength for any board; hold them on carries."
+  },
+  {
+   "id": "BandOfThievesIIPlus",
+   "key": "BandofThievesIIPlus",
+   "name_en": "Band of Thieves II+",
+   "name_ko": "도둑 무리 II+",
+   "aliases": [
+    "도둑 무리 II+",
+    "Band of Thieves II+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 5회 후 1개 더 획득합니다.",
+   "note_ko": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 5회 후 1개 더 획득합니다…",
+   "note_en": "The same gloves with the third one sooner: strong tempo for any board."
+  },
+  {
+   "id": "BandOfThievesIIPlusPlus",
+   "key": "BandofThievesIIPlusPlus",
+   "name_en": "Band of Thieves II++",
+   "name_ko": "도둑 무리 II++",
+   "aliases": [
+    "도둑 무리 II++",
+    "Band of Thieves II++"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 3회 후 1개 더 획득합니다.",
+   "note_ko": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 3회 후 1개 더 획득합니다…",
+   "note_en": "Three Thief's Gloves quickly: very strong early, then your real items take over."
+  },
+  {
+   "id": "BeltSmith2",
+   "key": "BeltsmithII",
+   "name_en": "Beltsmith II",
+   "name_ko": "허리띠 제작자 II",
+   "aliases": [
+    "허리띠 제작자 II",
+    "Beltsmith II"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 거인의 허리띠로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후 1개 더 획득합니다.",
+   "note_ko": "즉시 거인의 허리띠로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후…",
+   "note_en": "Two completed belt items over two rounds: a quick, sturdy front line for any board."
+  },
+  {
+   "id": "BigGrabBag",
+   "key": "BigGrabBag",
+   "name_en": "Big Grab Bag",
+   "name_ko": "큰 꾸러미",
+   "aliases": [
+    "큰 꾸러미",
+    "Big Grab Bag"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 조합 아이템 3개, 2골드, 재조합기 1개를 획득합니다.",
+   "note_ko": "조합 아이템 3개 + 2골드 + 재조합기.",
+   "note_en": "Three components, gold and a Reforger: flexible item value that fits every board."
+  },
+  {
+   "id": "BirthdayPresent",
+   "key": "BirthdayPresents",
+   "name_en": "Birthday Present",
+   "name_ko": "생일 선물",
+   "aliases": [
+    "생일 선물",
+    "Birthday Present"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "레벨 업할 때마다 2성 챔피언 1명과 1골드를 획득합니다. 획득하는 챔피언의 단계는 상점 레벨보다 4 낮습니다. (최대 5단계)",
+   "note_ko": "레벨 업할 때마다 2성 챔피언 1명과 1골드를 획득합니다. 획득하는 챔피언의 단…",
+   "note_en": "A 2-star champion and gold each time you level up: steady value for any board that levels."
+  },
+  {
+   "id": "BirthdayReunion",
+   "key": "BirthdayReunion",
+   "name_en": "Birthday Reunion",
+   "name_ko": "생일 모임",
+   "aliases": [
+    "생일 모임",
+    "Birthday Reunion"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 2단계 2성 챔피언 1명을 획득합니다. 6레벨에서 무작위 조합 아이템 1개를 획득합니다. 9레벨에서 무작위 5단계 2성 챔피언 1명을 획득합니다.",
+   "note_ko": "무작위 2단계 2성 챔피언 1명을 획득합니다. 6레벨에서 무작위 조합 아이템 1…",
+   "note_en": "A 2-star 2-cost now, a component at level 6 and a 2-star 5-cost at level 9: good for Fast 9 lines."
+  },
+  {
+   "id": "BodyguardTraining",
+   "key": "BodyguardTraining",
+   "name_en": "Bodyguard Training",
+   "name_ko": "경호대 훈련",
+   "aliases": [
+    "경호대 훈련",
+    "Bodyguard Training"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "아군이 방어력 및 마법 저항력을 15 얻습니다. 이 수치는 플레이어 레벨당 2 증가합니다.",
+   "note_ko": "아군이 방어력 및 마법 저항력을 15 얻습니다. 이 수치는 플레이어 레벨당 2…",
+   "note_en": "Armor and Magic Resist for every unit, growing with your level: steady strength for any board."
+  },
+  {
+   "id": "BoosterBox",
+   "key": "BoosterBox",
+   "name_en": "Booster Box",
+   "name_ko": "부스터 박스",
+   "aliases": [
+    "부스터 박스",
+    "Booster Box"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "즉시 및 다음 2번의 스테이지 시작 시 챔피언 팩을 획득합니다. (홀로그램 버전 최소 1개 보장!)",
+   "note_ko": "즉시 및 다음 2번의 스테이지 시작 시 챔피언 팩을 획득합니다. (홀로그램 버전…",
+   "note_en": "Packs of champions now and at the next two stages: lots of units for any board; great for reroll lines."
+  },
+  {
+   "id": "BoosterPack",
+   "key": "BoosterPack",
+   "name_en": "Booster Pack",
+   "name_ko": "부스터 팩",
+   "aliases": [
+    "부스터 팩",
+    "Booster Pack"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "총 12골드 가치의 무작위 챔피언을 획득합니다. (3단계 유닛 최소 1명 보장!)",
+   "note_ko": "총 12골드 가치의 무작위 챔피언을 획득합니다. (3단계 유닛 최소 1명 보장!…",
+   "note_en": "12 gold of champions with a 3-cost: fast board strength; good for every line."
+  },
+  {
+   "id": "CapitalGainsII",
+   "key": "CapitalGains2",
+   "name_en": "Capital Gains II",
+   "name_ko": "자본 이익 II",
+   "aliases": [
+    "자본 이익 II",
+    "Capital Gains II"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "획득하는 이자만큼 골드를 저장합니다. 3-3라운드에 저장된 골드의 125%를 획득합니다. 즉시 3골드를 획득합니다.",
+   "note_ko": "획득하는 이자만큼 골드를 저장합니다. 3-3라운드에 저장된 골드의 125%를 획…",
+   "note_en": "A bigger payout on 3-3 from your interest: strong econ for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "CaretakersAlly",
+   "key": "BardPlaybook1",
+   "name_en": "Caretaker's Ally",
+   "name_ko": "수호자의 친구",
+   "aliases": [
+    "수호자의 친구",
+    "Caretaker's Ally"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "즉시 무작위 2단계 챔피언 1명을 획득합니다. 레벨 업할 때마다 동일한 챔피언을 1명 획득합니다.",
+   "note_ko": "즉시 무작위 2단계 챔피언 1명을 획득합니다. 레벨 업할 때마다 동일한 챔피언을…",
+   "note_en": "A 2-cost now and a copy each level: great for reroll lines whose carry is a 2-cost."
+  },
+  {
+   "id": "CaretakersFavor",
+   "key": "BardPlaybook2",
+   "name_en": "Caretaker's Favor",
+   "name_ko": "수호자의 호의",
+   "aliases": [
+    "수호자의 호의",
+    "Caretaker's Favor"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "5, 6, 7, 8레벨에 도달하면 조합 아이템 모루를 획득합니다.",
+   "note_ko": "5, 6, 7, 8레벨에 도달하면 조합 아이템 모루를 획득합니다.",
+   "note_en": "A component anvil at levels 5 to 8: steady items for every board."
+  },
+  {
+   "id": "CarveAPath",
+   "key": "CarveaPath",
+   "name_en": "Carve a Path",
+   "name_ko": "길을 내라",
+   "aliases": [
+    "길을 내라",
+    "Carve a Path"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "B.F. 대검 1개를 획득합니다. 아군 챔피언이 65000의 물리 피해를 입히면 2개 더 획득합니다.",
+   "note_ko": "B.F. 대검 1개를 획득합니다. 아군 챔피언이 65000의 물리 피해를 입히면…",
+   "note_en": "A B.F. Sword now and two more later: good for AD carries such as Jhin, Xayah and Zeri."
+  },
+  {
+   "id": "ChampDelivery",
+   "key": "ChampDelivery",
+   "name_en": "Champ Delivery",
+   "name_ko": "챔피언 배달",
+   "aliases": [
+    "챔피언 배달",
+    "Champ Delivery"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "2단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+   "note_ko": "2단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+   "note_en": "Three 2-costs now and three more later: fast board strength, great for reroll lines."
+  },
+  {
+   "id": "ChampDeliveryPlus",
+   "key": "ChampDeliveryPlus",
+   "name_en": "Champ Delivery+",
+   "name_ko": "챔피언 배달+",
+   "aliases": [
+    "챔피언 배달+",
+    "Champ Delivery+"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "3단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+   "note_ko": "3단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+   "note_en": "Three 3-costs now and three more later: strong tempo for any board."
+  },
+  {
+   "id": "ChampDeliveryPlusPlus",
+   "key": "ChampDeliveryPlusPlus",
+   "name_en": "Champ Delivery++",
+   "name_ko": "챔피언 배달++",
+   "aliases": [
+    "챔피언 배달++",
+    "Champ Delivery++"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "4단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+   "note_ko": "4단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+   "note_en": "Three 4-costs now and three more later: a very strong mid game for Fast 8 lines."
+  },
+  {
+   "id": "ClutteredMind",
+   "key": "ClutteredMind",
+   "name_en": "Cluttered Mind",
+   "name_ko": "어수선한 마음",
+   "aliases": [
+    "어수선한 마음",
+    "Cluttered Mind"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "즉시 1단계 챔피언 4명을 획득합니다. 플레이어 대상 전투 종료 시 대기석에 챔피언이 가득 찼다면 3의 경험치를 획득합니다.",
+   "note_ko": "즉시 1단계 챔피언 4명을 획득합니다. 플레이어 대상 전투 종료 시 대기석에 챔…",
+   "note_en": "Four 1-costs now and XP while your bench is full: strong early econ for any line that levels."
+  },
+  {
+   "id": "CommerceCore",
+   "key": "CommerceCore",
+   "name_en": "Commerce Core",
+   "name_ko": "거래 중심지",
+   "aliases": [
+    "거래 중심지",
+    "Commerce Core"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 무료 상점 새로고침 16회를 얻고 게임이 끝날 때까지 라운드마다 3회를 얻습니다.",
+   "note_ko": "무료 새로고침 16회 + 라운드마다 3회. 리롤 덱의 경제 엔진.",
+   "note_en": "Free rerolls now and every round: excellent for reroll lines such as Ziggs, Akali and Malzahar."
+  },
+  {
+   "id": "ComponentBuffet",
+   "key": "CustomerIsAlwaysRight",
+   "name_en": "Component Buffet",
+   "name_ko": "입맛대로 고르는 부품",
+   "aliases": [
+    "입맛대로 고르는 부품",
+    "Component Buffet"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "조합 아이템을 획득할 때마다, 대신 조합 아이템 모루를 획득합니다. 무작위 조합 아이템 1개를 획득합니다. 모루가 4개의 선택지를 제시합니다.",
+   "note_ko": "조합 아이템이 4택1 모루로 지급. 원하는 조합을 정확히.",
+   "note_en": "Every component comes as an anvil with choices: lets you build exactly the items your carry needs."
+  },
+  {
+   "id": "CyberneticImplantsGold",
+   "key": "CyberneticImplants2",
+   "name_en": "Cybernetic Implants",
+   "name_ko": "사이버네틱 이식술",
+   "aliases": [
+    "사이버네틱 이식술",
+    "Cybernetic Implants"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "아이템을 장착한 아군 챔피언이 체력을 100, 공격력을 15% 얻습니다. B.F. 대검 1개를 획득합니다.",
+   "note_ko": "아이템을 장착한 아군 챔피언이 체력을 100, 공격력을 15% 얻습니다. B.F…",
+   "note_en": "Health and Attack Damage for every unit that holds an item: spread your items over the board. Good for AD boards."
+  },
+  {
+   "id": "CyberneticUplinkGold",
+   "key": "CyberneticUplink2",
+   "name_en": "Cybernetic Uplink",
+   "name_ko": "사이버네틱 통신",
+   "aliases": [
+    "사이버네틱 통신",
+    "Cybernetic Uplink"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "아이템을 장착한 아군 챔피언이 체력을 100, 마나 재생을 2 얻습니다. 여신의 눈물 1개를 획득합니다.",
+   "note_ko": "아이템을 장착한 아군 챔피언이 체력을 100, 마나 재생을 2 얻습니다. 여신의…",
+   "note_en": "Health and Mana Regen for every unit that holds an item: spread your items; good for AP boards."
+  },
+  {
+   "id": "DuoQueue",
+   "key": "DuoQueue",
+   "name_en": "Duo Queue",
+   "name_ko": "2인조",
+   "aliases": [
+    "2인조",
+    "Duo Queue"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "tempo",
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 5단계 2명과 무작위 조합 아이템 복사본 2개를 획득합니다.",
+   "note_ko": "5코스트 2명 + 조합 아이템 복사본 2개. Fast 9용.",
+   "note_en": "Two 5-costs and two components: big late game value for Fast 9 lines."
+  },
+  {
+   "id": "ExclusiveCustomization",
+   "key": "ExclusiveCustomization",
+   "name_en": "Exclusive Customization",
+   "name_ko": "특별 맞춤 설정",
+   "aliases": [
+    "특별 맞춤 설정",
+    "Exclusive Customization"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "행운의 아이템 상자, 자석 제거기, 7골드를 획득합니다.",
+   "note_ko": "행운의 아이템 상자 + 자석 제거기 + 7골드.",
+   "note_en": "A Lucky Item Chest, a remover and gold: flexible items for any board."
+  },
+  {
+   "id": "Expedition",
+   "key": "Expedition",
+   "name_en": "Expedition",
+   "name_ko": "탐사",
+   "aliases": [
+    "탐사",
+    "Expedition"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "라운드가 시작될 때마다 대기석 가장 오른쪽에 있는 챔피언을 잃습니다. 이 방식으로 33골드 가치에 해당하는 챔피언을 잃으면 강력한 보상을 획득합니다. 즉시 3단계 챔피언 1명을 획득합니다.",
+   "note_ko": "라운드가 시작될 때마다 대기석 가장 오른쪽에 있는 챔피언을 잃습니다. 이 방식으…",
+   "note_en": "Feed bench units to earn a big reward, and a 3-cost now: good econ when you can spare units."
+  },
+  {
+   "id": "ForgeAFriend",
+   "key": "ForgeAFriend",
+   "name_en": "Forge A Friend",
+   "name_ko": "친구 사귀기",
+   "aliases": [
+    "친구 사귀기",
+    "Forge A Friend"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "다음에 구매하는 1단계 챔피언이 3성으로 변합니다. 5골드를 획득합니다.",
+   "note_ko": "다음에 구매하는 1단계 챔피언이 3성으로 변합니다. 5골드를 획득합니다.",
+   "note_en": "Your next 1-cost bought is 3-star, plus gold: a strong early unit and econ for any line."
+  },
+  {
+   "id": "ForgedInStrength",
+   "key": "ForgedInStrength",
+   "name_en": "Forged In Strength",
+   "name_ko": "힘을 실은 제련",
+   "aliases": [
+    "힘을 실은 제련",
+    "Forged In Strength"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 유물 아이템을 1개 획득합니다. 체력이 35 아래로 떨어지면 추가로 무작위 유물 아이템 1개, 무작위 완성 아이템 1개, 무작위 조합 아이템 3개를 획득합니다.",
+   "note_ko": "무작위 유물 아이템을 1개 획득합니다. 체력이 35 아래로 떨어지면 추가로 무작…",
+   "note_en": "An Artifact now and a big item bundle when your Health gets low: a safe pick for any board."
+  },
+  {
+   "id": "GainGoldPlus",
+   "key": "Gain21GoldPlus",
+   "name_en": "Gain 28 Gold",
+   "name_ko": "28골드 획득",
+   "aliases": [
+    "28골드 획득",
+    "Gain 28 Gold"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "28골드를 획득합니다.",
+   "note_ko": "28골드를 획득합니다.",
+   "note_en": "More plain gold: strong for leveling or rolling on any line."
+  },
+  {
+   "id": "GildedSteel",
+   "key": "GildedSteel",
+   "name_en": "Gilded Steel",
+   "name_ko": "도금 강철",
+   "aliases": [
+    "도금 강철",
+    "Gilded Steel"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "5단계 챔피언 2명을 획득합니다. 5단계 챔피언을 1명 이상 배치하면 아군 1~4단계 챔피언이 내구력을 8% 얻습니다.",
+   "note_ko": "5단계 챔피언 2명을 획득합니다. 5단계 챔피언을 1명 이상 배치하면 아군 1~…",
+   "note_en": "Two 5-costs and Durability for your cheaper units when you field one: great for Fast 9 lines."
+  },
+  {
+   "id": "GoldDestiny",
+   "key": "GoldDestiny",
+   "name_en": "Gold Destiny",
+   "name_ko": "금빛 운명",
+   "aliases": [
+    "금빛 운명",
+    "Gold Destiny"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 골드 증강을 얻고 3골드를 획득합니다.",
+   "note_ko": "무작위 골드 증강을 얻고 3골드를 획득합니다.",
+   "note_en": "A random gold augment and gold: flexible value that fits any board."
+  },
+  {
+   "id": "GoldDestinyPlus",
+   "key": "GoldDestinyPlus",
+   "name_en": "Gold Destiny+",
+   "name_ko": "금빛 운명+",
+   "aliases": [
+    "금빛 운명+",
+    "Gold Destiny+"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 골드 증강을 얻고 5골드를 획득합니다.",
+   "note_ko": "무작위 골드 증강을 얻고 5골드를 획득합니다.",
+   "note_en": "A random gold augment and more gold: flexible value for any board."
+  },
+  {
+   "id": "GoldenGamble",
+   "key": "GoldenGamble",
+   "name_en": "Golden Gamble",
+   "name_ko": "경품 추첨",
+   "aliases": [
+    "경품 추첨",
+    "Golden Gamble"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "2골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를 획득합니다. 뒷면이 나오면 완성 아이템 모루 2개를 획득합니다.",
+   "note_ko": "2골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를…",
+   "note_en": "Either a Radiant Lucky Item Chest or two completed item anvils: strong items either way."
+  },
+  {
+   "id": "GoldenGamblePlus",
+   "key": "GoldenGamblePlus",
+   "name_en": "Golden Gamble+",
+   "name_ko": "경품 추첨+",
+   "aliases": [
+    "경품 추첨+",
+    "Golden Gamble+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "3골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를 획득합니다. 뒷면이 나오면 완성 아이템 모루 2개를 획득합니다.",
+   "note_ko": "3골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를…",
+   "note_en": "The same item gamble with more gold: strong for any board."
+  },
+  {
+   "id": "GoldenGamblePlusPlus",
+   "key": "GoldenGamblePlusPlus",
+   "name_en": "Golden Gamble++",
+   "name_ko": "경품 추첨++",
+   "aliases": [
+    "경품 추첨++",
+    "Golden Gamble++"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "6골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를 획득합니다. 뒷면이 나오면 완성 아이템 모루 2개를 획득합니다.",
+   "note_ko": "6골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를…",
+   "note_en": "The same item gamble with even more gold: very strong value."
+  },
+  {
+   "id": "GroupHugII",
+   "key": "GroupHug2",
+   "name_en": "Group Hug II",
+   "name_ko": "단체 포옹 II",
+   "aliases": [
+    "단체 포옹 II",
+    "Group Hug II"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "전투 시작: 아군이 다른 인접한 아군에게 방어력 및 마법 저항력을 10 부여합니다. 이 효과는 중첩됩니다.",
+   "note_ko": "전투 시작: 아군이 다른 인접한 아군에게 방어력 및 마법 저항력을 10 부여합니…",
+   "note_en": "More Armor and Magic Resist for clumped units: makes any tight board much harder to kill."
+  },
+  {
+   "id": "HeartsteelPrismaticTour",
+   "key": "HeartsteelPrismaticTour",
+   "name_en": "Heartsteel Prismatic Tour",
+   "name_ko": "HEARTSTEEL 프리즘 투어",
+   "aliases": [
+    "HEARTSTEEL 프리즘 투어",
+    "Heartsteel Prismatic Tour"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "HEARTSTEEL 프리즘 퀘스트, HEARTSTEEL 챔피언 3명, 행운의 아이템 상자 1개, 7골드를 획득합니다.",
+   "note_ko": "HEARTSTEEL 프리즘 퀘스트, HEARTSTEEL 챔피언 3명, 행운의 아…",
+   "note_en": "The Heartsteel Prismatic Quest, three Heartsteel units, a chest and gold: strong when you play Heartsteel."
+  },
+  {
+   "id": "HeartsteelPrismaticTourPlus",
+   "key": "HeartsteelPrismaticTourPlus",
+   "name_en": "Heartsteel Prismatic Tour+",
+   "name_ko": "HEARTSTEEL 프리즘 투어+",
+   "aliases": [
+    "HEARTSTEEL 프리즘 투어+",
+    "Heartsteel Prismatic Tour+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "HEARTSTEEL 프리즘 퀘스트, HEARTSTEEL 챔피언 3명, 조합 아이템 3개, 2골드를 획득합니다.",
+   "note_ko": "HEARTSTEEL 프리즘 퀘스트, HEARTSTEEL 챔피언 3명, 조합 아이…",
+   "note_en": "The Heartsteel quest, three units, components and gold: strong for Heartsteel Aphelios."
+  },
+  {
+   "id": "HeroicGrabBag",
+   "key": "HeroicGrabBag",
+   "name_en": "Heroic Grab Bag",
+   "name_ko": "영웅 꾸러미",
+   "aliases": [
+    "영웅 꾸러미",
+    "Heroic Grab Bag"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "하급 챔피언 복제기 2개를 획득합니다. 6골드를 획득합니다.",
+   "note_ko": "하급 챔피언 복제기 2개를 획득합니다. 6골드를 획득합니다.",
+   "note_en": "Two Lesser Champion Duplicators and gold: helps 2-star your board; good for any line."
+  },
+  {
+   "id": "HeroicGrabBagPlus",
+   "key": "HeroicGrabBagPlus",
+   "name_en": "Heroic Grab Bag+",
+   "name_ko": "영웅 꾸러미+",
+   "aliases": [
+    "영웅 꾸러미+",
+    "Heroic Grab Bag+"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "하급 챔피언 복제기 2개를 획득합니다. 8골드를 획득합니다.",
+   "note_ko": "하급 챔피언 복제기 2개를 획득합니다. 8골드를 획득합니다.",
+   "note_en": "Two Lesser Duplicators and more gold: good for any line."
+  },
+  {
+   "id": "HeroicGrabBagPlusPlus",
+   "key": "HeroicGrabBagPlusPlus",
+   "name_en": "Heroic Grab Bag++",
+   "name_ko": "영웅 꾸러미++",
+   "aliases": [
+    "영웅 꾸러미++",
+    "Heroic Grab Bag++"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "하급 챔피언 복제기 2개를 획득합니다. 14골드를 획득합니다.",
+   "note_ko": "하급 챔피언 복제기 2개를 획득합니다. 14골드를 획득합니다.",
+   "note_en": "Two Lesser Duplicators and lots of gold: strong for any line."
+  },
+  {
+   "id": "HitmakerCrown",
+   "key": "HitmakerCrown",
+   "name_en": "Hitmaker Crown",
+   "name_ko": "스타 제조기 왕관",
+   "aliases": [
+    "스타 제조기 왕관",
+    "Hitmaker Crown"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "스타 제조기 상징, 무한의 대검, 세나, 루시안을 획득합니다.",
+   "note_ko": "스타 제조기 상징 + 무한의 대검 + 세나·루시안.",
+   "note_en": "A Hitmaker Emblem, an Infinity Edge and a Senna: strong for Xayah and Jinx, which want the Edge."
+  },
+  {
+   "id": "HoldTheLine",
+   "key": "HoldtheLine",
+   "name_en": "Hold the Line",
+   "name_ko": "진형 유지",
+   "aliases": [
+    "진형 유지",
+    "Hold the Line"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "combat",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "seemeta": "S"
+   },
+   "effect_ko": "후방 가로 2열에 있는 아군이 전방에서 전투를 시작하는 아군 한 명당 주문력을 11%, 공격력을 11% 얻습니다.",
+   "note_ko": "후방 2열 아군이 전방 인원 수만큼 공격력·주문력 +11%씩. 후방 캐리 보드용.",
+   "note_en": "Damage for your back two rows for each front row unit: strong for backline carry boards."
+  },
+  {
+   "id": "InvestedPlusPlus",
+   "key": "InvestedPlusPlus",
+   "name_en": "Invested++",
+   "name_ko": "투자++",
+   "aliases": [
+    "투자++",
+    "Invested++"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "reroll",
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "45골드를 획득합니다. 각 라운드 시작 시, 50골드를 모은 상태에서 초과 10골드마다 상점 새로고침을 1회 획득합니다. (최대 80골드)",
+   "note_ko": "45골드를 획득합니다. 각 라운드 시작 시, 50골드를 모은 상태에서 초과 10…",
+   "note_en": "Lots of gold now and rerolls over 50 gold: strong econ for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "IonicSparkPrismaticTour",
+   "key": "IonicSparkPrismaticTour",
+   "name_en": "Ionic Spark Prismatic Tour",
+   "name_ko": "Ionic Spark 프리즘 투어",
+   "aliases": [
+    "Ionic Spark 프리즘 투어",
+    "Ionic Spark Prismatic Tour"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "Ionic Spark 프리즘 퀘스트, Ionic Spark 챔피언 3명, 행운의 아이템 상자, 7골드를 획득합니다.",
+   "note_ko": "Ionic Spark 프리즘 퀘스트, Ionic Spark 챔피언 3명, 행운의…",
+   "note_en": "The Ionic Spark Prismatic Quest, three units, a chest and gold: strong for Gwen and Jinx."
+  },
+  {
+   "id": "IonicSparkPrismaticTourPlus",
+   "key": "IonicSparkPrismaticTourPlus",
+   "name_en": "Ionic Spark Prismatic Tour+",
+   "name_ko": "Ionic Spark 프리즘 투어+",
+   "aliases": [
+    "Ionic Spark 프리즘 투어+",
+    "Ionic Spark Prismatic Tour+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "Ionic Spark 프리즘 퀘스트, Ionic Spark 챔피언 3명, 조합 아이템 2개, 10골드를 획득합니다.",
+   "note_ko": "Ionic Spark 프리즘 퀘스트, Ionic Spark 챔피언 3명, 조합…",
+   "note_en": "The Ionic Spark quest, three units, components and gold: strong for Gwen and Jinx."
+  },
+  {
+   "id": "IronAssets",
+   "key": "IronAssets",
+   "name_en": "Iron Assets",
+   "name_ko": "유용한 금속",
+   "aliases": [
+    "유용한 금속",
+    "Iron Assets"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "조합 아이템 모루 1개와 3골드를 획득합니다.",
+   "note_ko": "조합 아이템 모루 1개와 3골드를 획득합니다.",
+   "note_en": "A component anvil and gold: simple, flexible value."
+  },
+  {
+   "id": "ItsMeBaby",
+   "key": "ItsMeBaby",
+   "name_en": "It's Me, Baby",
+   "name_ko": "이 몸 등장",
+   "aliases": [
+    "이 몸 등장",
+    "It's Me, Baby"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "우측 하단 모서리에 챔피언십 칸을 획득합니다. 해당 칸에 있는 챔피언은 피해 증폭을 15%, 공격 속도를 15% 얻고 처치 관여 5회마다 1골드를 떨어뜨립니다.",
+   "note_ko": "우측 하단 모서리에 챔피언십 칸을 획득합니다. 해당 칸에 있는 챔피언은 피해 증…",
+   "note_en": "A corner hex that gives its unit damage, attack speed and gold on takedowns: put your carry there."
+  },
+  {
+   "id": "ItemGrabBag",
+   "key": "ItemGrabBag1",
+   "name_en": "Item Grab Bag",
+   "name_ko": "아이템 꾸러미",
+   "aliases": [
+    "아이템 꾸러미",
+    "Item Grab Bag"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 완성 아이템 1개를 획득합니다.",
+   "note_ko": "무작위 완성 아이템 1개를 획득합니다.",
+   "note_en": "A random completed item: quick strength for any board."
+  },
+  {
+   "id": "KDAPrismaticTour",
+   "key": "KDAPrismaticTour",
+   "name_en": "K/DA Prismatic Tour",
+   "name_ko": "K/DA 프리즘 투어",
+   "aliases": [
+    "K/DA 프리즘 투어",
+    "K/DA Prismatic Tour"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "K/DA 프리즘 퀘스트, K/DA 챔피언 3명, 소형 챔피언 복제기 2개, 하급 챔피언 복제기 1개, 10골드를 획득합니다.",
+   "note_ko": "K/DA 프리즘 퀘스트, K/DA 챔피언 3명, 소형 챔피언 복제기 2개, 하급…",
+   "note_en": "The K/DA Prismatic Quest, three units, duplicators and gold: strong for Akali and Ahri."
+  },
+  {
+   "id": "KDAPrismaticTourPlus",
+   "key": "KDAPrismaticTourPlus",
+   "name_en": "K/DA Prismatic Tour+",
+   "name_ko": "K/DA 프리즘 투어+",
+   "aliases": [
+    "K/DA 프리즘 투어+",
+    "K/DA Prismatic Tour+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "reroll"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "K/DA 프리즘 퀘스트, K/DA 챔피언 3명, 하급 챔피언 복제기 1개, 무료 새로고침 8회를 획득합니다.",
+   "note_ko": "K/DA 프리즘 퀘스트, K/DA 챔피언 3명, 하급 챔피언 복제기 1개, 무료…",
+   "note_en": "The K/DA quest, three units, duplicators and rerolls: strong for Akali and Ahri."
+  },
+  {
+   "id": "KickStart",
+   "key": "KickStart",
+   "name_en": "Kick Start",
+   "name_ko": "시동 걸기",
+   "aliases": [
+    "시동 걸기",
+    "Kick Start"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 2단계 2성 챔피언 1명과 1골드를 획득합니다.",
+   "note_ko": "무작위 2단계 2성 챔피언 1명과 1골드를 획득합니다.",
+   "note_en": "A 2-star 2-cost and gold: fast early strength for any board."
+  },
+  {
+   "id": "Kingslayer",
+   "key": "Kingslayer",
+   "name_en": "Kingslayer",
+   "name_ko": "국왕시해자",
+   "aliases": [
+    "국왕시해자",
+    "Kingslayer"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "플레이어 대상 전투 승리 후 1골드를 획득합니다. 상대 플레이어의 체력이 더 높았다면, 대신 6골드를 획득합니다. 1골드를 획득합니다.",
+   "note_ko": "플레이어 대상 전투 승리 후 1골드를 획득합니다. 상대 플레이어의 체력이 더 높…",
+   "note_en": "Gold after each win, a lot more when you beat a healthier player: good econ for strong boards."
+  },
+  {
+   "id": "KnowledgeDownloadII",
+   "key": "KnowledgeDownloadII",
+   "name_en": "Knowledge Download II",
+   "name_ko": "지식 다운로드 II",
+   "aliases": [
+    "지식 다운로드 II",
+    "Knowledge Download II"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "경험치를 30 얻습니다.",
+   "note_ko": "경험치를 30 얻습니다.",
+   "note_en": "30 XP: fast leveling for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "LateGameScaling",
+   "key": "LateGameScaling",
+   "name_en": "Late Game Scaling",
+   "name_ko": "후반 성장",
+   "aliases": [
+    "후반 성장",
+    "Late Game Scaling"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "매 플레이어 대상 전투 라운드 시작 시 경험치를 2 얻습니다. 아군 5단계 챔피언이 체력을 12%, 공격 속도를 12% 얻습니다.",
+   "note_ko": "매 플레이어 대상 전투 라운드 시작 시 경험치를 2 얻습니다. 아군 5단계 챔피…",
+   "note_en": "XP every combat round and stats for your 5-costs: great for Fast 9 lines."
+  },
+  {
+   "id": "LateGameSpecialist",
+   "key": "LateGameSpecialist",
+   "name_en": "Late Game Specialist",
+   "name_ko": "후반 전문가",
+   "aliases": [
+    "후반 전문가",
+    "Late Game Specialist"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "9레벨에 도달하면 27골드를 획득합니다.",
+   "note_ko": "9레벨에 도달하면 27골드를 획득합니다.",
+   "note_en": "27 gold when you reach level 9: good for Fast 9 lines."
+  },
+  {
+   "id": "LegionOfThrees",
+   "key": "LegionOfThrees",
+   "name_en": "Legion Of Threes",
+   "name_ko": "3단계 군단",
+   "aliases": [
+    "3단계 군단",
+    "Legion Of Threes"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 상징 1개를 획득합니다. 아군 3단계 챔피언 및 상징을 장착한 모든 아군이 체력을 150, 공격 속도를 12% 얻습니다.",
+   "note_ko": "무작위 상징 1개를 획득합니다. 아군 3단계 챔피언 및 상징을 장착한 모든 아군…",
+   "note_en": "An emblem and Health and attack speed for 3-costs and emblem holders: good for 3-cost boards."
+  },
+  {
+   "id": "LivingForge",
+   "key": "LivingForge",
+   "name_en": "Living Forge",
+   "name_ko": "간이 대장간",
+   "aliases": [
+    "간이 대장간",
+    "Living Forge"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "지금 그리고 플레이어 대상 전투 10번마다 유물 모루를 획득합니다.",
+   "note_ko": "지금 그리고 플레이어 대상 전투 10번마다 유물 모루를 획득합니다.",
+   "note_en": "An Artifact Anvil now and more over time: strong items for any board."
+  },
+  {
+   "id": "MaxBuild",
+   "key": "MaxBuild",
+   "name_en": "Max Build",
+   "name_ko": "극대화 빌드",
+   "aliases": [
+    "극대화 빌드",
+    "Max Build"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "tempo"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무료 상점 새로고침을 10회 얻습니다. 9레벨에 도달하면 무료 상점 새로고침을 3회 얻고 챔피언 복제기 1개를 획득합니다.",
+   "note_ko": "무료 상점 새로고침을 10회 얻습니다. 9레벨에 도달하면 무료 상점 새로고침을…",
+   "note_en": "Free rerolls now and a duplicator at level 9: strong for Fast 9 lines."
+  },
+  {
+   "id": "MissedConnections",
+   "key": "MissedConnections",
+   "name_en": "Missed Connections",
+   "name_ko": "연결 불가",
+   "aliases": [
+    "연결 불가",
+    "Missed Connections"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "1단계 챔피언의 복사본을 1명씩 획득합니다.",
+   "note_ko": "1단계 챔피언의 복사본을 1명씩 획득합니다.",
+   "note_en": "A copy of every 1-cost: strong early board and copies for 1-cost rerolls."
+  },
+  {
+   "id": "MoneyHungryNotBroken",
+   "key": "MoneyHungry",
+   "name_en": "Money Hungry",
+   "name_ko": "돈독",
+   "aliases": [
+    "돈독",
+    "Money Hungry"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "즉시 7골드를 획득하고, 이후 매 스테이지 시작 시 7골드를 획득합니다. 골드를 획득하면 전략가 크기가 커집니다.",
+   "note_ko": "즉시 7골드를 획득하고, 이후 매 스테이지 시작 시 7골드를 획득합니다. 골드를…",
+   "note_en": "Gold now and at every stage: steady econ for any line."
+  },
+  {
+   "id": "NestingAnvils",
+   "key": "NestingAnvils",
+   "name_en": "Nesting Anvils",
+   "name_ko": "마트료시카 모루",
+   "aliases": [
+    "마트료시카 모루",
+    "Nesting Anvils"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "유물 모루 1개를 획득합니다. 모루를 열면 조합 아이템 모루 1개를 획득합니다. 획득한 조합 아이템 모루를 열면 6골드를 획득합니다.",
+   "note_ko": "유물 모루 1개를 획득합니다. 모루를 열면 조합 아이템 모루 1개를 획득합니다.…",
+   "note_en": "An Artifact Anvil, then a component anvil, then gold: lots of item value."
+  },
+  {
+   "id": "NestingAnvilsPlus",
+   "key": "NestingAnvilsPlus",
+   "name_en": "Nesting Anvils+",
+   "name_ko": "마트료시카 모루+",
+   "aliases": [
+    "마트료시카 모루+",
+    "Nesting Anvils+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "유물 모루 1개를 획득합니다. 모루를 열면 조합 아이템 모루 1개를 획득합니다. 획득한 조합 아이템 모루를 열면 8골드를 획득합니다.",
+   "note_ko": "유물 모루 1개를 획득합니다. 모루를 열면 조합 아이템 모루 1개를 획득합니다.…",
+   "note_en": "The same anvils with more gold: strong item value."
+  },
+  {
+   "id": "PandorasBench",
+   "key": "PandorasBench",
+   "name_en": "Pandora's Bench",
+   "name_ko": "판도라의 대기석",
+   "aliases": [
+    "판도라의 대기석",
+    "Pandora's Bench"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "econ"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "라운드가 시작될 때마다 대기석 가장 오른쪽 3명의 챔피언이 동일한 단계의 무작위 챔피언으로 변신합니다. 1골드를 획득합니다.",
+   "note_ko": "대기석 오른쪽 3명이 매 라운드 변신. 리롤 복사본 탐색용.",
+   "note_en": "Units on your right bench slots reroll each round: a free way to find copies for reroll lines."
+  },
+  {
+   "id": "PartialAscension",
+   "key": "Commander_PartialAscension",
+   "name_en": "Partial Ascension",
+   "name_ko": "불완전한 초월",
+   "aliases": [
+    "불완전한 초월",
+    "Partial Ascension"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "전투 시작 12초 후, 아군이 피해 증폭을 20% 얻습니다.",
+   "note_ko": "전투 시작 12초 후, 아군이 피해 증폭을 20% 얻습니다.",
+   "note_en": "A damage boost after 12 seconds of combat: good for any board that fights long."
+  },
+  {
+   "id": "PatienceIsAVirtue",
+   "key": "PatienceIsAVirtue",
+   "name_en": "Patience Is A Virtue",
+   "name_ko": "참는 자에게 복을",
+   "aliases": [
+    "참는 자에게 복을",
+    "Patience Is A Virtue"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "seemeta": "S"
+   },
+   "effect_ko": "즉시 새로고침을 5회 얻습니다. 라운드마다, 지난 라운드에서 챔피언을 구매하지 않았다면 무료 새로고침을 1회 얻습니다.",
+   "note_ko": "새로고침 5회 + 안 산 라운드마다 1회. 슬로우롤 경제에 좋음.",
+   "note_en": "Rerolls now and a free reroll after rounds you don't buy: good for slow rolling lines."
+  },
+  {
+   "id": "PatientStudy",
+   "key": "LearningFromExperience2",
+   "name_en": "Patient Study",
+   "name_ko": "끈질긴 연구",
+   "aliases": [
+    "끈질긴 연구",
+    "Patient Study"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "플레이어 전투가 끝나고 승리 시 2의 경험치, 패배 시 3의 경험치를 획득합니다.",
+   "note_ko": "플레이어 전투가 끝나고 승리 시 2의 경험치, 패배 시 3의 경험치를 획득합니다…",
+   "note_en": "XP after every fight, more after a loss: strong leveling for any line."
+  },
+  {
+   "id": "PentakillPrismaticTour",
+   "key": "PentakillPrismaticTour",
+   "name_en": "Pentakill Prismatic Tour",
+   "name_ko": "펜타킬 프리즘 투어",
+   "aliases": [
+    "펜타킬 프리즘 투어",
+    "Pentakill Prismatic Tour"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "펜타킬 프리즘 퀘스트, 펜타킬 챔피언 3명, 행운의 아이템 상자 1개, 7골드를 획득합니다.",
+   "note_ko": "펜타킬 프리즘 퀘스트, 펜타킬 챔피언 3명, 행운의 아이템 상자 1개, 7골드를…",
+   "note_en": "The Pentakill Prismatic Quest, three units, a chest and gold: strong for Kayle and Vayne."
+  },
+  {
+   "id": "PentakillPrismaticTourPlus",
+   "key": "PentakillPrismaticTourPlus",
+   "name_en": "Pentakill Prismatic Tour+",
+   "name_ko": "펜타킬 프리즘 투어+",
+   "aliases": [
+    "펜타킬 프리즘 투어+",
+    "Pentakill Prismatic Tour+"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "펜타킬 프리즘 퀘스트, 펜타킬 챔피언 3명, 조합 아이템 2개, 6골드를 획득합니다.",
+   "note_ko": "펜타킬 프리즘 퀘스트, 펜타킬 챔피언 3명, 조합 아이템 2개, 6골드를 획득합…",
+   "note_en": "The Pentakill quest, three units, components and gold: strong for Kayle and Vayne."
+  },
+  {
+   "id": "PrismaticDestiny",
+   "key": "PrismaticDestiny",
+   "name_en": "Prismatic Destiny",
+   "name_ko": "프리즘 운명",
+   "aliases": [
+    "프리즘 운명",
+    "Prismatic Destiny"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 프리즘 증강을 얻고 2골드를 획득합니다.",
+   "note_ko": "무작위 프리즘 증강을 얻고 2골드를 획득합니다.",
+   "note_en": "A random prismatic augment and gold: strong flexible value."
+  },
+  {
+   "id": "PrismaticTicket",
+   "key": "GachaAddict",
+   "name_en": "Prismatic Ticket",
+   "name_ko": "프리즘 티켓",
+   "aliases": [
+    "프리즘 티켓",
+    "Prismatic Ticket"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "seemeta": "S"
+   },
+   "effect_ko": "상점을 새로고침할 때마다 45% 확률로 무료 새로고침을 획득합니다.",
+   "note_ko": "새로고침마다 45% 확률로 무료 새로고침. 리롤 덱 최적.",
+   "note_en": "Rerolls often refund themselves: excellent for reroll lines and big rolldowns."
+  },
+  {
+   "id": "QuickStreaks",
+   "key": "QuickStreaks",
+   "name_en": "Quick Streaks",
+   "name_ko": "빠른 연승 및 연패",
+   "aliases": [
+    "빠른 연승 및 연패",
+    "Quick Streaks"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "연승 및 연패 진행도를 두 배로 얻습니다. 2골드를 획득합니다.",
+   "note_ko": "연승 및 연패 진행도를 두 배로 얻습니다. 2골드를 획득합니다.",
+   "note_en": "Win and loss streaks build twice as fast, plus gold: strong econ for any line."
+  },
+  {
+   "id": "Replication",
+   "key": "Replication",
+   "name_en": "Replication",
+   "name_ko": "복제",
+   "aliases": [
+    "복제",
+    "Replication"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "조합 아이템 3개 중 1개를 선택합니다. 다음 2라운드 동안, 해당 조합 아이템의 복사본을 1개씩 획득합니다.",
+   "note_ko": "조합 아이템 3개 중 1개를 선택합니다. 다음 2라운드 동안, 해당 조합 아이템…",
+   "note_en": "Choose a component and get copies for two rounds: builds the items your carry needs."
+  },
+  {
+   "id": "SalvageBin",
+   "key": "SalvageBin",
+   "name_en": "Salvage Bin",
+   "name_ko": "재활용 쓰레기통",
+   "aliases": [
+    "재활용 쓰레기통",
+    "Salvage Bin"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "지금 무작위 완성 아이템 1개를 획득하고 플레이어 대상 전투 8회 후에 조합 아이템 1개를 획득합니다. 챔피언을 판매하면 완성 아이템이 조합 아이템으로 분해됩니다. (전략가의 아이템 및 상징 제외)",
+   "note_ko": "지금 무작위 완성 아이템 1개를 획득하고 플레이어 대상 전투 8회 후에 조합 아…",
+   "note_en": "A completed item now, a component later, and sold units drop their items as components: flexible."
+  },
+  {
+   "id": "SeraphimsStaff",
+   "key": "SeraphimsStaff",
+   "name_en": "Seraphim's Staff",
+   "name_ko": "고위천사의 지팡이",
+   "aliases": [
+    "고위천사의 지팡이",
+    "Seraphim's Staff"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "대천사의 지팡이 1개를 획득합니다. 장착 유닛의 주문력이 110% 이상일 경우 대천사의 지팡이가 마나 재생을 2 추가로 부여합니다.",
+   "note_ko": "대천사의 지팡이 1개를 획득합니다. 장착 유닛의 주문력이 110% 이상일 경우…",
+   "note_en": "An Archangel's Staff that regains mana faster with high Ability Power: strong on AP casters."
+  },
+  {
+   "id": "ShoppingSpree",
+   "key": "HighEndSector",
+   "name_en": "Shopping Spree",
+   "name_ko": "흥청망청",
+   "aliases": [
+    "흥청망청",
+    "Shopping Spree"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "econ",
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "레벨 업하면 레벨+1만큼 상점 새로고침 기회를 얻습니다. 7골드를 획득합니다.",
+   "note_ko": "레벨 업하면 레벨+1만큼 상점 새로고침 기회를 얻습니다. 7골드를 획득합니다.",
+   "note_en": "Free rerolls each time you level up, plus gold: strong for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "SilverDestiny",
+   "key": "SilverDestiny",
+   "name_en": "Silver Destiny",
+   "name_ko": "은빛 운명",
+   "aliases": [
+    "은빛 운명",
+    "Silver Destiny"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 실버 증강 1개를 얻고 2골드를 획득합니다.",
+   "note_ko": "무작위 실버 증강 1개를 얻고 2골드를 획득합니다.",
+   "note_en": "A random silver augment and gold: flexible value for any board."
+  },
+  {
+   "id": "SilverDestinyPlus",
+   "key": "SilverDestinyPlus",
+   "name_en": "Silver Destiny+",
+   "name_ko": "은빛 운명+",
+   "aliases": [
+    "은빛 운명+",
+    "Silver Destiny+"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 실버 증강 1개를 얻고 4골드를 획득합니다.",
+   "note_ko": "무작위 실버 증강 1개를 얻고 4골드를 획득합니다.",
+   "note_en": "A random silver augment and more gold: flexible value."
+  },
+  {
+   "id": "SilverDestinyPlusPlus",
+   "key": "SilverDestinyPlusPlus",
+   "name_en": "Silver Destiny++",
+   "name_ko": "은빛 운명++",
+   "aliases": [
+    "은빛 운명++",
+    "Silver Destiny++"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 실버 증강 1개를 얻고 7골드를 획득합니다.",
+   "note_ko": "무작위 실버 증강 1개를 얻고 7골드를 획득합니다.",
+   "note_en": "A random silver augment and lots of gold: strong value."
+  },
+  {
+   "id": "SlamminPlus",
+   "key": "SlamminPlus",
+   "name_en": "Slammin'+",
+   "name_ko": "재빠른 무장+",
+   "aliases": [
+    "재빠른 무장+",
+    "Slammin'+"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "econ",
+    "tempo",
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "즉시 4골드를 획득하고 경험치를 10 얻습니다. 플레이어 대상 전투를 마친 후 대기석에 아이템(소모품 제외)이 없을 때마다 2의 경험치를 획득합니다.",
+   "note_ko": "즉시 4골드를 획득하고 경험치를 10 얻습니다. 플레이어 대상 전투를 마친 후…",
+   "note_en": "Gold and XP now, then XP while your bench holds no items: strong leveling for any line."
+  },
+  {
+   "id": "SliceOfLife",
+   "key": "SliceofLife",
+   "name_en": "Slice of Life",
+   "name_ko": "일상물",
+   "aliases": [
+    "일상물",
+    "Slice of Life"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "스테이지당 두 번 무작위 챔피언 1명을 획득합니다. 스테이지마다 무작위 챔피언의 단계가 증가합니다. 이 효과는 5단계 챔피언 1명을 획득한 후 종료됩니다.",
+   "note_ko": "스테이지당 두 번 무작위 챔피언 1명을 획득합니다. 스테이지마다 무작위 챔피언의…",
+   "note_en": "Random champions twice a stage until you get a 5-cost: steady free units."
+  },
+  {
+   "id": "SlightlyMagicRoll",
+   "key": "SlightlyMagicRoll",
+   "name_en": "Slightly Magic Roll",
+   "name_ko": "약간 신비한 주사위",
+   "aliases": [
+    "약간 신비한 주사위",
+    "Slightly Magic Roll"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "주사위를 굴립니다. 결과에 따라 보상을 획득합니다.",
+   "note_ko": "주사위를 굴립니다. 결과에 따라 보상을 획득합니다.",
+   "note_en": "One die for a reward: decent value for any board."
+  },
+  {
+   "id": "SmallGrabBag",
+   "key": "SmallGrabBag",
+   "name_en": "Small Grab Bag",
+   "name_ko": "작은 꾸러미",
+   "aliases": [
+    "작은 꾸러미",
+    "Small Grab Bag"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 조합 아이템 2개를 획득합니다.",
+   "note_ko": "무작위 조합 아이템 2개를 획득합니다.",
+   "note_en": "Two random components: simple item value for any board."
+  },
+  {
+   "id": "SpiritOfRedemption",
+   "key": "SpiritOfRedemption",
+   "name_en": "Spirit Of Redemption",
+   "name_ko": "구원의 영혼",
+   "aliases": [
+    "구원의 영혼",
+    "Spirit Of Redemption"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "정령의 형상 1개를 획득합니다. 5초마다 정령의 형상이 1칸 내 아군의 체력을 해당 아군 잃은 체력의 8%만큼 회복합니다.",
+   "note_ko": "정령의 형상 1개를 획득합니다. 5초마다 정령의 형상이 1칸 내 아군의 체력을…",
+   "note_en": "A Spirit Visage that heals nearby allies: strong sustain for clumped front lines."
+  },
+  {
+   "id": "StaffSmith1",
+   "key": "Staffsmith",
+   "name_en": "Staffsmith",
+   "name_ko": "지팡이 제작자",
+   "aliases": [
+    "지팡이 제작자",
+    "Staffsmith"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "쓸데없이 큰 지팡이로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+   "note_ko": "쓸데없이 큰 지팡이로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+   "note_en": "A random completed AP item: quick strength for AP carries such as Ahri, Taliyah and Malzahar."
+  },
+  {
+   "id": "Staffsmith",
+   "key": "StaffsmithII",
+   "name_en": "Staffsmith II",
+   "name_ko": "지팡이 제작자 II",
+   "aliases": [
+    "지팡이 제작자 II",
+    "Staffsmith II"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 쓸데없이 큰 지팡이로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후 1개 더 획득합니다.",
+   "note_ko": "즉시 쓸데없이 큰 지팡이로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드…",
+   "note_en": "Two completed AP items over two rounds: strong for AP boards."
+  },
+  {
+   "id": "SwordSmith1",
+   "key": "Swordsmith",
+   "name_en": "Swordsmith",
+   "name_ko": "검 제작자",
+   "aliases": [
+    "검 제작자",
+    "Swordsmith"
+   ],
+   "tier": "A",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "B.F. 대검으로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+   "note_ko": "B.F. 대검으로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+   "note_en": "A random completed AD item: quick strength for AD carries such as Jhin and Xayah."
+  },
+  {
+   "id": "Swordsmith",
+   "key": "SwordsmithII",
+   "name_en": "Swordsmith II",
+   "name_ko": "검 제작자 II",
+   "aliases": [
+    "검 제작자 II",
+    "Swordsmith II"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 B.F. 대검으로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후 1개 더 획득합니다.",
+   "note_ko": "즉시 B.F. 대검으로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후…",
+   "note_en": "Two completed AD items over two rounds: strong for AD boards."
+  },
+  {
+   "id": "TheGoldenDragon",
+   "key": "TheGoldenDragon",
+   "name_en": "The Golden Dragon",
+   "name_ko": "황금 드래곤",
+   "aliases": [
+    "황금 드래곤",
+    "The Golden Dragon"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "거물의 갑옷 1개를 획득합니다. 거물의 갑옷을 장착한 챔피언이 +1개의 팀 슬롯을 차지하지만 체력을 600, 내구력을 15% 얻습니다.",
+   "note_ko": "거물의 갑옷 1개를 획득합니다. 거물의 갑옷을 장착한 챔피언이 +1개의 팀 슬롯…",
+   "note_en": "A Mogul's Mail that takes an extra slot but gives lots of Health and Durability: a strong tank item."
+  },
+  {
+   "id": "TimeSkip",
+   "key": "TimeSkip",
+   "name_en": "Time Skip",
+   "name_ko": "시간 건너뛰기",
+   "aliases": [
+    "시간 건너뛰기",
+    "Time Skip"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "tempo"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "다음 3라운드 동안 상점이 비활성화됩니다. 이후 경험치를 32 얻습니다.",
+   "note_ko": "다음 3라운드 동안 상점이 비활성화됩니다. 이후 경험치를 32 얻습니다.",
+   "note_en": "Your shop is off for three rounds, then lots of XP: strong for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "UpwardMobility",
+   "key": "UpwardMobility",
+   "name_en": "Upward Mobility",
+   "name_ko": "출세가도",
+   "aliases": [
+    "출세가도",
+    "Upward Mobility"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "tempo",
+   "fit": [
+    "fast8",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "tempo",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "경험치 구매 비용이 1 감소합니다. 레벨 업할 때마다 체력을 2, 상점 새로고침을 2회 얻습니다.",
+   "note_ko": "경험치 구매 비용 -1, 레벨업마다 새로고침 2회와 체력 2. Fast 8·9용.",
+   "note_en": "Cheaper XP and rerolls on each level: strong for Fast 8 and Fast 9 lines."
+  },
+  {
+   "id": "WorththeWait",
+   "key": "WorththeWait",
+   "name_en": "Worth the Wait",
+   "name_ko": "기다림의 미학",
+   "aliases": [
+    "기다림의 미학",
+    "Worth the Wait"
+   ],
+   "tier": "A",
+   "rarity": "gold",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A"
+   },
+   "effect_ko": "무작위 1단계 챔피언 1명을 획득합니다. 게임이 끝날 때까지 해당 유닛의 복사본을 각 라운드 시작 시 획득합니다.",
+   "note_ko": "무작위 1단계 챔피언 1명을 획득합니다. 게임이 끝날 때까지 해당 유닛의 복사본…",
+   "note_en": "A 1-cost and a copy every round: an easy 3-star for 1-cost rerolls."
+  },
+  {
+   "id": "WorththeWaitII",
+   "key": "WorththeWaitII",
+   "name_en": "Worth the Wait II",
+   "name_ko": "기다림의 미학 II",
+   "aliases": [
+    "기다림의 미학 II",
+    "Worth the Wait II"
+   ],
+   "tier": "A",
+   "rarity": "prismatic",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "A",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 2단계 챔피언 복사본 2명을 획득합니다. 게임이 끝날 때까지 해당 유닛의 복사본을 각 라운드 시작 시 획득합니다.",
+   "note_ko": "무작위 2단계 챔피언 복사본 2명을 획득합니다. 게임이 끝날 때까지 해당 유닛의…",
+   "note_en": "Two copies of a 2-cost and a copy every round: an easy 3-star for 2-cost rerolls."
+  },
+  {
+   "id": "AllThatShimmers",
+   "key": "AllThatShimmers",
+   "name_en": "All That Shimmers",
+   "name_ko": "반짝이는 것들",
+   "aliases": [
+    "반짝이는 것들",
+    "All That Shimmers"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "econ",
+    "tempo",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "골드를 생성하는 유물 아이템 중 1개를 선택합니다. 자석 제거기 1개를 획득합니다.",
+   "note_ko": "골드 생성 유물 택1 + 자석 제거기. SeeMeta S · PivotTFT B.",
+   "note_en": "A gold-making Artifact and a remover to move it later: steady econ for Fast 9 lines such as Xayah and Aphelios."
+  },
+  {
+   "id": "BlindBoxII",
+   "key": "BlindBoxII",
+   "name_en": "Blind Box II",
+   "name_ko": "무작위 상자 II",
+   "aliases": [
+    "무작위 상자 II",
+    "Blind Box II"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 프리즘 증강을 얻고 8골드를 잃습니다.",
+   "note_ko": "무작위 프리즘 증강 1개, 8골드 손실. SeeMeta S · PivotTFT B.",
+   "note_en": "A random prismatic augment for 8 gold: a gamble that pays off on boards with spare gold."
+  },
+  {
+   "id": "BuriedTreasuresIII",
+   "key": "BuriedTreasures3",
+   "name_en": "Buried Treasures III",
+   "name_ko": "파묻힌 보물 III",
+   "aliases": [
+    "파묻힌 보물 III",
+    "Buried Treasures III"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 및 다음 6번의 라운드 시작 시 무작위 조합 아이템 1개를 획득합니다.",
+   "note_ko": "즉시 + 6라운드 동안 조합 아이템. TFT Build S.",
+   "note_en": "A component now and for six more rounds: lots of items for any board, though slow."
+  },
+  {
+   "id": "CalculatedLoss",
+   "key": "CalculatedLoss",
+   "name_en": "Calculated Loss",
+   "name_ko": "계산된 패배",
+   "aliases": [
+    "계산된 패배",
+    "Calculated Loss"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "reroll",
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "전투에서 패배한 후 2골드와 무료 상점 새로고침 1회를 획득합니다.",
+   "note_ko": "패배 후 2골드 + 무료 새로고침 1회. 연패 경제에 좋음.",
+   "note_en": "Gold and a reroll after each loss: good for losing streaks; reroll lines such as Briar and Jax like the rerolls."
+  },
+  {
+   "id": "ChampionAirdrop",
+   "key": "ChampionAirdrop",
+   "name_en": "Champion Airdrop",
+   "name_ko": "챔피언 공중 보급",
+   "aliases": [
+    "챔피언 공중 보급",
+    "Champion Airdrop"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 2단계 챔피언 3명을 획득하고 5라운드 후 3명 더 획득합니다. 각 공중 보급 이후 지연 라운드 및 챔피언 수가 1 증가합니다.",
+   "note_ko": "2코스트 3명 + 5라운드 후 3명 더.",
+   "note_en": "Waves of 2-costs that grow over time: good for reroll lines that need many copies."
+  },
+  {
+   "id": "ChoreographerCrown",
+   "key": "ChoreographerCrown",
+   "name_en": "Choreographer Crown",
+   "name_ko": "안무가 왕관",
+   "aliases": [
+    "안무가 왕관",
+    "Choreographer Crown"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "안무가 상징, 적응형 투구, 신드라를 획득합니다.",
+   "note_ko": "안무가 상징 + 적응형 투구 + 신드라.",
+   "note_en": "A Choreographer Emblem, an Adaptive Helm and a Syndra: for Briar, Jax and Ahri boards that run the trait."
+  },
+  {
+   "id": "Cloning",
+   "key": "Cloning",
+   "name_en": "Cloning",
+   "name_ko": "복제 생성",
+   "aliases": [
+    "복제 생성",
+    "Cloning"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "reroll",
+   "fit": [
+    "slowroll",
+    "hyperroll"
+   ],
+   "tags": [
+    "reroll",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "각 플레이어 대상 전투 후 전장의 무작위 아군 챔피언 복사본 1개를 획득합니다.",
+   "note_ko": "전투 후 무작위 아군 복사본 1개.",
+   "note_en": "A copy of a random board champion after each fight: helps 2-star your board, best for reroll lines."
+  },
+  {
+   "id": "Swiftstriker19DeathByAThousandCuts",
+   "key": "DeathbyaThousandCuts",
+   "name_en": "Death by a Thousand Cuts",
+   "name_ko": "난도질",
+   "aliases": [
+    "난도질",
+    "Death by a Thousand Cuts"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "econ",
+    "items"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "신속타격대 기본 공격 250회 및 1000회 이후 완성 아이템 모루 1개와 7골드를 획득합니다. 직스와 유나라를 획득합니다.",
+   "note_ko": "신속타격대 기본 공격 250회 및 1000회 이후 완성 아이템 모루 1개와 7골…",
+   "note_en": "Loot after many Swiftstriker attacks, plus a Ziggs and a Yunara: for Swiftstriker Zeri."
+  },
+  {
+   "id": "Flexible",
+   "key": "Flexible",
+   "name_en": "Flexible",
+   "name_ko": "유연함",
+   "aliases": [
+    "유연함",
+    "Flexible"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 1개를 획득합니다. 매 스테이지 시작 시 무작위 상징 1개를 획득합니다. 아군이 장착한 상징 하나당 18의 체력을 얻습니다.",
+   "note_ko": "매 스테이지 시작 시 무작위 상징 1개.",
+   "note_en": "An emblem now and one every stage, plus Health per emblem held: slow but adds trait steps over the game."
+  },
+  {
+   "id": "IllBeatsCrown",
+   "key": "IllbeatsCrown",
+   "name_en": "Illbeats Crown",
+   "name_ko": "일류 비트 왕관",
+   "aliases": [
+    "일류 비트 왕관",
+    "Illbeats Crown"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "일류 비트 상징, B.F. 대검, 드레이븐을 획득합니다.",
+   "note_ko": "일류 비트 상징, B.F. 대검, 드레이븐을 획득합니다.",
+   "note_en": "An Illbeats Emblem, a Shojin and a Draven: good when you play Illbeats."
+  },
+  {
+   "id": "JeweledLotusI",
+   "key": "JeweledLotus",
+   "name_en": "Jeweled Lotus",
+   "name_ko": "보석 연꽃",
+   "aliases": [
+    "보석 연꽃",
+    "Jeweled Lotus"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "아군이 치명타 확률 15%, 정밀을 얻습니다.",
+   "note_ko": "아군이 치명타 확률 15%, 정밀을 얻습니다.",
+   "note_en": "Crit chance for the team: good for AP carries with Jeweled Gauntlet such as Ahri and Akali."
+  },
+  {
+   "id": "JeweledLotusII",
+   "key": "GreaterJeweledLotus",
+   "name_en": "Jeweled Lotus II",
+   "name_ko": "보석 연꽃 II",
+   "aliases": [
+    "보석 연꽃 II",
+    "Jeweled Lotus II"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "아군이 치명타 확률 25%, 치명타 피해량 10%, 정밀을 얻습니다.",
+   "note_ko": "아군 치명타 확률 25%·치명타 피해 10% + 정밀.",
+   "note_en": "More crit for the team: strong for crit carries on both AD and AP boards."
+  },
+  {
+   "id": "MoneyMonsoon",
+   "key": "MoneyMonsoon",
+   "name_en": "Money Monsoon",
+   "name_ko": "돈 폭풍",
+   "aliases": [
+    "돈 폭풍",
+    "Money Monsoon"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "즉시 및 게임이 끝날 때까지 라운드마다 7골드를 획득합니다.",
+   "note_ko": "즉시 + 라운드마다 7골드.",
+   "note_en": "Gold every round for the rest of the game: strong econ, but slow to pay off."
+  },
+  {
+   "id": "OneBuffTwoBuff",
+   "key": "OneBuffTwoBuff",
+   "name_en": "One Buff Two Buff",
+   "name_ko": "붉고 푸른 효과",
+   "aliases": [
+    "붉고 푸른 효과",
+    "One Buff Two Buff"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "붉은 덩굴정령, 푸른 파수꾼, 챔피언 복제기를 1개씩 획득합니다.",
+   "note_ko": "붉은 덩굴정령 + 푸른 파수꾼 + 챔피언 복제기.",
+   "note_en": "A Red Buff, a Blue Buff and a Champion Duplicator: good for mana carries like Ahri and Taliyah."
+  },
+  {
+   "id": "TrueDamage19PainIntoPassion",
+   "key": "PainintoPassion",
+   "name_en": "Pain into Passion",
+   "name_ko": "고통을 열정으로",
+   "aliases": [
+    "고통을 열정으로",
+    "Pain into Passion"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "A면에서는 True Damage 챔피언이 수집한 반짝이 30개마다 공격 속도를 1%, 체력을 10 얻습니다. B면에서는 전투 패배 후 3골드를 획득합니다.",
+   "note_ko": "A면에서는 True Damage 챔피언이 수집한 반짝이 30개마다 공격 속도를…",
+   "note_en": "True Damage bonuses from Bling or gold after losses, plus three units: only for True Damage boards."
+  },
+  {
+   "id": "PandorasItemsI",
+   "key": "PandorasItems",
+   "name_en": "Pandora's Items",
+   "name_ko": "판도라의 아이템",
+   "aliases": [
+    "판도라의 아이템",
+    "Pandora's Items"
+   ],
+   "tier": "B",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1",
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B"
+   },
+   "effect_ko": "라운드 시작: 대기석의 아이템이 무작위로 변합니다.",
+   "note_ko": "라운드 시작: 대기석의 아이템이 무작위로 변합니다.",
+   "note_en": "Bench items are randomized each round, plus a component: fine when your items are flexible."
+  },
+  {
+   "id": "PromisedProtection",
+   "key": "PromisedProtection",
+   "name_en": "Promised Protection",
+   "name_ko": "약속된 보호",
+   "aliases": [
+    "약속된 보호",
+    "Promised Protection"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "수호자의 맹세를 1개 획득합니다. 수호자의 맹세를 장착한 유닛이 모든 요소로부터 얻는 마나가 15% 증가하고 최대 체력을 175 얻습니다.",
+   "note_ko": "수호자의 맹세 획득. 마나 회복 + 체력 보호템.",
+   "note_en": "A Protector's Vow with extra mana and Health: good on a tank that casts often."
+  },
+  {
+   "id": "PyramidScheme",
+   "key": "PyramidScheme",
+   "name_en": "Pyramid Scheme",
+   "name_ko": "피라미드 사기",
+   "aliases": [
+    "피라미드 사기",
+    "Pyramid Scheme"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "피라미드 사기 상태가 아닌 상대와 전투를 치른 후, 상대로부터 1골드를 훔치고 이 증강의 약화된 버전을 부여합니다.",
+   "note_ko": "적에게서 1골드씩 훔치는 프리즘 증강.",
+   "note_en": "Steal gold from players outside the scheme and earn more as it spreads: good econ in long games."
+  },
+  {
+   "id": "RadiantRascal",
+   "key": "RollTheDice",
+   "name_en": "Radiant Rascal",
+   "name_ko": "찬란한 장난꾸러기",
+   "aliases": [
+    "찬란한 장난꾸러기",
+    "Radiant Rascal"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "찬란한 도적의 장갑 1개를 획득합니다. 이 아이템은 라운드마다 2개의 무작위 찬란한 아이템을 장착시킵니다.",
+   "note_ko": "찬란한 도적의 장갑 1개. 라운드마다 찬란한 템 2개.",
+   "note_en": "A Radiant Thief's Gloves with two Radiant items every round: strong tempo on one unit."
+  },
+  {
+   "id": "RadiantRelic",
+   "key": "RadiantRelics",
+   "name_en": "Radiant Relics",
+   "name_ko": "찬란한 유물",
+   "aliases": [
+    "찬란한 유물",
+    "Radiant Relics"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items"
+   ],
+   "stages": [
+    "2-1",
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "찬란한 아이템 5가지 중 1개 선택. 자석 제거기 1개를 획득합니다.",
+   "note_ko": "찬란한 아이템 5가지 중 1개 선택. 자석 제거기 1개를 획득합니다.",
+   "note_en": "Choose a Radiant item and get a remover: a powerful item for your main carry."
+  },
+  {
+   "id": "RenegadeCrown",
+   "key": "RenegadeCrown",
+   "name_en": "Renegade Crown",
+   "name_ko": "무법자 왕관",
+   "aliases": [
+    "무법자 왕관",
+    "Renegade Crown"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "무법자 상징, 정의의 손길, 키아나 2명을 획득합니다.",
+   "note_ko": "무법자 상징 + 정의의 손길 + 키아나 2명. 무법자 덱용.",
+   "note_en": "A Renegade Emblem, a Hand of Justice and a Qiyana: good when you play Renegade."
+  },
+  {
+   "id": "SoloPlate",
+   "key": "SoloPlate",
+   "name_en": "Solo Plate",
+   "name_ko": "고독한 방패",
+   "aliases": [
+    "고독한 방패",
+    "Solo Plate"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "가고일 돌갑옷 1개를 획득합니다. 가고일 돌갑옷을 장착한 아군이 가로 열에 혼자 있는 상태로 전투를 시작할 경우 최대 체력을 17% 얻습니다.",
+   "note_ko": "가고일 돌갑옷 1개. 가로 열에 혼자 선 유닛 체력 +17%.",
+   "note_en": "A Stoneplate with extra Health when its holder stands alone in its row: good on a solo tank."
+  },
+  {
+   "id": "StarOfTheShow",
+   "key": "StaroftheShow",
+   "name_en": "Star of the Show",
+   "name_ko": "쇼의 주인공",
+   "aliases": [
+    "쇼의 주인공",
+    "Star of the Show"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "utility",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "1단계 2성 비탱커 챔피언 및 해당 챔피언의 특성 중 하나의 상징을 획득합니다. 스테이지 3-1에서 동일한 챔피언을 6명 더 획득합니다.",
+   "note_ko": "2성 1코스트 비탱커 + 특성 상징, 3-1에 복사본 6개.",
+   "note_en": "A 2-star 1-cost, an emblem for its trait and six more copies on 3-1: a ready 3-star for a 1-cost carry."
+  },
+  {
+   "id": "SwiftstrikerCrown",
+   "key": "SwiftstrikerCrown",
+   "name_en": "Swiftstriker Crown",
+   "name_ko": "신속타격대 왕관",
+   "aliases": [
+    "신속타격대 왕관",
+    "Swiftstriker Crown"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "신속타격대 상징, 라바돈의 죽음모자, 바드, 잭스를 획득합니다.",
+   "note_ko": "신속타격대 상징 + 라바돈 + 바드 + 잭스.",
+   "note_en": "A Swiftstriker Emblem, a Deathcap and a Bard: good for Swiftstriker Zeri."
+  },
+  {
+   "id": "TheDrop",
+   "key": "TheDrop",
+   "name_en": "The Drop",
+   "name_ko": "절정",
+   "aliases": [
+    "절정",
+    "The Drop"
+   ],
+   "tier": "B",
+   "rarity": "silver",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "전투 시작 12초 후, 아군이 최대 체력의 12%를 회복하고 적은 최대 체력의 8%만큼 고정 피해를 입습니다.",
+   "note_ko": "12초 후 팀 회복 + 적 최대 체력 8% 고정 피해. 후반 전투용.",
+   "note_en": "A heal for your team and true damage to enemies after 12 seconds: good in long fights."
+  },
+  {
+   "id": "TradeSector",
+   "key": "TradeSector",
+   "name_en": "Trade Sector",
+   "name_ko": "교환의 장",
+   "aliases": [
+    "교환의 장",
+    "Trade Sector"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "reroll",
+    "econ"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B"
+   },
+   "effect_ko": "라운드마다 상점 새로고침을 획득합니다. 2골드를 획득합니다.",
+   "note_ko": "라운드마다 새로고침 1회 + 2골드. 꾸준한 이코노미.",
+   "note_en": "A free reroll every round and gold: steady value for reroll lines."
+  },
+  {
+   "id": "TraitLadder",
+   "key": "TraitLadder",
+   "name_en": "Trait Ladder",
+   "name_ko": "특성 사다리",
+   "aliases": [
+    "특성 사다리",
+    "Trait Ladder"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 상징 1개를 획득합니다. 플레이어 대상 전투에서 고유 특성이 아닌 특성 2개를 배치하면 보상을 획득합니다. 이후 요구 특성 개수 및 보상이 증가합니다.",
+   "note_ko": "무작위 상징 + 고유 특성 2개 배치 시 반복 보상.",
+   "note_en": "An emblem and rewards for fielding more traits: good for wide boards."
+  },
+  {
+   "id": "TrueDamageCrown",
+   "key": "TrueDamageCrown",
+   "name_en": "True Damage Crown",
+   "name_ko": "True Damage 왕관",
+   "aliases": [
+    "True Damage 왕관",
+    "True Damage Crown"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait",
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "True Damage 상징, 무한의 대검, 세나를 획득합니다.",
+   "note_ko": "True Damage 상징 + 무한의 대검 + 세나.",
+   "note_en": "A True Damage Emblem, an Infinity Edge and a Senna: good items even off the trait."
+  },
+  {
+   "id": "TwinGuardians",
+   "key": "TwinGuardians",
+   "name_en": "Twin Guardians",
+   "name_ko": "쌍둥이 수호자",
+   "aliases": [
+    "쌍둥이 수호자",
+    "Twin Guardians"
+   ],
+   "tier": "B",
+   "rarity": "silver",
+   "category": "combat",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "combat"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "전방에 아군이 정확히 2명 있다면 해당 아군이 체력을 100, 방어력을 35, 마법 저항력을 35 얻습니다.",
+   "note_ko": "전방 2명에게 체력 100·방마저 35. 탱커 2명 배치 시 강력.",
+   "note_en": "Health and resists for exactly two front row units: good for boards with two tanks."
+  },
+  {
+   "id": "URF",
+   "key": "URF",
+   "name_en": "U.R.F",
+   "name_ko": "U.R.F",
+   "aliases": [
+    "U.R.F"
+   ],
+   "tier": "B",
+   "rarity": "gold",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "뒤집개 1개를 획득합니다. 뒤집개 및 프라이팬이 공격 속도를 20%, 마나 재생을 3 얻습니다.",
+   "note_ko": "뒤집개 1개를 획득합니다. 뒤집개 및 프라이팬이 공격 속도를 20%, 마나 재생…",
+   "note_en": "A Spatula and attack speed and mana for Spatula and Pan items: good when you can use the Spatula."
+  },
+  {
+   "id": "UrfsGrabBag",
+   "key": "UrfsGrabBagII",
+   "name_en": "Urf's Grab Bag",
+   "name_ko": "우르프의 꾸러미",
+   "aliases": [
+    "우르프의 꾸러미",
+    "Urf's Grab Bag"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "trait",
+    "items"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "뒤집개 1개, 무작위 조합 아이템 3개, 5골드를 획득합니다.",
+   "note_ko": "뒤집개 1개 + 조합 아이템 3개 + 5골드.",
+   "note_en": "A Spatula, components and gold: good when you can use an emblem."
+  },
+  {
+   "id": "WeStickTogether",
+   "key": "WeStickTogether",
+   "name_en": "We Stick Together",
+   "name_ko": "하나로 뭉치는 거지",
+   "aliases": [
+    "하나로 뭉치는 거지",
+    "We Stick Together"
+   ],
+   "tier": "B",
+   "rarity": "prismatic",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait",
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "tftbuild": "S"
+   },
+   "effect_ko": "무작위 특성 상징 1개와 완성 아이템 모루 1개를 획득합니다. 해당 특성을 가진 아군은 공격 속도를 25% 얻습니다.",
+   "note_ko": "상징 1개 + 완성 아이템 모루, 해당 특성 아군 공속 +25%.",
+   "note_en": "A random trait emblem, an item anvil and attack speed for that trait: strong if the trait fits."
+  },
+  {
+   "id": "WorldTour",
+   "key": "WorldTour",
+   "name_en": "World Tour",
+   "name_ko": "월드 투어",
+   "aliases": [
+    "월드 투어",
+    "World Tour"
+   ],
+   "tier": "B",
+   "rarity": "silver",
+   "category": "items",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "items",
+    "combat"
+   ],
+   "stages": [
+    "2-1"
+   ],
+   "tier_sources": {
+    "pivottft": "B",
+    "seemeta": "S"
+   },
+   "effect_ko": "플레이어 대상 전투 7회마다 완성 아이템 모루를 획득합니다.",
+   "note_ko": "7전투마다 완성 아이템 모루. SeeMeta S.",
+   "note_en": "A completed item anvil every seven fights: steady items, slow to start."
+  },
+  {
+   "id": "ElectrochargeII",
+   "key": "Electrocharge2",
+   "name_en": "Electrocharge II",
+   "name_ko": "전기 충전 II",
+   "aliases": [
+    "전기 충전 II",
+    "Electrocharge II"
+   ],
+   "tier": "C",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "C",
+    "tftbuild": "S"
+   },
+   "effect_ko": "아군이 4번 공격당할 때마다 주변 적에게 55~110(현재 스테이지 비례)의 마법 피해를 입힙니다. (재사용 대기시간 1초)",
+   "note_ko": "4번 공격당할 때마다 주변 적에게 마법 피해(55~110).",
+   "note_en": "More magic damage from being hit: still small next to most gold picks."
+  },
+  {
+   "id": "Pinata",
+   "key": "Pinata",
+   "name_en": "Piñata",
+   "name_ko": "피냐타",
+   "aliases": [
+    "피냐타",
+    "Piñata"
+   ],
+   "tier": "C",
+   "rarity": "gold",
+   "category": "econ",
+   "fit": [
+    "fast8",
+    "slowroll"
+   ],
+   "tags": [
+    "econ",
+    "combat"
+   ],
+   "stages": [
+    "2-1",
+    "3-2"
+   ],
+   "tier_sources": {
+    "pivottft": "C",
+    "tftbuild": "S"
+   },
+   "effect_ko": "거인의 허리띠 3개를 장착한 훈련 봇을 획득합니다. 아군 훈련 봇이 700의 피해를 입을 때마다 1골드를 떨어뜨립니다.",
+   "note_ko": "거인의 허리띠 3개를 장착한 훈련 봇을 획득합니다. 아군 훈련 봇이 700의 피…",
+   "note_en": "A Training Dummy with three Belts that drops gold as it takes damage: small econ and a tanky body."
+  },
+  {
+   "id": "RenegadeCirclet",
+   "key": "RenegadeCirclet",
+   "name_en": "Renegade Circlet",
+   "name_ko": "무법자 머리띠",
+   "aliases": [
+    "무법자 머리띠",
+    "Renegade Circlet"
+   ],
+   "tier": "C",
+   "rarity": "prismatic",
+   "category": "trait",
+   "fit": [
+    "any"
+   ],
+   "tags": [
+    "trait_specific",
+    "trait"
+   ],
+   "stages": [
+    "3-2",
+    "4-2"
+   ],
+   "tier_sources": {
+    "pivottft": "C",
+    "seemeta": "S"
+   },
+   "effect_ko": "무법자 상징, 연습용 장갑, 2성 키아나를 획득합니다.",
+   "note_ko": "무법자 상징 + 연습용 장갑 + 2성 키아나. 무법자 덱용.",
+   "note_en": "A Renegade Emblem, Sparring Gloves and a 2-star Qiyana: only when you play Renegade."
+  }
+ ]
+}

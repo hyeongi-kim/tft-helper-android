@@ -1,0 +1,54 @@
+name: Build Debug APK
+
+# main/master 등 어느 브랜치든 push 하거나, Actions 탭에서 Run workflow(workflow_dispatch)로 실행
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34 packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      # v2 로직 JVM 단위 테스트 (MetaUpdater 파싱 / AugmentAdvisor / TempoAdvisor / ContestTracker / CounterAdvisor / OcrTextParser)
+      # ※ 라이브 lolchess HTML 스냅샷 테스트 1건은 스냅샷이 없으면 자동 skip 된다.
+      - name: Run v2 logic unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      # v2: ML Kit Korean OCR 로 debug APK 가 약 24MB (v1 0.95MB). ARM ABI(arm64-v8a, armeabi-v7a)만 포함.
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tft-helper-v2-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

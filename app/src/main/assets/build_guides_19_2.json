@@ -1,0 +1,2406 @@
+{
+ "schema_version": 1,
+ "set": 19,
+ "patch": "19.2b",
+ "updated_at": "2026-12-22",
+ "note_ko": "롤체지지 /meta 가이드 덱(getGuideDecks)에는 slots(champion·star·items)·augments 필드만 있고 스테이지별 빌드업·대체 기물·배치 좌표는 없습니다. 그래서 빌드업/배치 팁은 큐레이션(참고)이며, 🔒 해금 정보는 lolchess championRefs[].unlock(실제 요구 조건)에서 가져왔습니다.",
+ "guide_deck_fields": [
+  "data.slots[].champion",
+  "data.slots[].star",
+  "data.slots[].items",
+  "data.augments",
+  "data.set"
+ ],
+ "missing_fields": [
+  "stage_buildup",
+  "substitutes",
+  "positioning",
+  "board_hex"
+ ],
+ "unlock_source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)",
+ "unlocks": [
+  {
+   "key": "Akali",
+   "name_ko": "아칼리",
+   "cost": 5,
+   "traits": [
+    "Freestyle",
+    "TrueDamage"
+   ],
+   "level_req": 0,
+   "requirement_ko": "K/DA 아칼리가 해금되지 않은 상태에서 True Damage 블링 320개 획득",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "AkaliAP",
+   "name_ko": "아칼리",
+   "cost": 5,
+   "traits": [
+    "KDA"
+   ],
+   "level_req": 0,
+   "requirement_ko": "True Damage 아칼리가 해금되지 않은 상태에서 서로 다른 K/DA 별 레벨 총합 12",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Alistar",
+   "name_ko": "알리스타",
+   "cost": 4,
+   "traits": [
+    "Country"
+   ],
+   "level_req": 7,
+   "requirement_ko": "마법사 또는 원거리 딜러에게 쇠사슬 조끼 1개 장착 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Alune",
+   "name_ko": "알룬",
+   "cost": 4,
+   "traits": [
+    "Heartsteel",
+    "Manager",
+    "Prodigy"
+   ],
+   "level_req": 7,
+   "requirement_ko": "서로 다른 HEARTSTEEL 또는 신동 챔피언 4명 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Aphelios",
+   "name_ko": "아펠리오스",
+   "cost": 5,
+   "traits": [
+    "Heartsteel"
+   ],
+   "level_req": 0,
+   "requirement_ko": "2성 알룬 또는 요네",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Ashe",
+   "name_ko": "애쉬",
+   "cost": 2,
+   "traits": [
+    "BeachPop",
+    "Swiftstriker"
+   ],
+   "level_req": 0,
+   "requirement_ko": "아이템 2개를 장착한 비치 팝 챔피언",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "BaronNashor",
+   "name_ko": "내셔 남작",
+   "cost": 7,
+   "traits": [
+    "OneMonsterBand"
+   ],
+   "level_req": 0,
+   "requirement_ko": "내셔 남작의 앙상블 멤버 5명 모두 모으기, 가장 강한 아군 말자하로 60000의 피해 입히기",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Evelynn",
+   "name_ko": "이블린",
+   "cost": 3,
+   "traits": [
+    "KDA",
+    "Renegade"
+   ],
+   "level_req": 0,
+   "requirement_ko": "서로 다른 K/DA 또는 무법자 챔피언 3명",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Gwen",
+   "name_ko": "그웬",
+   "cost": 5,
+   "traits": [
+    "IonicSpark",
+    "MelodicHeart"
+   ],
+   "level_req": 0,
+   "requirement_ko": "Ionic Spark 팬들이 250회 응원합니다.",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Janna",
+   "name_ko": "잔나",
+   "cost": 5,
+   "traits": [
+    "GuFeng",
+    "Prodigy",
+    "Windblessed"
+   ],
+   "level_req": 0,
+   "requirement_ko": "자야를 배치한 상태로 이자 25골드 획득",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Jinx",
+   "name_ko": "징크스",
+   "cost": 4,
+   "traits": [
+    "Hitmaker",
+    "IonicSpark"
+   ],
+   "level_req": 7,
+   "requirement_ko": "Ionic Spark 또는 스타 제조기 챔피언에게 장착한 아이템 3개 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Kayle",
+   "name_ko": "케일",
+   "cost": 4,
+   "traits": [
+    "Pentakill",
+    "Swiftstriker"
+   ],
+   "level_req": 7,
+   "requirement_ko": "서로 다른 펜타킬 또는 신속타격대 챔피언 4명 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Kobuko",
+   "name_ko": "코부코",
+   "cost": 1,
+   "traits": [
+    "Frontman",
+    "Hyperpop"
+   ],
+   "level_req": 0,
+   "requirement_ko": "아이템 1개를 장착한 2성 직스",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "LeeSin",
+   "name_ko": "리 신",
+   "cost": 5,
+   "traits": [
+    "GuFeng"
+   ],
+   "level_req": 0,
+   "requirement_ko": "자야를 배치하고 플레이어 피해 40 입히기",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Lulu",
+   "name_ko": "룰루",
+   "cost": 2,
+   "traits": [
+    "Choreographer",
+    "Hyperpop"
+   ],
+   "level_req": 0,
+   "requirement_ko": "특성을 활성화한 상태에서 하이퍼팝 챔피언이 스킬 10회 사용",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Mordekaiser",
+   "name_ko": "모데카이저",
+   "cost": 5,
+   "traits": [
+    "Pentakill"
+   ],
+   "level_req": 0,
+   "requirement_ko": "서로 다른 펜타킬 유닛 별 레벨 총합 9",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Pyke",
+   "name_ko": "파이크",
+   "cost": 5,
+   "traits": [
+    "Renegade",
+    "Rock"
+   ],
+   "level_req": 7,
+   "requirement_ko": "전투 종료 시 85골드 이상 소지 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Rakan",
+   "name_ko": "라칸",
+   "cost": 7,
+   "traits": [
+    "BoyBand",
+    "Choreographer"
+   ],
+   "level_req": 0,
+   "requirement_ko": "8레벨 이상일 때 전투 4회 연속 승리, 8레벨 이상일 때 전투 3회 연속 패배",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Samira",
+   "name_ko": "사미라",
+   "cost": 2,
+   "traits": [
+    "Classical",
+    "Renegade",
+    "Trickshot"
+   ],
+   "level_req": 0,
+   "requirement_ko": "클래식, 무법자 또는 재주꾼 챔피언에게 아이템 2개 장착",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Seraphine",
+   "name_ko": "세라핀",
+   "cost": 2,
+   "traits": [
+    "Indie"
+   ],
+   "level_req": 0,
+   "requirement_ko": "스테이지 2 공동 선택 전에 새로고침 4회",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Smeech",
+   "name_ko": "스미치",
+   "cost": 7,
+   "traits": [
+    "Jazz",
+    "Slayer"
+   ],
+   "level_req": 9,
+   "requirement_ko": "고유 특성이 아닌 특성 9개 이상 활성화 + 요구 사항: 9레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Sona",
+   "name_ko": "소나",
+   "cost": 7,
+   "traits": [
+    "Collab",
+    "Producer"
+   ],
+   "level_req": 10,
+   "requirement_ko": "콜라보 챔피언이 플레이어 대상 전투 중 20회 영감을 받음 + 요구 사항: 10레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Taliyah",
+   "name_ko": "탈리야",
+   "cost": 5,
+   "traits": [
+    "BeachPop",
+    "Encore"
+   ],
+   "level_req": 0,
+   "requirement_ko": "각 단계의 챔피언이 비치 팝 칸에서 시작",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Teemo",
+   "name_ko": "티모",
+   "cost": 5,
+   "traits": [
+    "HypeMan",
+    "Hyperpop"
+   ],
+   "level_req": 0,
+   "requirement_ko": "하이퍼팝 열광 900개 수집",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Thresh",
+   "name_ko": "쓰레쉬",
+   "cost": 4,
+   "traits": [
+    "Classical",
+    "Frontman"
+   ],
+   "level_req": 0,
+   "requirement_ko": "클래식으로 적 275초 동안 매료 상태로 만들기",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Tibbers",
+   "name_ko": "티버",
+   "cost": 3,
+   "traits": [
+    "Bodyguard",
+    "IonicSpark"
+   ],
+   "level_req": 0,
+   "requirement_ko": "아이템 1개를 장착한 2성 애니",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Tristana",
+   "name_ko": "트리스타나",
+   "cost": 2,
+   "traits": [
+    "Hitmaker",
+    "Hyperpop"
+   ],
+   "level_req": 0,
+   "requirement_ko": "하이퍼팝이 활성화된 상태로 5킬 달성",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Vayne",
+   "name_ko": "베인",
+   "cost": 4,
+   "traits": [
+    "Rock",
+    "Trickshot"
+   ],
+   "level_req": 7,
+   "requirement_ko": "서로 다른 락 또는 재주꾼 유닛 별 레벨 총합 5 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Vladimir",
+   "name_ko": "블라디미르",
+   "cost": 5,
+   "traits": [
+    "Arcanist",
+    "Classical"
+   ],
+   "level_req": 8,
+   "requirement_ko": "전장 전방 가로 2열에 챔피언 1명만 배치 + 요구 사항: 8레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Wukong",
+   "name_ko": "오공",
+   "cost": 4,
+   "traits": [
+    "GuFeng"
+   ],
+   "level_req": 0,
+   "requirement_ko": "자야를 배치한 상태로 아군이 25000의 피해 입히기",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Yasuo",
+   "name_ko": "야스오",
+   "cost": 4,
+   "traits": [
+    "Slayer",
+    "TrueDamage"
+   ],
+   "level_req": 7,
+   "requirement_ko": "서로 다른 True Damage 또는 학살자 챔피언 별 레벨 총합 6 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  },
+  {
+   "key": "Zac",
+   "name_ko": "자크",
+   "cost": 4,
+   "traits": [
+    "BeachPop",
+    "Juggernaut"
+   ],
+   "level_req": 7,
+   "requirement_ko": "서로 다른 비치 팝 또는 전쟁기계 챔피언 5명 + 요구 사항: 7레벨",
+   "source": "lolchess.gg/meta championRefs[].unlock (2026-12-22)"
+  }
+ ],
+ "champions": {
+  "Ahri": {
+   "name_ko": "아리",
+   "cost": 4,
+   "traits": [
+    "Choreographer",
+    "KDA"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Akali": {
+   "name_ko": "아칼리",
+   "cost": 5,
+   "traits": [
+    "Freestyle",
+    "TrueDamage"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "AkaliAP": {
+   "name_ko": "아칼리",
+   "cost": 5,
+   "traits": [
+    "KDA"
+   ],
+   "role": "ADReaper",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Alistar": {
+   "name_ko": "알리스타",
+   "cost": 4,
+   "traits": [
+    "Country"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": true
+  },
+  "Alune": {
+   "name_ko": "알룬",
+   "cost": 4,
+   "traits": [
+    "Heartsteel",
+    "Manager",
+    "Prodigy"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Amumu": {
+   "name_ko": "아무무",
+   "cost": 3,
+   "traits": [
+    "Emo"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Annie": {
+   "name_ko": "애니",
+   "cost": 2,
+   "traits": [
+    "Arcanist",
+    "IonicSpark",
+    "Juggernaut"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Aphelios": {
+   "name_ko": "아펠리오스",
+   "cost": 5,
+   "traits": [
+    "Heartsteel"
+   ],
+   "role": "ADCarry",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Ashe": {
+   "name_ko": "애쉬",
+   "cost": 2,
+   "traits": [
+    "BeachPop",
+    "Swiftstriker"
+   ],
+   "role": "ADCarry",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Aurora": {
+   "name_ko": "오로라",
+   "cost": 4,
+   "traits": [
+    "IonicSpark",
+    "Renegade"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Bard": {
+   "name_ko": "바드",
+   "cost": 3,
+   "traits": [
+    "Jazz",
+    "Swiftstriker"
+   ],
+   "role": "APCarry",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "BaronNashor": {
+   "name_ko": "내셔 남작",
+   "cost": 7,
+   "traits": [
+    "OneMonsterBand"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Braum": {
+   "name_ko": "브라움",
+   "cost": 3,
+   "traits": [
+    "Illbeats",
+    "Juggernaut"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Briar": {
+   "name_ko": "브라이어",
+   "cost": 3,
+   "traits": [
+    "IonicSpark",
+    "Slayer"
+   ],
+   "role": "ADReaper",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Camille": {
+   "name_ko": "카밀",
+   "cost": 2,
+   "traits": [
+    "Rock",
+    "Slayer"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Draven": {
+   "name_ko": "드레이븐",
+   "cost": 3,
+   "traits": [
+    "Illbeats",
+    "Trickshot"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "DrMundo": {
+   "name_ko": "문도 박사",
+   "cost": 5,
+   "traits": [
+    "Manager",
+    "RecordMogul"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Ekko": {
+   "name_ko": "에코",
+   "cost": 3,
+   "traits": [
+    "Juggernaut",
+    "Prodigy",
+    "TrueDamage"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Elise": {
+   "name_ko": "엘리스",
+   "cost": 1,
+   "traits": [
+    "Frontman",
+    "IonicSpark"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Evelynn": {
+   "name_ko": "이블린",
+   "cost": 3,
+   "traits": [
+    "KDA",
+    "Renegade"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Ezreal": {
+   "name_ko": "이즈리얼",
+   "cost": 2,
+   "traits": [
+    "Encore",
+    "Heartsteel"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Galio": {
+   "name_ko": "갈리오",
+   "cost": 3,
+   "traits": [
+    "Frontman",
+    "Jazz"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Garen": {
+   "name_ko": "가렌",
+   "cost": 4,
+   "traits": [
+    "Choreographer",
+    "Synthwave"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Gnar": {
+   "name_ko": "나르",
+   "cost": 1,
+   "traits": [
+    "Pentakill",
+    "Trickshot"
+   ],
+   "role": "HSpecialist",
+   "damage_type": "hybrid",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Gragas": {
+   "name_ko": "그라가스",
+   "cost": 2,
+   "traits": [
+    "Juggernaut",
+    "KDA"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Graves": {
+   "name_ko": "그레이브즈",
+   "cost": 4,
+   "traits": [
+    "BeachPop",
+    "Renegade"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Gwen": {
+   "name_ko": "그웬",
+   "cost": 5,
+   "traits": [
+    "IonicSpark",
+    "MelodicHeart"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Illaoi": {
+   "name_ko": "일라오이",
+   "cost": 2,
+   "traits": [
+    "Frontman",
+    "Illbeats"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Janna": {
+   "name_ko": "잔나",
+   "cost": 5,
+   "traits": [
+    "GuFeng",
+    "Prodigy",
+    "Windblessed"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Jax": {
+   "name_ko": "잭스",
+   "cost": 2,
+   "traits": [
+    "Bodyguard",
+    "EDM",
+    "Swiftstriker"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Jhin": {
+   "name_ko": "진",
+   "cost": 4,
+   "traits": [
+    "Classical",
+    "Encore"
+   ],
+   "role": "ADSpecialist",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Jinx": {
+   "name_ko": "징크스",
+   "cost": 4,
+   "traits": [
+    "Hitmaker",
+    "IonicSpark"
+   ],
+   "role": "ADCarry",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "KaiSa": {
+   "name_ko": "카이사",
+   "cost": 3,
+   "traits": [
+    "KDA",
+    "Trickshot"
+   ],
+   "role": "ADCarry",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Karthus": {
+   "name_ko": "카서스",
+   "cost": 2,
+   "traits": [
+    "Arcanist",
+    "Pentakill"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Katarina": {
+   "name_ko": "카타리나",
+   "cost": 1,
+   "traits": [
+    "Classical",
+    "Slayer"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Kayle": {
+   "name_ko": "케일",
+   "cost": 4,
+   "traits": [
+    "Pentakill",
+    "Swiftstriker"
+   ],
+   "role": "APCarry",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Kayn": {
+   "name_ko": "케인",
+   "cost": 1,
+   "traits": [
+    "Heartsteel",
+    "Slayer"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Kennen": {
+   "name_ko": "케넨",
+   "cost": 1,
+   "traits": [
+    "Bodyguard",
+    "TrueDamage"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Kobuko": {
+   "name_ko": "코부코",
+   "cost": 1,
+   "traits": [
+    "Frontman",
+    "Hyperpop"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": true
+  },
+  "KSante": {
+   "name_ko": "크산테",
+   "cost": 3,
+   "traits": [
+    "Bodyguard",
+    "Heartsteel"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": false
+  },
+  "LeeSin": {
+   "name_ko": "리 신",
+   "cost": 5,
+   "traits": [
+    "GuFeng"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Leona": {
+   "name_ko": "레오나",
+   "cost": 4,
+   "traits": [
+    "Bodyguard",
+    "KDA",
+    "Manager"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Lillia": {
+   "name_ko": "릴리아",
+   "cost": 1,
+   "traits": [
+    "Bodyguard",
+    "KDA"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Locke": {
+   "name_ko": "로크",
+   "cost": 4,
+   "traits": [
+    "Rock",
+    "Swiftstriker"
+   ],
+   "role": "APReaper",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Lucian": {
+   "name_ko": "루시안",
+   "cost": 2,
+   "traits": [
+    "Encore",
+    "Hitmaker",
+    "Jazz"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Lulu": {
+   "name_ko": "룰루",
+   "cost": 2,
+   "traits": [
+    "Choreographer",
+    "Hyperpop"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Lux": {
+   "name_ko": "럭스",
+   "cost": 2,
+   "traits": [
+    "IonicSpark",
+    "Prodigy"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Malzahar": {
+   "name_ko": "말자하",
+   "cost": 3,
+   "traits": [
+    "Composer",
+    "Prodigy"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Mel": {
+   "name_ko": "멜",
+   "cost": 4,
+   "traits": [
+    "Arcanist",
+    "RnB"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "MissFortune": {
+   "name_ko": "미스 포츈",
+   "cost": 5,
+   "traits": [
+    "8Bit",
+    "Hitmaker"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Mordekaiser": {
+   "name_ko": "모데카이저",
+   "cost": 5,
+   "traits": [
+    "Pentakill"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Nasus": {
+   "name_ko": "나서스",
+   "cost": 2,
+   "traits": [
+    "Bodyguard",
+    "Classical"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Neeko": {
+   "name_ko": "니코",
+   "cost": 1,
+   "traits": [
+    "Encore",
+    "KDA",
+    "Prodigy"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Nidalee": {
+   "name_ko": "니달리",
+   "cost": 5,
+   "traits": [
+    "Choreographer",
+    "Mariachi"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "NunuWillump": {
+   "name_ko": "누누와 윌럼프",
+   "cost": 5,
+   "traits": [
+    "Disco",
+    "Frontman"
+   ],
+   "role": "APSpecialist",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Olaf": {
+   "name_ko": "올라프",
+   "cost": 1,
+   "traits": [
+    "Juggernaut",
+    "Pentakill",
+    "Rock"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Pyke": {
+   "name_ko": "파이크",
+   "cost": 5,
+   "traits": [
+    "Renegade",
+    "Rock"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Qiyana": {
+   "name_ko": "키아나",
+   "cost": 2,
+   "traits": [
+    "Renegade",
+    "TrueDamage"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Rakan": {
+   "name_ko": "라칸",
+   "cost": 7,
+   "traits": [
+    "BoyBand",
+    "Choreographer"
+   ],
+   "role": "APReaper",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Rell": {
+   "name_ko": "렐",
+   "cost": 5,
+   "traits": [
+    "BeatMaster",
+    "RnB"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "RenataGlasc": {
+   "name_ko": "레나타 글라스크",
+   "cost": 2,
+   "traits": [
+    "Choreographer",
+    "Classical"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Renekton": {
+   "name_ko": "레넥톤",
+   "cost": 2,
+   "traits": [
+    "BeachPop",
+    "Frontman"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Samira": {
+   "name_ko": "사미라",
+   "cost": 2,
+   "traits": [
+    "Classical",
+    "Renegade",
+    "Trickshot"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Senna": {
+   "name_ko": "세나",
+   "cost": 3,
+   "traits": [
+    "Hitmaker",
+    "TrueDamage"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Seraphine": {
+   "name_ko": "세라핀",
+   "cost": 2,
+   "traits": [
+    "Indie"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Sett": {
+   "name_ko": "세트",
+   "cost": 1,
+   "traits": [
+    "Frontman",
+    "Heartsteel"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Shyvana": {
+   "name_ko": "쉬바나",
+   "cost": 4,
+   "traits": [
+    "Frontman",
+    "IonicSpark"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Smeech": {
+   "name_ko": "스미치",
+   "cost": 7,
+   "traits": [
+    "Jazz",
+    "Slayer"
+   ],
+   "role": "ADSpecialist",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Sona": {
+   "name_ko": "소나",
+   "cost": 7,
+   "traits": [
+    "Collab",
+    "Producer"
+   ],
+   "role": "APSpecialist",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Swain": {
+   "name_ko": "스웨인",
+   "cost": 3,
+   "traits": [
+    "Arcanist",
+    "Frontman",
+    "Rock"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Syndra": {
+   "name_ko": "신드라",
+   "cost": 3,
+   "traits": [
+    "BeachPop",
+    "Choreographer"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Taliyah": {
+   "name_ko": "탈리야",
+   "cost": 5,
+   "traits": [
+    "BeachPop",
+    "Encore"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Taric": {
+   "name_ko": "타릭",
+   "cost": 1,
+   "traits": [
+    "BeachPop",
+    "Juggernaut"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Teemo": {
+   "name_ko": "티모",
+   "cost": 5,
+   "traits": [
+    "HypeMan",
+    "Hyperpop"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Thresh": {
+   "name_ko": "쓰레쉬",
+   "cost": 4,
+   "traits": [
+    "Classical",
+    "Frontman"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": true
+  },
+  "Tibbers": {
+   "name_ko": "티버",
+   "cost": 3,
+   "traits": [
+    "Bodyguard",
+    "IonicSpark"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": true
+  },
+  "Tristana": {
+   "name_ko": "트리스타나",
+   "cost": 2,
+   "traits": [
+    "Hitmaker",
+    "Hyperpop"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "TwistedFate": {
+   "name_ko": "트위스티드 페이트",
+   "cost": 5,
+   "traits": [
+    "Tango",
+    "Trickshot"
+   ],
+   "role": "APCarry",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Varus": {
+   "name_ko": "바루스",
+   "cost": 1,
+   "traits": [
+    "Encore",
+    "Rock"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Vayne": {
+   "name_ko": "베인",
+   "cost": 4,
+   "traits": [
+    "Rock",
+    "Trickshot"
+   ],
+   "role": "ADCarry",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Vi": {
+   "name_ko": "바이",
+   "cost": 5,
+   "traits": [
+    "EDM",
+    "Juggernaut"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Viego": {
+   "name_ko": "비에고",
+   "cost": 3,
+   "traits": [
+    "Choreographer",
+    "Pentakill",
+    "Slayer"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Vladimir": {
+   "name_ko": "블라디미르",
+   "cost": 5,
+   "traits": [
+    "Arcanist",
+    "Classical"
+   ],
+   "role": "APFighter",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Wukong": {
+   "name_ko": "오공",
+   "cost": 4,
+   "traits": [
+    "GuFeng"
+   ],
+   "role": "ADTank",
+   "damage_type": "ad",
+   "is_tank": true,
+   "unlock": true
+  },
+  "Xayah": {
+   "name_ko": "자야",
+   "cost": 4,
+   "traits": [
+    "GuFeng",
+    "Hitmaker"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Yasuo": {
+   "name_ko": "야스오",
+   "cost": 4,
+   "traits": [
+    "Slayer",
+    "TrueDamage"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": true
+  },
+  "Yone": {
+   "name_ko": "요네",
+   "cost": 4,
+   "traits": [
+    "Heartsteel",
+    "Slayer"
+   ],
+   "role": "ADFighter",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Yorick": {
+   "name_ko": "요릭",
+   "cost": 4,
+   "traits": [
+    "Juggernaut",
+    "Pentakill"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": false
+  },
+  "Yunara": {
+   "name_ko": "유나라",
+   "cost": 1,
+   "traits": [
+    "IonicSpark",
+    "Swiftstriker"
+   ],
+   "role": "ADCarry",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Yuumi": {
+   "name_ko": "유미",
+   "cost": 4,
+   "traits": [
+    "Encore",
+    "Illbeats"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Zac": {
+   "name_ko": "자크",
+   "cost": 4,
+   "traits": [
+    "BeachPop",
+    "Juggernaut"
+   ],
+   "role": "APTank",
+   "damage_type": "ap",
+   "is_tank": true,
+   "unlock": true
+  },
+  "Zeri": {
+   "name_ko": "제리",
+   "cost": 5,
+   "traits": [
+    "Goth",
+    "Swiftstriker"
+   ],
+   "role": "ADCaster",
+   "damage_type": "ad",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Ziggs": {
+   "name_ko": "직스",
+   "cost": 1,
+   "traits": [
+    "Arcanist",
+    "Hyperpop",
+    "Swiftstriker"
+   ],
+   "role": "APCarry",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  },
+  "Zoe": {
+   "name_ko": "조이",
+   "cost": 1,
+   "traits": [
+    "Arcanist",
+    "BeachPop"
+   ],
+   "role": "APCaster",
+   "damage_type": "ap",
+   "is_tank": false,
+   "unlock": false
+  }
+ },
+ "traits": {
+  "8Bit": {
+   "name_ko": "8비트",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Arcanist": {
+   "name_ko": "비전 마법사",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 6
+    }
+   ]
+  },
+  "BeachPop": {
+   "name_ko": "비치 팝",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 5
+    },
+    {
+     "style": "gold",
+     "min": 7
+    }
+   ]
+  },
+  "BeatMaster": {
+   "name_ko": "비트의 대가",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Bodyguard": {
+   "name_ko": "경호대",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 6
+    }
+   ]
+  },
+  "BoyBand": {
+   "name_ko": "보이 밴드",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Choreographer": {
+   "name_ko": "안무가",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 5
+    }
+   ]
+  },
+  "Classical": {
+   "name_ko": "클래식",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 6
+    }
+   ]
+  },
+  "Collab": {
+   "name_ko": "콜라보",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 5
+    }
+   ]
+  },
+  "Composer": {
+   "name_ko": "작곡가",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Country": {
+   "name_ko": "컨트리",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Disco": {
+   "name_ko": "디스코",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "EDM": {
+   "name_ko": "EDM",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 2
+    }
+   ]
+  },
+  "Emo": {
+   "name_ko": "이모코어",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Encore": {
+   "name_ko": "앙코르",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "Freestyle": {
+   "name_ko": "프리스타일",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Frontman": {
+   "name_ko": "프론트맨",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 6
+    }
+   ]
+  },
+  "Goth": {
+   "name_ko": "고스족",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "GuFeng": {
+   "name_ko": "고풍",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "Heartsteel": {
+   "name_ko": "HEARTSTEEL",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 1
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 5
+    },
+    {
+     "style": "gold",
+     "min": 7
+    },
+    {
+     "style": "chromatic",
+     "min": 7
+    }
+   ]
+  },
+  "Hitmaker": {
+   "name_ko": "스타 제조기",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "HypeMan": {
+   "name_ko": "바람잡이",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Hyperpop": {
+   "name_ko": "하이퍼팝",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 5
+    }
+   ]
+  },
+  "Illbeats": {
+   "name_ko": "일류 비트",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "Indie": {
+   "name_ko": "인디",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "IonicSpark": {
+   "name_ko": "Ionic Spark",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 5
+    },
+    {
+     "style": "gold",
+     "min": 7
+    },
+    {
+     "style": "chromatic",
+     "min": 10
+    }
+   ]
+  },
+  "Jazz": {
+   "name_ko": "재즈",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "Juggernaut": {
+   "name_ko": "전쟁기계",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 6
+    }
+   ]
+  },
+  "KDA": {
+   "name_ko": "K/DA",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 5
+    },
+    {
+     "style": "silver",
+     "min": 7
+    },
+    {
+     "style": "silver",
+     "min": 10
+    },
+    {
+     "style": "silver",
+     "min": 13
+    },
+    {
+     "style": "gold",
+     "min": 15
+    },
+    {
+     "style": "chromatic",
+     "min": 21
+    }
+   ]
+  },
+  "Manager": {
+   "name_ko": "매니저",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "gold",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "Mariachi": {
+   "name_ko": "마리아치",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "MelodicHeart": {
+   "name_ko": "선율의 심장",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "MysticalInstrument": {
+   "name_ko": "신비로운 악기",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 0
+    }
+   ]
+  },
+  "OneMonsterBand": {
+   "name_ko": "원 몬스터 밴드",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Pentakill": {
+   "name_ko": "펜타킬",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 5
+    },
+    {
+     "style": "gold",
+     "min": 7
+    },
+    {
+     "style": "chromatic",
+     "min": 7
+    }
+   ]
+  },
+  "Prodigy": {
+   "name_ko": "신동",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 5
+    }
+   ]
+  },
+  "Producer": {
+   "name_ko": "프로듀서",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "RecordMogul": {
+   "name_ko": "음반계 거물",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Renegade": {
+   "name_ko": "무법자",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 5
+    }
+   ]
+  },
+  "RisingStar": {
+   "name_ko": "떠오르는 별",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "RnB": {
+   "name_ko": "R&B",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 1
+    },
+    {
+     "style": "gold",
+     "min": 2
+    }
+   ]
+  },
+  "Rock": {
+   "name_ko": "락",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "silver",
+     "min": 5
+    },
+    {
+     "style": "gold",
+     "min": 7
+    }
+   ]
+  },
+  "Slayer": {
+   "name_ko": "학살자",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 6
+    }
+   ]
+  },
+  "Superstar": {
+   "name_ko": "슈퍼스타",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Swiftstriker": {
+   "name_ko": "신속타격대",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "silver",
+     "min": 4
+    },
+    {
+     "style": "gold",
+     "min": 5
+    }
+   ]
+  },
+  "Synthwave": {
+   "name_ko": "신스웨이브",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Tango": {
+   "name_ko": "탱고",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  },
+  "Trickshot": {
+   "name_ko": "재주꾼",
+   "type": "CLASS",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 2
+    },
+    {
+     "style": "silver",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 4
+    }
+   ]
+  },
+  "TrueDamage": {
+   "name_ko": "True Damage",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "bronze",
+     "min": 3
+    },
+    {
+     "style": "gold",
+     "min": 5
+    },
+    {
+     "style": "chromatic",
+     "min": 5
+    }
+   ]
+  },
+  "Windblessed": {
+   "name_ko": "바람의 축복",
+   "type": "ORIGIN",
+   "thresholds": [
+    {
+     "style": "gold",
+     "min": 1
+    }
+   ]
+  }
+ },
+ "level_plans": {
+  "slowroll": [
+   {
+    "level": 4,
+    "stage": "2-1",
+    "tip": "2-1~2-3: 1~2코스트로 전선 구성 · 리롤할 핵심 기물은 벤치에 모으기"
+   },
+   {
+    "level": 5,
+    "stage": "2-5",
+    "tip": "2-5~3-1: 5렙에서 이자(10·20·30·40·50골드) 맞추며 천천히 굴리기"
+   },
+   {
+    "level": 6,
+    "stage": "3-2",
+    "tip": "3-2~3-5: 6렙 멈춤 · 핵심 2~3코스트 3성 리롤 (가능하면 50골드 이자 유지)"
+   },
+   {
+    "level": 7,
+    "stage": "4-1",
+    "tip": "4-1~4-3: 3성 완성 후 7렙에서 보조 기물·특성 추가"
+   },
+   {
+    "level": 8,
+    "stage": "5-1",
+    "tip": "5-1 이후: 8렙으로 5코스트 레전드리 추가하며 보드 완성"
+   }
+  ],
+  "hyperroll": [
+   {
+    "level": 4,
+    "stage": "2-1",
+    "tip": "2-1: 4렙에서 1코스트 리롤 시작 · 초반 상점을 놓치지 않기"
+   },
+   {
+    "level": 5,
+    "stage": "3-1",
+    "tip": "3-1: 5렙에서 1·2코스트 3성 완성 (이자보다 3성 속도 우선)"
+   },
+   {
+    "level": 6,
+    "stage": "3-5",
+    "tip": "3-5~4-1: 3성 완성 후 골드 모아 6렙 보조 기물 추가"
+   },
+   {
+    "level": 7,
+    "stage": "4-3",
+    "tip": "4-3 이후: 7렙에서 특성 완성 · 남는 골드로 8렙"
+   },
+   {
+    "level": 8,
+    "stage": "5-2",
+    "tip": "5-2 이후: 8렙 레전드리 추가, 후반 템포 회복"
+   }
+  ],
+  "fast8": [
+   {
+    "level": 4,
+    "stage": "2-1",
+    "tip": "2-1: 강한 1~2코스트로 연승·체력 관리 (레벨업은 2-1·2-5)"
+   },
+   {
+    "level": 5,
+    "stage": "2-5",
+    "tip": "2-5: 5렙 · 최소한의 조합으로 체력 유지"
+   },
+   {
+    "level": 6,
+    "stage": "3-2",
+    "tip": "3-2: 6렙 · 보드 재정비, 50골드까지 이자 모으기"
+   },
+   {
+    "level": 7,
+    "stage": "3-5",
+    "tip": "3-5~4-1: 7렙 · 체력이 낮으면 7렙 소폭 롤다운"
+   },
+   {
+    "level": 8,
+    "stage": "4-2",
+    "tip": "4-2: 8렙 도달 후 40~50골드 대형 롤다운 (핵심 4코스트 2성)"
+   },
+   {
+    "level": 9,
+    "stage": "5-3",
+    "tip": "5-3 이후: 여유 있으면 9렙 · 5코스트 레전드리 추가"
+   }
+  ],
+  "standard": [
+   {
+    "level": 4,
+    "stage": "2-1",
+    "tip": "2-1: 4렙 · 강한 기물로 연승 또는 연패 이자 선택"
+   },
+   {
+    "level": 6,
+    "stage": "3-2",
+    "tip": "3-2: 6렙 · 핵심 기물과 특성 맞추기"
+   },
+   {
+    "level": 8,
+    "stage": "4-2",
+    "tip": "4-2: 8렙 롤다운으로 보드 완성"
+   }
+  ]
+ },
+ "positioning": {
+  "slowroll": "탱커는 전방 1열, 캐리(저코스트 3성)는 후방 코너에 몰아서 보호하고 나머지는 근접 2열.",
+  "hyperroll": "3성 탱커를 전방 중앙에, 원거리 캐리는 후방 코너 2곳에 분산 배치.",
+  "fast8": "4~5코스트 탱커 2명을 전방 1열에 두고, 원거리 캐리는 후방 2열 코너에 배치.",
+  "standard": "전열에 탱커·전사, 후열에 원거리 딜러·서포터 배치."
+ },
+ "substitute_rule_ko": "대체 기물은 같은 특성을 1개 이상 공유하고 코스트가 ±1 이내인 기물을 참고용으로 제시합니다(롤체지지 덱에 대체 기물 필드가 없어 자동 추정)."
+}
