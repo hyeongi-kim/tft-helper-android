@@ -269,4 +269,11 @@ class KoreanMlKitOcrHooks(
         val lines = engine.recognize(crop).lines
         return OcrTextParser.parseAugmentOffers(lines, augmentMatcher)
     }
+
+    /** v3: 피해량 창 헤더(닉네임 등) 한 줄 텍스트. 줄들을 공백으로 이어 돌려준다. */
+    override fun readHeaderText(crop: Bitmap): String? {
+        val res = engine.recognize(crop)
+        val joined = res.lines.map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" ")
+        return joined.ifBlank { null }
+    }
 }

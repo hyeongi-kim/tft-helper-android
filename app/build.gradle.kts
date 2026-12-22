@@ -11,8 +11,8 @@ android {
         applicationId = "com.tfthelper"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
 
         // ML Kit OCR 네이티브 라이브러리(~10MB × ABI)가 커서 실제 안드로이드 폰용 ARM ABI만 포함한다.
         // (x86/x86_64 에뮬레이터에서 돌려야 하면 이 필터를 지우면 된다 — APK 약 2배 커짐)

@@ -1,25 +1,52 @@
-# 📱 TFT 메타 도우미 v2 — Android Kotlin 앱
+# 📱 TFT 메타 도우미 v3 — Android Kotlin 앱
 
 롤토체스(TFT) 모바일 화면을 Android 공식 화면 캡처(`MediaProjection`)로 읽어,
 **메타 덱 Top 3 · 증강 우선순위 · 운영 한 줄 힌트 · 빈집 우회/카운터 팁**을 떠 있는 오버레이 카드로 보여주는
 개인용 도우미입니다.
 
-- **v2 (versionCode 2 / versionName "2.0")** — v1(0.1.0) 대비 아래 6가지 기능 + 추가 요청(우회/카운터) 통합
+- **v3 (versionCode 3 / versionName "3.0")** — v2 기능 전부 + **2D 초상화(챔피언)·아이템 아이콘 자동 템플릿 매칭** 통합
+  - `damage_right`/`damage_left` 초상화 → 내 보드 기물(`MatchEngine`) / 상대 보드(`ContestTracker`) 자동 입력
+  - `item_bench` 아이콘 → 보유 완성 아이템·조각(`MatchEngine` 조합 칩까지 직결)
+  - 피해량 창 헤더 OCR 로 **어느 열이 내 팀인지 판별**(+ 설정 닉네임, 기본 `난쟁이`)
 - Kotlin + Android 플랫폼 내장 `org.json` + **Google ML Kit 한국어 OCR** (`text-recognition-korean:16.0.1`)
 - `minSdk 26` / `targetSdk 34` / `compileSdk 34`, JDK 17, AGP 8.2.2 / Gradle 8.2
 - **컴퓨터 없이 폰만으로 APK 빌드**: GitHub Actions 워크플로 포함 (`.github/workflows/build-apk.yml`)
 - **매일 자동 메타 수집**: GitHub Actions 워크플로 포함 (`.github/workflows/daily-meta-update.yml` · 매일 05:00 KST + 수동 Run workflow)
 - TFT를 켜지 않아도 **"데모 추천 보기"** 로 6개 시나리오(겹침·빈집·증강 3장·카운터 팁)를 바로 테스트 가능
 
-> ✅ **v2 빌드 검증 완료** (2026-12-22)
-> - `./gradlew assembleDebug` → **BUILD SUCCESSFUL** · `app/build/outputs/apk/debug/app-debug.apk`
->   = **24,098,478 bytes (약 24.1MB)** — 배포 APK: `/workspace/downloads/tft-helper-v2-debug.apk`
->   (`aapt2 dump badging`: `package=com.tfthelper`, `versionCode=2`, `versionName=2.0`, `sdkVersion=26`,
->   `targetSdkVersion=34`, `INTERNET` 포함 권한 8종, `native-code: arm64-v8a, armeabi-v7a`, 라벨 `TFT 메타 도우미`)
-> - ML Kit 한국어 OCR 이 네이티브 라이브러리(ABI당 약 10MB)+모델을 번들하므로 v1(0.95MB)보다 커집니다.
->   4개 ABI 전부 넣으면 약 47.3MB, 실제 폰용 ARM 2개(`arm64-v8a`+`armeabi-v7a`)만 넣어 **24.1MB** 로 줄였습니다.
-> - JVM 단위 테스트 **14개 전부 통과** (`./gradlew testDebugUnitTest`) — MetaUpdater 라이브 HTML 파싱은
->   Python `fetch_meta.py` 결과(41덱)와 **전 덱·전 필드·별칭·source_meta 차이 0** 으로 비교 검증
+> ✅ **v3 빌드 검증 완료** (2026-12-22)
+> - `gradle clean testDebugUnitTest assembleDebug` (JDK 17 + Gradle 8.2 + Android SDK 34) → **BUILD SUCCESSFUL, 경고 0**
+> - APK `/workspace/downloads/tft-helper-v3-debug.apk` = **24,181,926 bytes (약 24.2MB)** — v2(24,098,478) 대비 **+83KB**
+>   (아이콘 템플릿 `icon_templates_19_2.bin` 69,504 bytes + 인덱스 JSON 50,118 bytes)
+> - `aapt2 dump badging`: `package=com.tfthelper`, **versionCode=3 / versionName=3.0**, `sdkVersion=26`, `targetSdkVersion=34`,
+>   `native-code: arm64-v8a, armeabi-v7a`, 라벨 `TFT 메타 도우미`
+> - JVM 단위 테스트 **33개 중 32개 통과, 1개 skip**(v2 라이브 HTML 스냅샷 비교 1건은 스냅샷 파일이 없을 때만 자동 skip) —
+>   v2 테스트 14개 전부 유지 + v3 `IconMatchingV3Test` 19개(실스샷 ROI 픽스처 포함)
+
+---
+
+## 0. v3: 2D 초상화 · 아이템 아이콘 자동 매칭
+
+| 항목 | 내용 |
+|---|---|
+| 아이콘 출처 | `https://lolchess.gg/meta` `__NEXT_DATA__` 의 **실제 URL**(`championRefs[].imageUrl` 104종 · `itemRefs[].imageUrl` 완성 40 + 조각 10)만 사용 — URL 을 지어내지 않음 |
+| 컴팩트 템플릿 | `scripts/build_icon_templates.py` → `assets/icon_templates_19_2.bin` **69,504 bytes** + `icon_templates_19_2.json` 50KB — 템플릿당 8×8 RGB 썸네일 192 bytes (챔피언은 세로 3변형×192) → APK 증가 **<0.1MB** |
+| 순수 Kotlin 매처 | `vision/IconTemplateMatcher.kt` (8×8 면적평균 리샘플 → 평균 빼기 → L2 → 코사인 유사도, `score≥minScore` & `score−2위≥minMargin` 일 때만 채택) |
+| 검출기 | `vision/BoardIconExtractor.kt` — 피해량 창: 내용 마스크+열/행 밴드로 **초상화 카드 자동 검출**(행 높이 35~47px 애니메이션에도 대응) · 아이템 창: **금색 테두리**(수평선+세로 테두리 열)로 2열×5행 슬롯 복원 · `vision/RgbImage.kt`(안드로이드 Bitmap 불필요) |
+| 패널 소유자 판별 | `vision/PanelOwnership.kt` — `damage_header_left/right` ROI 를 OCR 해 설정 닉네임(기본 `난쟁이`, 시작 화면에서 변경 가능)이 어느 쪽 헤더에 있는지로 내 팀 열 판별, 실패 시 실스샷으로 확인된 기본 배치(**우측=내 팀, 좌측=상대**)로 폴백 (`basis` 에 근거 기록) |
+| 파이프라인 연결 | `vision/AndroidIconHooks.kt` (PortraitHooks 구현) → `FrameAnalyzer.kt` `MlKitFrameAnalyzer` → `OverlayService.kt` 캡처 모드: 내 팀 초상화 → `DetectedGameState.units` → `MatchEngine` · 상대 초상화 → `OpponentObservation(nickname=헤더에서 읽은 상대 닉네임)` → `ContestTracker` → `CounterAdvisor` · 아이템 창 → `items`/`components` → `MatchEngine`(조합 가능 칩) |
+| 임계값(실스샷 튜닝) | 챔피언 `minScore 0.68` / `minMargin 0.07` · 아이템 `minScore 0.80` / `minMargin 0.05` (`icon_templates_19_2.json` 의 `thresholds`) |
+| 단위 테스트 | `IconMatchingV3Test` 19개 — 실스샷에서 잘라낸 ROI 픽스처(`app/src/test/resources/fixtures`, 출처는 `provenance.json`)로 검출 개수·채택 목록·점수·오탐 0(216 시너지 화면=슬롯 0)까지 검증 |
+
+### v3 실스샷 검증 결과 (정직)
+
+실제 TFT 모바일 스크린샷 4장(`/workspace/attachments/2026-12-22/`, 2048×945 ×3 + 2048×871 ×1)의 ROI 픽스처로 같은 Kotlin 알고리즘을 돌린 결과:
+
+- **초상화 검출**: 4개 패널에서 23/23개 박스 정확히 검출(220좌 6, 220우 6, 222좌 6, 222우 5 — 222 우측은 애니메이션 중이라 5개·행 높이 35~47px).
+- **초상화 인식(채택 11 / 거부 12)**: 임계값 통과 11개는 눈으로 대조해 **전부 정답**(스웨인 0.87·유나라 0.98·브라이어 0.86 · 드레이븐 0.82·카이사 0.88·브라움 0.94·일라오이 0.78·지옥의 우상 0.84 · 세라핀(슈퍼스타) 0.82·케넨 0.70 · 릴리아 0.74).
+  거부된 12개 중 다수는 아트가 확대/이동돼 찍힌 경우(예: 220 우 1행 세라핀 슈퍼스타 0.47)·작은 초상화·유사 팔레트여서 **점수/마진 미달로 자동 거부**(오탐 0). 다만 220 우 5행/222 우 3행은 "올라프"로 0.73·마진 0.065 로 아슬아슬하게 거부됐는데, 눈으로 보면 드레이븐 아트와 같아 보여 **유사 팔레트 오인 위험 사례**로 기록합니다.
+- **아이템 창**: 220·222·218 세 장 모두 실제 아이템 **10/10 정답**(점수 0.89~0.98): 여신의 눈물·거인의 허리띠·연습용 장갑·쇠사슬 조끼·쓸데없이 큰 지팡이(220/222), 음전자 망토·거인의 허리띠×2·연습용 장갑·여신의 눈물(218 — 871 높이로 위 74px 이 잘린 스크린샷이라 ROI 를 y−74 보정). 소모품 칸(ItemRemover)은 0.53~0.55 로 자동 거부(오탐 0). 216 시너지 화면은 슬롯 0개(오탐 0).
+- **검증 못 한 것**: 실기기/에뮬레이터 실행은 하지 못했습니다(폰 없음). ① 헤더 ROI OCR(`damage_header_left/right`)과 실기기에서의 ML Kit 인식 정확도 ② MediaProjection 원본 프레임(스샷은 JPEG 재압축)에서의 점수 분포 ③ 다른 해상도·비율 기기에서의 검출기 동작 — 이 3가지는 코드·JVM 단위테스트까지만 확인된 상태입니다.
 
 ---
 
@@ -62,12 +89,13 @@ tft-helper-android/
 ├── .github/workflows/daily-meta-update.yml  # 매일 05:00 KST 메타 갱신 + JSON 변경 시 자동 커밋/푸시 (+ 수동 Run workflow)
 ├── scripts/fetch_meta.py                # lolchess.gg/meta → meta_comps_cache.json (실패 시 기존 캐시 절대 보존)
 ├── scripts/update_all_meta.py           # fetch 실행 + meta_sync_status.json 기록 (external_comp_stats.json 은 보존)
+├── scripts/build_icon_templates.py      # [v3] lolchess 실제 아이콘 URL → 8×8 RGB 컴팩트 템플릿(bin+json) 생성기
 ├── README_KO.md
 ├── settings.gradle.kts / build.gradle.kts / gradle.properties
 ├── gradlew / gradlew.bat / gradle/wrapper/   # Gradle 8.2 wrapper (jar 포함)
 ├── .gitignore
 └── app/
-    ├── build.gradle.kts                 # versionCode 2 / versionName 2.0 · ML Kit dep · ARM ABI 필터 · JUnit
+    ├── build.gradle.kts                 # versionCode 3 / versionName 3.0 · ML Kit dep · ARM ABI 필터 · JUnit
     ├── proguard-rules.pro
     └── src/
         ├── main/
@@ -79,7 +107,9 @@ tft-helper-android/
         │   │   ├── augments_19_2.json           # [v2] 증강 149종 (티어/희귀도/카테고리/적합도/스테이지/한글 메모/출처)
         │   │   ├── build_guides_19_2.json       # [v2] 🔒해금 32종 · 챔피언 94 · 특성 50 · 레벨 플랜 · 배치 · 대체 규칙
         │   │   ├── external_comp_stats.json     # [v2] MetaTFT/TFTCodex 19.2b 요약 통계(겹침 delta 포함) — 참고용
-        │   │   └── roi_profile_2048x945.json    # 검증 ROI 8개 + [v2] augment_cards(heuristic 1개)
+        │   │   ├── icon_templates_19_2.bin      # [v3] 챔피언 104×3 + 아이템 40 + 조각 10 = 69,504 bytes (8×8 RGB)
+        │   │   ├── icon_templates_19_2.json     # [v3] 템플릿 인덱스(이름·출처 URL·offset·임계값·sha256)
+        │   │   └── roi_profile_2048x945.json    # 검증 ROI 8개 + [v2] augment_cards + [v3] damage_header_left/right
         │   └── java/com/tfthelper/
         │       ├── MainActivity.kt              # 권한 · 시작/종료 · 메타 최신화 버튼 · 투명도 SeekBar · 새 판 초기화
         │       ├── meta/MetaUpdater.kt          # [v2] lolchess __NEXT_DATA__ → meta JSON 변환 + 원자적 저장 + 24h 자동
@@ -90,13 +120,22 @@ tft-helper-android/
         │       ├── contest/CounterAdvisor.kt    # [v2] 🔀 빈집 우회 추천 · 🛡️ 구조적 카운터 팁 · 외부 통계
         │       ├── service/OverlayService.kt    # 오버레이 + 4탭 + 칩 + 알림 액션(일시정지/재개·새 판·종료) + 투명도
         │       ├── capture/ScreenCaptureController.kt  # MediaProjection+VirtualDisplay+ImageReader (1500ms)
-        │       ├── vision/OcrTextProcessor.kt   # [v2] OcrTextParser(순수) + MlKitOcrEngine + KoreanMlKitOcrHooks
-        │       ├── vision/FrameAnalyzer.kt      # DetectedGameState(+gold/traits/augmentOffers/opponents) · 데모 6종
-        │       ├── vision/RoiProfile.kt         # ROI 로더 (+ AUGMENT_CARDS)
+        │       ├── vision/OcrTextProcessor.kt   # [v2] OcrTextParser(순수) + MlKitOcrEngine + KoreanMlKitOcrHooks(+[v3] readHeaderText)
+        │       ├── vision/FrameAnalyzer.kt      # DetectedGameState · 데모 6종 · [v3] 헤더 OCR 패널 판별 → 내 보드/상대 보드 라우팅
+        │       ├── vision/RgbImage.kt           # [v3] 순수 Kotlin RGB 버퍼 · 면적평균 리샘플
+        │       ├── vision/IconTemplateMatcher.kt  # [v3] 8×8 코사인 템플릿 매처(챔피언 변형 3개 · 아이템/조각)
+        │       ├── vision/BoardIconExtractor.kt # [v3] 초상화 카드 검출(열/행 밴드) · 아이템 슬롯 검출(금색 테두리)
+        │       ├── vision/PanelOwnership.kt     # [v3] 피해량 창 헤더 OCR → 내 팀 열/상대 닉네임 판별(폴백 포함)
+        │       ├── vision/AndroidIconHooks.kt   # [v3] Bitmap→RgbImage · assets 로더 · PortraitHooks 구현
+        │       ├── vision/RoiProfile.kt         # ROI 로더 (+ AUGMENT_CARDS · [v3] DAMAGE_HEADER_LEFT/RIGHT)
         │       └── matcher/                     # MetaModels · MetaMatcher(v1 1:1 포팅 유지) · MetaRepository(v2 filesDir 우선)
-        ├── res/layout/                          # activity_main / overlay_panel(4탭·칩·겹침·운영힌트) / item_comp_card
+        ├── res/layout/                          # activity_main(+[v3] 닉네임 입력) / overlay_panel(4탭·칩·겹침·운영힌트) / item_comp_card
         ├── res/values/ · res/drawable/          # strings/colors/themes + 칩·탭·우회 카드 배경
-        └── test/java/com/tfthelper/V2LogicTest.kt   # [v2] JVM 단위 테스트 14개
+        └── test/
+            ├── java/com/tfthelper/V2LogicTest.kt          # [v2] JVM 단위 테스트 14개 (유지)
+            ├── java/com/tfthelper/IconMatchingV3Test.kt   # [v3] JVM 단위 테스트 19개
+            ├── java/com/tfthelper/TestPng.kt              # [v3] AWT 없이 PNG 픽스처를 읽는 최소 디코더(테스트 전용)
+            └── resources/fixtures/                        # [v3] 실스샷 ROI 픽스처 + provenance.json (출처·픽셀 박스)
 ```
 
 ---
@@ -201,15 +240,16 @@ tft-helper-android/
 | Ionic Spark Jazz Jinx | Ionic Spark 징크스 (`lc_a75926b6c3`) | 4.08–4.35 | 53.2–58.2% | 10.2–14.9% | 3.94 vs 4.37 (**-0.43**) |
 | Gu Feng Xayah & Wukong | 고풍 자야 (`lc_760131acc9`) | 4.04–4.19 | 53.9–57.0% | 9.9–11.0% | 4.13 vs 4.44 (**-0.31**) |
 
-### OCR(ML Kit)와 아직 남은 선택 기능
+### OCR(ML Kit) · v3 2D 템플릿 매칭과 남은 한계
 
-- **연결된 것**: `OcrTextProcessor.kt` — `TextRecognition.getClient(KoreanTextRecognizerOptions…)` + `InputImage.fromBitmap` + `Tasks.await(4초)` 로
+- **연결된 것(v2)**: `OcrTextProcessor.kt` — `TextRecognition.getClient(KoreanTextRecognizerOptions…)` + `InputImage.fromBitmap` + `Tasks.await(4초)` 로
   - `stage_round` → `"3-2"` 형태 정규식 파싱
   - `level_xp` → 레벨 1~10
   - `gold_streak` → 골드 0~999
   - `synergy_panel` → 한글 특성명→key(+카운트) · 한글 챔피언명→key
   - `augment_cards` → 증강 이름 **strict 매칭**(정확/부분 포함만, OCR 노이즈 오매칭 방지)으로 3장 → 증강 탭 자동 전환
-- **아직 선택 기능(기본 비어 있음)**: `damage_right`/`damage_left` 2D 초상화 템플릿 매칭, `item_bench` 아이템 아이콘 템플릿 매칭(`PortraitHooks.Empty`). 그래서 캡처 모드에서는 **아직 내 보드 기물/아이템을 초상화로 읽지 않고**, OCR 로 읽히는 스테이지·레벨·골드·특성·증강 + (템플릿 훅 연결 시) 상대 관찰을 사용합니다. 데모 모드는 모든 데이터를 시뮬레이션으로 채워 4개 탭이 끝까지 동작합니다.
+- **연결된 것(v3)**: `AndroidIconHooks` + `BoardIconExtractor` + `IconTemplateMatcher` — `damage_right`/`damage_left` 초상화(챔피언 104종, 세로 변형 3)와 `item_bench` 아이콘(완성 40 + 조각 10)을 **매 프레임 수 ms 내**(8×8×3=192차원 코사인 × 154 템플릿)에 매칭. 검출 실패/저점수는 조용히 빈 목록(오탐 방지 임계값). `damage_header_left/right` OCR 로 내 팀 열·상대 닉네임 판별(실패 시 우측=내 팀 폴백).
+- **한계 / 미검증**: ① 헤더 ROI(`damage_header_left/right` = 0.80~0.88 / 0.923~0.985, y 0.114~0.16)는 실스샷 2장에서 추정한 **휴리스틱**이며 실기기 OCR 동작은 미검증 ② 실스샷 220 우 1행처럼 아트가 확대돼 렌더링된 초상화는 점수가 낮아 거부됨(오인은 아니지만 미검출) ③ 올라프/드레이븐처럼 팔레트가 비슷한 챔피언은 마진이 작아질 수 있음 ④ 실기기/에뮬레이터 실행과 다른 해상도 기기 검증은 못 함.
 - `augment_cards` ROI(0.18,0.16,0.82,0.86)는 **휴리스틱**이며 기기/해상도에 따라 미세 조정이 필요할 수 있습니다.
 - `shop_5_slots` ROI 는 v1 과 같이 사용자 결정으로 제외(`pending`).
 
@@ -244,7 +284,8 @@ v2 에서는 시나리오 1~5 에 골드·특성·상대 관찰(시뮬레이션)
 
 ## 8. 검증 결과 (실제 실행)
 
-1. **JVM 단위 테스트 14개 전부 통과** (`./gradlew testDebugUnitTest`, `app/build/test-results/`)
+1. **JVM 단위 테스트 33개 중 32개 통과 + 1개 skip** (`gradle testDebugUnitTest`, `app/build/test-results/`) — skip 1건은 라이브 HTML 스냅샷이 없을 때만 자동 skip 되는 v2 테스트
+   - **[v3] `IconMatchingV3Test` 19개**: 템플릿 라이브러리(104/40/10·69,504 bytes·offset 연속·한글명=메타 별칭 104/104 일치), 특징 벡터(평균 0·단위길이·단색 0벡터), 실스샷 픽스처 검출/매칭(아래 표), 빈 ROI 오탐 0, 패널 소유자 판별(헤더 우측/좌측/폴백·닉네임 추출)
    - `metaUpdater_parsesLiveHtmlToSameSchema`: 2026-12-22 라이브 lolchess HTML 스냅샷 → 변환 결과를 Python `fetch_meta.py` 산출 JSON 과 **41덱 · id/이름/티어/아키타입/핵심·전체 기물/아이템/notes/name_en/source_id/components_hint/aliases 3섹션/source_meta 전부 비교 → 차이 0**
    - `metaUpdater_rejectsPageWithoutNextData`: 차단/오류 페이지 → parse 예외
    - `augmentBook_*` / `augmentAdvisor_*`: 149종·S 18 확인, 영문/한글/오타/노이즈 매칭, 3-2·Fast 8 기준 `Level Up! > Baron's Lair > Component Buffet` 순위와 점수, 알 수 없는 증강 중립 3.0
@@ -254,10 +295,23 @@ v2 에서는 시나리오 1~5 에 골드·특성·상대 관찰(시뮬레이션)
    - `buildGuide_*`: 해금 32종(Smeech Lv.9), 대체 기물 규칙, 레벨 플랜 현재 단계(6렙 slowroll @3-2, 8렙 fast8 @4-2)
    - `ocrParser_*`: `3-2`·`2-3`, `Lv. 6`/`레벨 8`/`7`, `골드 32`/`54`/`0`, 특성 `하이퍼팝 3/5`·`재주꾼 2`, 챔피언 `카이사`·`드레이븐 2성`, 증강 3장 파싱
    - `v1GoldenScores_stillHold`, `demoScenarios_driveContestPivotCounterAndAugments`
-2. **실제 APK 빌드**: JDK 17 + Gradle 8.2(`./gradlew assembleDebug` 및 직접 gradle 모두) + Android SDK 34(`platforms;android-34`, `build-tools;34.0.0`) → **BUILD SUCCESSFUL**, 경고 0
-   - `app-debug.apk` **24,098,478 bytes** (ABI 필터로 ARM 2종만; 필터 없을 때 47,260,284 bytes)
-   - `aapt2 dump badging`: versionCode 2 / versionName 2.0 / minSdk 26 / targetSdk 34 / INTERNET 포함 / native-code arm64-v8a,armeabi-v7a
-   - APK 내부: `assets/augments_19_2.json`(115KB)·`build_guides_19_2.json`(43KB)·`external_comp_stats.json`(3.7KB)·`roi_profile`(2.4KB) + ML Kit 한국어 OCR 모델(`assets/mlkit-google-ocr-models/...Kore_ctc...`) + dex 9개에 `MetaUpdater`·`AugmentAdvisor`·`TempoAdvisor`·`ContestTracker`·`CounterAdvisor`·`OcrTextProcessor`·`MlKitOcrEngine`·`BuildGuide` 클래스 포함 확인
+2. **실제 APK 빌드(v3)**: JDK 17 + Gradle 8.2 + Android SDK 34(`platforms;android-34`, `build-tools;34.0.0`) → clean testDebugUnitTest assembleDebug **BUILD SUCCESSFUL**, 경고 0
+   - `app-debug.apk` **24,181,926 bytes** → `/workspace/downloads/tft-helper-v3-debug.apk` (sha256 `dca9a2fb7175bfb56bafd18054f7183225b2ea902c0ec11b0204ad21bc12c0b5`)
+   - `aapt2 dump badging`: versionCode 3 / versionName 3.0 / minSdk 26 / targetSdk 34 / native-code arm64-v8a,armeabi-v7a
+   - APK 내부: `assets/icon_templates_19_2.bin`(69,504)·`icon_templates_19_2.json`(50,118)·`roi_profile_2048x945.json`(3,016) + v2 assets + ML Kit 한국어 모델, dex 에 `IconTemplateMatcher`·`BoardIconExtractor`·`PanelOwnershipResolver`·`AndroidIconHooks`·`RgbImage`·`IconTemplateLibrary` 포함 확인
+   - **실스샷 검증 결과 (Kotlin 매처, JVM 단위테스트로 실행)**:
+
+     | 스크린샷/ROI | 검출 박스 | 채택(임계값 통과) | 거부 |
+     |---|---|---|---|
+     | 220 damage_left (상대) | 6/6 | 스웨인 0.87 · 유나라 0.98 · 브라이어 0.86 | 3 (럭스 0.66·트리스타나 0.66·카밀 0.50) |
+     | 220 damage_right (내 팀) | 6/6 | 릴리아 0.74 | 5 (세라핀 슈퍼스타 0.47 등) |
+     | 222 damage_left (상대) | 6/6 | 드레이븐 0.82 · 카이사 0.88 · 브라움 0.94 · 일라오이 0.78 · 지옥의 우상 0.84 | 1 (잔나 0.64) |
+     | 222 damage_right (내 팀) | 5/5 | 세라핀(슈퍼스타) 0.82 · 케넨 0.70 | 3 (이즈리얼 0.68·올라프 0.73/마진 0.058·릴리아 0.72/마진 0.050) |
+     | 220/222 item_bench | 6+6 슬롯 | 조각 5+5 정답 (여신의 눈물 0.97·거인의 허리띠 0.98·연습용 장갑 0.97·쇠사슬 조끼 0.98·쓸데없이 큰 지팡이 0.98) | 소모품(ItemRemover) 1+1 (0.55) |
+     | 218 item_bench (y−74 보정) | 6 슬롯 | 음전자 망토 0.96 · 거인의 허리띠 0.96·0.96 · 연습용 장갑 0.89 · 여신의 눈물 0.96 | 소모품 1 (0.53) |
+     | 216 item_bench (시너지 화면) | 0 슬롯 | — | — (오탐 0) |
+
+     → 채택된 초상화 **11/11 눈으로 대조해 정답**, 거부된 12개는 오탐 아님(자동 미채택). 다만 220 우 5행/222 우 3행은 0.73·마진 0.065 로 거부된 것이 눈으로는 드레이븐 아트처럼 보여 **유사 팔레트 위험 사례**로 기록. 헤더 OCR·실기기 실행은 미검증.
 3. **정적 교차 검증**: XML/Kotlin 의 `R.id/string/color/drawable/layout/style` 참조 누락 0, 미사용 문자열 0
 4. 빌드용 임시 툴체인(JDK/SDK/Gradle 캐시, ~2GB)은 검증 후 삭제했습니다.
 

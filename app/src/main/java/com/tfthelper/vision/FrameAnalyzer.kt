@@ -325,6 +325,9 @@ interface OcrHooks {
     /** `augment_cards` 크롭(증강 선택 3장)에서 증강 이름을 읽는다. */
     fun readAugmentOffers(crop: Bitmap): List<String> = emptyList()
 
+    /** v3: 피해량 창 헤더(닉네임/체력) 크롭의 텍스트. 패널 소유자 판별([PanelOwnershipResolver])에 쓴다. */
+    fun readHeaderText(crop: Bitmap): String? = null
+
     object Empty : OcrHooks {
         override fun readStageRound(crop: Bitmap): String? = null
         override fun readLevel(crop: Bitmap): Int? = null
@@ -334,11 +337,11 @@ interface OcrHooks {
 }
 
 /**
- * 초상화/아이콘 템플릿 매칭 훅 (TFLite / OpenCV / ML Kit Object Detection 등).
+ * 초상화/아이콘 템플릿 매칭 훅.
  *
- * v2 에서도 2D 초상화(`damage_right`/`damage_left`)와 아이템 아이콘(`item_bench`) 템플릿 매칭은
- * 선택적 다음 단계로 남아 있다(기본 구현 비어 있음). OCR(스테이지·레벨·골드·특성·증강)만으로도
- * 추천·증강·운영 힌트·카운터 팁이 동작한다.
+ * v3 에서 [com.tfthelper.vision.AndroidIconHooks] 가 [BoardIconExtractor] + [IconTemplateMatcher] 로
+ * 2D 초상화(`damage_right`/`damage_left`)와 아이템 아이콘(`item_bench`)을 실제 매칭한다.
+ * 기본 구현([Empty])은 비어 있으며, 그 경우 OCR(스테이지·레벨·골드·특성·증강)만으로 동작한다.
  */
 interface PortraitHooks {
     /** `damage_right` 크롭: 내 팀 기물 이름 목록. */
@@ -353,6 +356,9 @@ interface PortraitHooks {
     /** `item_bench` 크롭: 보유 조각(component) 이름 목록. */
     fun matchComponents(crop: Bitmap): List<String>
 
+    /** v3: 마지막 스캔 요약(매칭 점수/개수 등, 상태줄·로그용). 기본 null. */
+    fun scanSummary(): String? = null
+
     object Empty : PortraitHooks {
         override fun matchOwnBoard(crop: Bitmap): List<String> = emptyList()
         override fun matchOpponentBoard(crop: Bitmap): List<String> = emptyList()
@@ -364,20 +370,23 @@ interface PortraitHooks {
 /**
  * OCR 훅 + 템플릿 매칭 훅을 검증된 ROI 에 연결하는 기본 분석기.
  *
- * v2 에서 쓰는 ROI 매핑:
+ * v3 에서 쓰는 ROI 매핑:
  *  - `stage_round`   → [OcrHooks.readStageRound]
  *  - `level_xp`      → [OcrHooks.readLevel]
  *  - `gold_streak`   → [OcrHooks.readGold]
  *  - `synergy_panel` → [OcrHooks.readTraits] + [OcrHooks.readUnitsFromSynergy]
  *  - `augment_cards` → [OcrHooks.readAugmentOffers]  (heuristic ROI, 증강 선택 화면 3장)
- *  - `damage_right`  → [PortraitHooks.matchOwnBoard]     (템플릿 매칭은 선택 — 기본 비어 있음)
- *  - `damage_left`   → [PortraitHooks.matchOpponentBoard] (선택 — 기본 비어 있음)
+ *  - `damage_header_left` / `damage_header_right` → [OcrHooks.readHeaderText] → [PanelOwnershipResolver]
+ *      (헤더 OCR 로 `내 팀 = 어느 열` 인지 판별 — 실패 시 기본 배치: 우측=내 팀, 좌측=상대)
+ *  - 내 팀 열       → [PortraitHooks.matchOwnBoard]      (v3: 2D 초상화 템플릿 매칭 → MatchEngine 기물)
+ *  - 상대 팀 열     → [PortraitHooks.matchOpponentBoard] (v3: 상대 닉네임과 함께 ContestTracker 로 전달)
  *  - `item_bench`    → [PortraitHooks.matchItems]/[PortraitHooks.matchComponents] + OCR 보조
  *  - `shop_5_slots` 는 사용자 결정으로 MVP 에서 제외(프로파일에도 pending).
  */
 class MlKitFrameAnalyzer(
     private val ocrHooks: OcrHooks = OcrHooks.Empty,
     private val portraitHooks: PortraitHooks = PortraitHooks.Empty,
+    private val nicknameProvider: () -> String = { PanelOwnershipResolver.DEFAULT_NICKNAME },
 ) : FrameAnalyzer {
 
     override val name: String = "ML Kit OCR/템플릿 분석기"
@@ -406,10 +415,30 @@ class MlKitFrameAnalyzer(
         val synergyUnits = synergyCrop?.let { ocrHooks.readUnitsFromSynergy(it) } ?: emptyList()
         if (traits.isNotEmpty() || synergyUnits.isNotEmpty()) confidences.add(0.6f) else notes.add("synergy_panel 미인식")
 
-        val boardUnits = rois.crop(frame, RoiNames.DAMAGE_RIGHT)
+        // v3: 피해량 창 패널 소유자 판별 — 헤더 OCR 로 내 닉네임이 어느 쪽에 있는지 확인, 실패 시 기본 배치(우측=내 팀)
+        val leftHeaderText = rois.crop(frame, RoiNames.DAMAGE_HEADER_LEFT)?.let { ocrHooks.readHeaderText(it) }
+        val rightHeaderText = rois.crop(frame, RoiNames.DAMAGE_HEADER_RIGHT)?.let { ocrHooks.readHeaderText(it) }
+        val ownership = PanelOwnershipResolver.resolve(leftHeaderText, rightHeaderText, nicknameProvider())
+        val ownRoi = if (ownership.ownSide == PanelSide.RIGHT) RoiNames.DAMAGE_RIGHT else RoiNames.DAMAGE_LEFT
+        val oppRoi = if (ownership.opponentSide == PanelSide.LEFT) RoiNames.DAMAGE_LEFT else RoiNames.DAMAGE_RIGHT
+        notes.add(
+            when (ownership.basis) {
+                PanelOwnershipResolver.BASIS_HEADER_RIGHT, PanelOwnershipResolver.BASIS_HEADER_LEFT ->
+                    "패널 판별: 헤더 OCR 확인 (${if (ownership.ownSide == PanelSide.RIGHT) "우측" else "좌측"} = 내 팀)"
+                else -> "패널 판별: 헤더 OCR 미확인 → 기본 배치(우측=내 팀) 가정"
+            }
+        )
+
+        val boardUnits = rois.crop(frame, ownRoi)
             ?.let { portraitHooks.matchOwnBoard(it) }
             ?: emptyList()
-        if (boardUnits.isNotEmpty()) confidences.add(0.7f) else notes.add("damage_right 템플릿 미연결(선택 기능)")
+        val ownScanSummary = portraitHooks.scanSummary()
+        if (boardUnits.isNotEmpty()) {
+            confidences.add(0.7f)
+            notes.add("내 보드(2D 초상화): ${boardUnits.joinToString(", ")}")
+        } else {
+            notes.add(ownScanSummary ?: "damage_right 템플릿 미연결(선택 기능)")
+        }
 
         val items = rois.crop(frame, RoiNames.ITEM_BENCH)?.let { crop ->
             val matched = portraitHooks.matchItems(crop)
@@ -418,12 +447,23 @@ class MlKitFrameAnalyzer(
         val components = rois.crop(frame, RoiNames.ITEM_BENCH)
             ?.let { portraitHooks.matchComponents(it) }
             ?: emptyList()
-        if (items.isNotEmpty() || components.isNotEmpty()) confidences.add(0.7f)
+        val benchSummary = portraitHooks.scanSummary()
+        if (items.isNotEmpty() || components.isNotEmpty()) {
+            confidences.add(0.7f)
+            notes.add("아이템 창(2D): ${(items + components).distinct().joinToString(", ")}")
+        } else if (benchSummary != null) {
+            notes.add(benchSummary)
+        }
 
-        val opponentUnits = rois.crop(frame, RoiNames.DAMAGE_LEFT)
+        val opponentUnits = rois.crop(frame, oppRoi)
             ?.let { portraitHooks.matchOpponentBoard(it) }
             ?: emptyList()
-        if (opponentUnits.isNotEmpty()) notes.add("상대 보드: ${opponentUnits.joinToString(", ")}")
+        val oppScanSummary = portraitHooks.scanSummary()
+        if (opponentUnits.isNotEmpty()) {
+            notes.add("상대 보드(2D 초상화): ${opponentUnits.joinToString(", ")}")
+        } else if (oppScanSummary != null) {
+            notes.add(oppScanSummary)
+        }
 
         // 증강 선택 화면(3장) — 증강은 2-1 / 3-2 / 4-2 에만 나오므로 그 스테이지(또는 스테이지 미인식)일 때만 OCR 한다.
         // (매 프레임 중앙 영역 OCR 부담을 줄이고, 다른 스테이지의 잡음 매칭을 막는다)
@@ -455,7 +495,7 @@ class MlKitFrameAnalyzer(
             augmentOffers = augmentOffers.distinct(),
             opponents = if (opponentUnits.isEmpty()) emptyList() else listOf(
                 OpponentObservation(
-                    nickname = "관찰 상대",
+                    nickname = ownership.opponentNickname ?: "관찰 상대",
                     units = opponentUnits,
                     stage = stage,
                 )

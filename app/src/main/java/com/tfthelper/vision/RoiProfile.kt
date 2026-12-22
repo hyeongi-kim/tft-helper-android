@@ -56,6 +56,10 @@ object RoiNames {
     /** v2: 증강 선택 화면(3장 카드) 중앙 영역 — 휴리스틱 ROI(status=heuristic). */
     const val AUGMENT_CARDS = "augment_cards"
 
+    /** v3: 피해량 창 헤더(왼쪽 = 상대 닉네임 / 오른쪽 = 유저 닉네임) — 실스샷 2장에서 추정한 OCR용 ROI. */
+    const val DAMAGE_HEADER_LEFT = "damage_header_left"
+    const val DAMAGE_HEADER_RIGHT = "damage_header_right"
+
     /** 미확정(pending) ROI — MVP 에서 사용하지 않는다. */
     const val SHOP_5_SLOTS = "shop_5_slots"
 
@@ -69,6 +73,8 @@ object RoiNames {
         GOLD_STREAK,
         LOBBY_LIST,
         AUGMENT_CARDS,
+        DAMAGE_HEADER_LEFT,
+        DAMAGE_HEADER_RIGHT,
     )
 }
 

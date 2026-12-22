@@ -96,6 +96,26 @@
       ],
       "status": "heuristic",
       "note": "증강 선택 화면(3장 카드) 중앙 영역 — 기기/해상도에 따라 미세 조정이 필요할 수 있는 휴리스틱 ROI (OCR 보조용)"
+    },
+    "damage_header_left": {
+      "box": [
+        0.8,
+        0.114,
+        0.88,
+        0.16
+      ],
+      "status": "heuristic_v3",
+      "note": "v3: 피해량 창 헤더 왼쪽(상대 닉네임) OCR용 — 실스샷 1000065220/1000065222(2048×945)에서 추정. 헤더 텍스트 1줄만 포함"
+    },
+    "damage_header_right": {
+      "box": [
+        0.923,
+        0.114,
+        0.985,
+        0.16
+      ],
+      "status": "heuristic_v3",
+      "note": "v3: 피해량 창 헤더 오른쪽(유저 닉네임 + ✓) OCR용 — 실스샷 2장에서 추정. 패널 소유자 판별(PanelOwnershipResolver)에 사용"
     }
   },
   "pending_rois": {

@@ -146,4 +146,9 @@
     <string name="notification_action_resume">재개</string>
     <string name="notification_action_reset">새 판</string>
     <string name="notification_paused_text">일시정지됨 — 알림의 \'재개\'를 누르세요</string>
+
+    <!-- v3: 2D 초상화·아이템 자동 매칭 -->
+    <string name="section_nickname_title">🎮 내 인게임 닉네임 (v3 피해량 창 판별용)</string>
+    <string name="nickname_hint">난쟁이</string>
+    <string name="nickname_note">피해량 창 헤더 OCR과 대조해 어느 열이 내 팀인지 판별합니다. 비우면 기본값(난쟁이)을 사용합니다.</string>
 </resources>

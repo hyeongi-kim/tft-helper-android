@@ -50,12 +50,17 @@ import com.tfthelper.matcher.MatchResult
 import com.tfthelper.matcher.MetaMatcher
 import com.tfthelper.matcher.MetaRepository
 import com.tfthelper.matcher.ScoredComp
+import com.tfthelper.vision.AndroidIconHooks
+import com.tfthelper.vision.AndroidIconTemplates
+import com.tfthelper.vision.BoardIconExtractor
 import com.tfthelper.vision.DemoFrameAnalyzer
 import com.tfthelper.vision.DetectedGameState
 import com.tfthelper.vision.FrameAnalyzer
+import com.tfthelper.vision.IconTemplateMatcher
 import com.tfthelper.vision.KoreanMlKitOcrHooks
 import com.tfthelper.vision.MlKitFrameAnalyzer
 import com.tfthelper.vision.MlKitOcrEngine
+import com.tfthelper.vision.PanelOwnershipResolver
 import com.tfthelper.vision.PortraitHooks
 import com.tfthelper.vision.RoiProfile
 import java.util.Locale
@@ -64,14 +69,15 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 
 /**
- * 떠 있는 TFT 메타 추천 오버레이 서비스 (v2).
+ * 떠 있는 TFT 메타 추천 오버레이 서비스 (v3).
  *
  * - 포그라운드 서비스(Android 14+ 알림 채널 + `FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION` / 데모는 `SPECIAL_USE`).
  * - 알림 액션: 일시정지/재개 · 새 판 · 종료.
  * - 드래그 가능한 오버레이(접힌 배지 ↔ 펼친 카드): 탭 4개(추천 / 증강 / 빌드업·해금 / 우회·카운터),
  *   조합 가능 아이템 강조 칩, 운영 한 줄 힌트, 겹침 배지(탭 → 새 판 초기화), 투명도 설정(30~100%).
  * - 캡처 모드: [MlKitFrameAnalyzer] + [KoreanMlKitOcrHooks] (ML Kit Korean OCR) 로
- *   스테이지·레벨·골드·특성·증강 3장을 읽는다. 2D 초상화/아이템 템플릿 매칭은 선택적 다음 단계(기본 비어 있음).
+ *   스테이지·레벨·골드·특성·증강 3장·패널 헤더를 읽고, [AndroidIconHooks] 로 2D 초상화(내 보드/상대 보드)와
+ *   아이템 창 아이콘(완성 아이템/조각)을 템플릿 매칭한다 → MatchEngine · ContestTracker · CounterAdvisor 로 직결.
  * - 데모 모드: [DemoFrameAnalyzer] 6개 시나리오로 겹침·우회·카운터·증강 탭까지 즉시 테스트.
  */
 class OverlayService : Service() {
@@ -153,6 +159,9 @@ class OverlayService : Service() {
     private var externalStats: Map<String, ExternalCompStat> = emptyMap()
     private var contestTracker: ContestTracker? = null
     private val ocrEngine: MlKitOcrEngine by lazy { MlKitOcrEngine() }
+
+    // v3: 2D 초상화·아이템 아이콘 템플릿 매처 (assets/icon_templates_19_2.{json,bin})
+    private var iconMatcher: IconTemplateMatcher? = null
 
     // 상태
     private var serviceMode: Mode = Mode.NONE
@@ -326,8 +335,8 @@ class OverlayService : Service() {
         mediaProjection = projection
 
         analyzer.release()
-        // v2: ML Kit 한국어 OCR 을 실제로 연결한다 (스테이지·레벨·골드·특성·증강 3장).
-        // 2D 초상화(damage_right/damage_left)/아이템 아이콘 템플릿 매칭은 선택적 다음 단계로 비워 둔다.
+        // v3: ML Kit 한국어 OCR(스테이지·레벨·골드·특성·증강·헤더) + 2D 초상화/아이템 템플릿 매칭
+        // (damage_right/damage_left 초상화 → 내 보드/상대 관찰, item_bench 슬롯 → 보유 아이템/조각).
         val hooks = KoreanMlKitOcrHooks(
             engine = ocrEngine,
             guideProvider = { guide },
@@ -337,7 +346,19 @@ class OverlayService : Service() {
                 matched?.let { if (it.nameKo.isNotBlank()) it.nameKo else it.nameEn }
             },
         )
-        analyzer = MlKitFrameAnalyzer(hooks, PortraitHooks.Empty)
+        val iconHooks: PortraitHooks = try {
+            val matcher = iconMatcher ?: IconTemplateMatcher(AndroidIconTemplates.loadFromAssets(this)).also { iconMatcher = it }
+            AndroidIconHooks(BoardIconExtractor(matcher))
+        } catch (t: Throwable) {
+            // 템플릿 asset 이 없거나 파싱 실패 → v2 처럼 OCR만으로 동작 (앱이 멈추지 않는다)
+            android.util.Log.w("OverlayService", "2D 아이콘 템플릿 로드 실패: ${t.message}")
+            PortraitHooks.Empty
+        }
+        analyzer = MlKitFrameAnalyzer(
+            ocrHooks = hooks,
+            portraitHooks = iconHooks,
+            nicknameProvider = { loadPrefNickname() },
+        )
 
         val controller = ScreenCaptureController(
             context = this,
@@ -1278,6 +1299,13 @@ class OverlayService : Service() {
     private fun loadPrefAlpha(): Int =
         getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getInt(PREF_ALPHA, DEFAULT_ALPHA)
 
+    /** v3: 피해량 창 헤더 OCR 과 대조할 내 인게임 닉네임 (기본 "난쟁이"). */
+    private fun loadPrefNickname(): String =
+        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(PREF_NICKNAME, PanelOwnershipResolver.DEFAULT_NICKNAME)
+            ?.trim().orEmpty()
+            .ifEmpty { PanelOwnershipResolver.DEFAULT_NICKNAME }
+
     private fun applyAlpha(percent: Int) {
         val clamped = percent.coerceIn(MIN_ALPHA, MAX_ALPHA)
         overlayRoot?.alpha = clamped / 100f
@@ -1452,6 +1480,8 @@ class OverlayService : Service() {
         const val PREFS_NAME = "overlay_prefs"
         const val PREF_ALPHA = "overlay_alpha"
         const val PREF_PENALTY_ENABLED = "contest_penalty_enabled"
+        /** v3: 내 인게임 닉네임 (피해량 창 헤더 OCR 판별용). */
+        const val PREF_NICKNAME = "my_nickname"
         const val MIN_ALPHA = 30
         const val MAX_ALPHA = 100
         const val DEFAULT_ALPHA = 100

@@ -12,7 +12,10 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.Button
+import android.widget.EditText
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
@@ -50,6 +53,7 @@ class MainActivity : Activity() {
     private lateinit var btnResetMatch: Button
     private lateinit var btnMetaUpdate: Button
     private lateinit var sbOpacity: SeekBar
+    private lateinit var etNickname: EditText
 
     private val ioExecutor = Executors.newSingleThreadExecutor()
     private var receiverRegistered = false
@@ -67,6 +71,7 @@ class MainActivity : Activity() {
         bindViews()
         wireButtons()
         setupOpacitySlider()
+        setupNicknameField()
         refreshMetaUpdateStatus()
         loadMetaSummary()
         autoUpdateMetaOnStart()
@@ -88,6 +93,7 @@ class MainActivity : Activity() {
         btnResetMatch = findViewById(R.id.btnResetMatch)
         btnMetaUpdate = findViewById(R.id.btnMetaUpdate)
         sbOpacity = findViewById(R.id.sbOpacity)
+        etNickname = findViewById(R.id.etNickname)
     }
 
     private fun wireButtons() {
@@ -139,6 +145,25 @@ class MainActivity : Activity() {
 
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+    }
+
+    /** v3: 내 인게임 닉네임 저장 (피해량 창 헤더 OCR 과 대조해 내 팀/상대 팀 열을 판별). */
+    private fun setupNicknameField() {
+        val prefs = getSharedPreferences(OverlayService.PREFS_NAME, Context.MODE_PRIVATE)
+        val saved = prefs.getString(
+            OverlayService.PREF_NICKNAME,
+            com.tfthelper.vision.PanelOwnershipResolver.DEFAULT_NICKNAME,
+        ).orEmpty()
+        etNickname.setText(saved)
+        etNickname.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val value = s?.toString()?.trim().orEmpty()
+                getSharedPreferences(OverlayService.PREFS_NAME, Context.MODE_PRIVATE).edit()
+                    .putString(OverlayService.PREF_NICKNAME, value).apply()
+            }
         })
     }
 
