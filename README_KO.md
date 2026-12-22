@@ -296,7 +296,7 @@ v2 에서는 시나리오 1~5 에 골드·특성·상대 관찰(시뮬레이션)
    - `ocrParser_*`: `3-2`·`2-3`, `Lv. 6`/`레벨 8`/`7`, `골드 32`/`54`/`0`, 특성 `하이퍼팝 3/5`·`재주꾼 2`, 챔피언 `카이사`·`드레이븐 2성`, 증강 3장 파싱
    - `v1GoldenScores_stillHold`, `demoScenarios_driveContestPivotCounterAndAugments`
 2. **실제 APK 빌드(v3)**: JDK 17 + Gradle 8.2 + Android SDK 34(`platforms;android-34`, `build-tools;34.0.0`) → clean testDebugUnitTest assembleDebug **BUILD SUCCESSFUL**, 경고 0
-   - `app-debug.apk` **24,181,926 bytes** → `/workspace/downloads/tft-helper-v3-debug.apk` (sha256 `dca9a2fb7175bfb56bafd18054f7183225b2ea902c0ec11b0204ad21bc12c0b5`)
+   - `app-debug.apk` **24,181,926 bytes** → `/workspace/downloads/tft-helper-v3-debug.apk` (sha256 `e6d20b97d339406a5d4b881f2ecb2d6d4ca6fd9b47bb6b2e2c4f5deab7c72cc2`)
    - `aapt2 dump badging`: versionCode 3 / versionName 3.0 / minSdk 26 / targetSdk 34 / native-code arm64-v8a,armeabi-v7a
    - APK 내부: `assets/icon_templates_19_2.bin`(69,504)·`icon_templates_19_2.json`(50,118)·`roi_profile_2048x945.json`(3,016) + v2 assets + ML Kit 한국어 모델, dex 에 `IconTemplateMatcher`·`BoardIconExtractor`·`PanelOwnershipResolver`·`AndroidIconHooks`·`RgbImage`·`IconTemplateLibrary` 포함 확인
    - **실스샷 검증 결과 (Kotlin 매처, JVM 단위테스트로 실행)**:
