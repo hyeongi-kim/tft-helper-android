@@ -20,6 +20,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -49,6 +50,9 @@ import com.tfthelper.contest.ContestTracker
 import com.tfthelper.contest.ExternalCompStat
 import com.tfthelper.guide.BuildGuide
 import com.tfthelper.guide.NextActionHint
+import com.tfthelper.guide.PillActionFormatter
+import com.tfthelper.guide.ShopPickAdvisor
+import com.tfthelper.guide.ShopPickPlan
 import com.tfthelper.guide.TempoAdvisor
 import com.tfthelper.guide.TransitionAdvisor
 import com.tfthelper.guide.TransitionReport
@@ -57,6 +61,8 @@ import com.tfthelper.guide.UnlockBridgeReport
 import com.tfthelper.item.AnvilChoiceEvaluator
 import com.tfthelper.item.AnvilEvaluation
 import com.tfthelper.item.CarryGroup
+import com.tfthelper.item.ComponentAnvilAdvisor
+import com.tfthelper.item.ComponentAnvilPlan
 import com.tfthelper.item.ItemCatalog
 import com.tfthelper.item.ItemPriorityAdvisor
 import com.tfthelper.item.ItemPriorityReport
@@ -65,6 +71,7 @@ import com.tfthelper.item.SpecialItemAdvisor
 import com.tfthelper.item.SpecialItemPick
 import com.tfthelper.item.SpecialItemReport
 import com.tfthelper.matcher.CompDefinition
+import com.tfthelper.matcher.CompHysteresis
 import com.tfthelper.matcher.LoadedMeta
 import com.tfthelper.matcher.MatchResult
 import com.tfthelper.matcher.MetaMatcher
@@ -84,6 +91,7 @@ import com.tfthelper.vision.MlKitOcrEngine
 import com.tfthelper.vision.PanelOwnershipResolver
 import com.tfthelper.vision.PortraitHooks
 import com.tfthelper.vision.RoiProfile
+import com.tfthelper.vision.StateStabilizer
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -135,6 +143,10 @@ class OverlayService : Service() {
     private var tvBadgeScore: TextView? = null
     private var tvBadgeLabel: TextView? = null
     private var tvBadgeContest: TextView? = null
+    /** v3.2: 접힌 배지 두 번째 줄 — 지금 뭘 집을지 1줄 액션 */
+    private var tvBadgeAction: TextView? = null
+    /** v3.2: 추천 탭 상단 — 상점/모루/증강 "뭘 집을지" 배너 */
+    private var tvPickBanner: TextView? = null
     private var headerDrag: View? = null
     private var tvHeaderTitle: TextView? = null
     private var tvMetaInfo: TextView? = null
@@ -202,6 +214,12 @@ class OverlayService : Service() {
     private var lastState: DetectedGameState? = null
     private var lastAugmentKey: String = ""
     private var currentIntervalMs: Long = ScreenCaptureController.DEFAULT_INTERVAL_MS
+
+    /** v3.2: 프레임 간 상태 유지(스티키) + 모달 TTL + 탭 기물 누적 */
+    private val stateStabilizer = StateStabilizer()
+
+    /** v3.2: 1위 덱 전환 히스테리시스(한 프레임 소음에 갈아타지 않음) */
+    private val compHysteresis = CompHysteresis()
 
     override fun onCreate() {
         super.onCreate()
@@ -440,10 +458,17 @@ class OverlayService : Service() {
     private fun resetMatch() {
         contestTracker?.reset()
         lastAugmentKey = ""
-        val state = lastState
+        // v3.2: 스티키 상태·탭 기물·덱 전환 히스테리시스도 새 판으로 초기화한다.
+        stateStabilizer.reset()
+        compHysteresis.reset()
         val meta = loadedMeta
-        if (state != null && meta != null) {
-            recomputeAndBind(state, meta)
+        if (serviceMode == Mode.CAPTURE) {
+            triggerAnalysis("새 판")
+        } else {
+            val state = lastState
+            if (state != null && meta != null) {
+                recomputeAndBind(state, meta)
+            }
         }
         Toast.makeText(this, R.string.msg_reset_match_sent, Toast.LENGTH_SHORT).show()
     }
@@ -537,23 +562,36 @@ class OverlayService : Service() {
     }
 
     private fun applyDetectedState(state: DetectedGameState) {
-        lastState = state
+        // v3.2: 캡처 모드에서는 프레임 간 상태 유지(스티키)를 거친다.
+        // (신호가 빈 프레임: 피해량 창 닫힘/모달 가림 → 직전 units/items 유지해야 17점으로 안 떨어짐)
+        val stable = if (serviceMode == Mode.CAPTURE) {
+            stateStabilizer.merge(state, SystemClock.elapsedRealtime())
+        } else {
+            state
+        }
+        lastState = stable
         val meta = loadedMeta ?: return
-        if (state.opponents.isNotEmpty()) {
+        if (stable.opponents.isNotEmpty()) {
             val tracker = contestTracker
             if (tracker != null) {
-                state.opponents.forEach { tracker.observe(it) }
+                stable.opponents.forEach { tracker.observe(it) }
             }
         }
-        recomputeAndBind(state, meta)
+        recomputeAndBind(stable, meta)
     }
 
     private fun recomputeAndBind(state: DetectedGameState, meta: LoadedMeta) {
-        val result = try {
+        val raw = try {
             MetaMatcher.recommend(state.toPlayerState(), meta.document, topN = MAX_TOP_N)
         } catch (t: Throwable) {
             showOverlayMessage(getString(R.string.overlay_analysis_error, t.message ?: ""))
             return
+        }
+        // v3.2: 한 프레임 소음에 1위 덱이 바뀌지 않도록 히스테리시스 적용(+4점 이상 우위 또는 2연속 프레임)
+        val result = if (serviceMode == Mode.CAPTURE) {
+            raw.copy(recommendations = compHysteresis.choose(raw.recommendations))
+        } else {
+            raw
         }
         lastResult = result
         if (overlayRoot != null) bindResult(result, state, meta)
@@ -581,6 +619,8 @@ class OverlayService : Service() {
         tvBadgeScore = root.findViewById(R.id.tvBadgeScore)
         tvBadgeLabel = root.findViewById(R.id.tvBadgeLabel)
         tvBadgeContest = root.findViewById(R.id.tvBadgeContest)
+        tvBadgeAction = root.findViewById(R.id.tvBadgeAction)
+        tvPickBanner = root.findViewById(R.id.tvPickBanner)
         headerDrag = root.findViewById(R.id.headerDrag)
         tvHeaderTitle = root.findViewById(R.id.tvHeaderTitle)
         tvMetaInfo = root.findViewById(R.id.tvMetaInfo)
@@ -787,7 +827,14 @@ class OverlayService : Service() {
         val transition: TransitionReport?,
         val unlock: UnlockBridgeReport?,
         val anvil: AnvilEvaluation?,
+        val componentAnvil: ComponentAnvilPlan? = null,
+        val shop: ShopPickPlan? = null,
+        val augment: AugmentRerollPlan? = null,
         val nextAction: String,
+        /** v3.2: 접힌 배지 두 번째 줄 "지금 뭘 집을지" 1줄 */
+        val pillLine: String? = null,
+        /** v3.2: 추천 탭 상단 "뭘 집을지" 배너 */
+        val pickBanner: String? = null,
     )
 
     private fun computeV31Reports(
@@ -818,8 +865,55 @@ class OverlayService : Service() {
         val anvil = if (state.anvilOffers.size >= 2 && itemReport != null) runCatching {
             AnvilChoiceEvaluator(catalog).evaluate(state.anvilOffers, itemReport, rerollAvailable = true)
         }.getOrNull() else null
+
+        // v3.2: 조각 모루 4지선다(65263) — 현재 덱 부족 조각 수요로 4개 점수화
+        val componentAnvil = if (state.componentAnvilOffers.size >= 2) runCatching {
+            ComponentAnvilAdvisor(catalog).evaluate(state.componentAnvilOffers, itemReport)
+        }.getOrNull() else null
+
+        // v3.2: 상점 5칸(65255) — 목표 덱 · 템홀더 · 해금 징검다리 기준 구매 가이드
+        val shop = if (state.shopOffers.isNotEmpty()) runCatching {
+            ShopPickAdvisor(g).evaluate(state.shopOffers, topComp, transition, unlock, result.input.units)
+        }.getOrNull() else null
+
+        // v3.2: 증강 3장 리롤 루트(접힌 배지 1줄에 사용)
+        val augment = if (state.augmentOffers.isNotEmpty()) runCatching {
+            val arch = topComp?.let {
+                if (it.archetype.isNotBlank()) it.archetype else MetaMatcher.compArchetype(it)
+            }
+            augmentAdvisor?.planSlots(state.augmentOffers, arch, state.stage, rerollAvailable = true)
+        }.getOrNull() else null
+
         val next = NextActionHint.compose(itemReport, transition, unlock)
-        return V31Reports(itemReport, special, transition, unlock, anvil, next)
+        val pillLine = PillActionFormatter.compose(state, augment, anvil, componentAnvil, shop, next)
+        val pickBanner = composePickBanner(state, augment, anvil, componentAnvil, shop)
+        return V31Reports(itemReport, special, transition, unlock, anvil, componentAnvil, shop, augment, next, pillLine, pickBanner)
+    }
+
+    /** v3.2: 펼친 `추천` 탭 상단에 띄우는 "지금 뭘 집을지" 배너(모달/상점이 쓰였을 때만). */
+    private fun composePickBanner(
+        state: DetectedGameState,
+        augment: AugmentRerollPlan?,
+        anvil: AnvilEvaluation?,
+        componentAnvil: ComponentAnvilPlan?,
+        shop: ShopPickPlan?,
+    ): String? {
+        if (state.augmentOffers.isNotEmpty() && augment != null && augment.slots.isNotEmpty()) {
+            val best = augment.slots.firstOrNull { it.slot == augment.keepSlot } ?: augment.slots.maxByOrNull { it.rec.score } ?: augment.slots.first()
+            val name = best.rec.augment?.displayName?.takeIf { it.isNotBlank() } ?: best.rec.offeredText
+            return "✨ 증강 선택: #${best.slot} $name — ${augment.routeKo}"
+        }
+        if (anvil != null && anvil.choices.isNotEmpty()) {
+            return anvil.bannerTextKo() + "\n" + anvil.rerollAdviceKo
+        }
+        if (componentAnvil != null && componentAnvil.choices.isNotEmpty()) {
+            val picks = componentAnvil.choices.joinToString(" | ") { c -> "#${c.rank} ${c.nameKo}(${c.reasonKo})" }
+            return "🧰 조각 모루 — $picks"
+        }
+        if (shop != null && state.shopOffers.isNotEmpty()) {
+            return shop.detailKo
+        }
+        return null
     }
 
     private fun bindResult(result: MatchResult, state: DetectedGameState, meta: LoadedMeta) {
@@ -863,6 +957,10 @@ class OverlayService : Service() {
             tvBadgeContest?.visibility = View.GONE
         }
 
+        // v3.2: 접힌 배지 두 번째 줄 — 지금 뭘 집을지 1줄 액션(증강 / 모루 / 조각 모루 / 상점 / 기본 초밥·템홀더·해금)
+        tvBadgeAction?.text = v31.pillLine ?: ""
+        tvBadgeAction?.visibility = if (v31.pillLine.isNullOrBlank()) View.GONE else View.VISIBLE
+
         // 2) 헤더/상태줄
         tvHeaderTitle?.text = getString(R.string.overlay_title)
         tvMetaInfo?.text = metaInfoText(result)
@@ -879,6 +977,10 @@ class OverlayService : Service() {
 
         // 3) 조합 가능 칩 + 상태 칩
         bindChips(result, state, top, tracker)
+
+        // v3.2: 추천 탭 상단 "뭘 집을지" 배너 (증강 / 모루 / 조각 모루 / 상점이 감지된 프레임에서만)
+        tvPickBanner?.text = v31.pickBanner ?: ""
+        tvPickBanner?.visibility = if (v31.pickBanner.isNullOrBlank()) View.GONE else View.VISIBLE
 
         // 4) 운영 한 줄 힌트
         val tempo = TempoAdvisor.tip(state.stage, state.level, state.gold, top?.archetype)

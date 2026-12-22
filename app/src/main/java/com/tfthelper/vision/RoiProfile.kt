@@ -56,8 +56,20 @@ object RoiNames {
     /** v2: 증강 선택 화면(3장 카드) 중앙 영역 — 휴리스틱 ROI(status=heuristic). */
     const val AUGMENT_CARDS = "augment_cards"
 
-    /** v3.1: 모루(유물/빛나는 아이템) 3~4지선다 중앙 모달 — 실스샷 없이 추정한 미보정 휴리스틱 ROI. */
+    /** v3.1: 모루(유물/빛나는 아이템) 3~4지선다 중앙 모달 — v3.2 에서 실스샷 65263(상단 하프)으로 보정. */
     const val ANVIL_CARDS = "anvil_cards"
+
+    /** v3.2: 상점 5칸의 챔피언 이름 스트립 (65255 실스샷에서 보정). */
+    const val SHOP_CARDS = "shop_cards"
+
+    /** v3.2: 우측 기물 정보창(대기석/보드 기물 탭) 이름 스트립 (65271/65273 실스샷에서 보정). */
+    const val UNIT_INFO_PANEL = "unit_info_panel"
+
+    /** v3.2: 좌하단 레벨 배지 숫자 원형 (65261/65271 실스샷에서 보정). */
+    const val LEVEL_BADGE = "level_badge"
+
+    /** v3.2: 우하단 골드 동전 숫자 (65255/65261/65271 실스샷에서 보정). */
+    const val GOLD_VALUE = "gold_value"
 
     /** v3: 피해량 창 헤더(왼쪽 = 상대 닉네임 / 오른쪽 = 유저 닉네임) — 실스샷 2장에서 추정한 OCR용 ROI. */
     const val DAMAGE_HEADER_LEFT = "damage_header_left"
@@ -79,6 +91,10 @@ object RoiNames {
         ANVIL_CARDS,
         DAMAGE_HEADER_LEFT,
         DAMAGE_HEADER_RIGHT,
+        SHOP_CARDS,
+        UNIT_INFO_PANEL,
+        LEVEL_BADGE,
+        GOLD_VALUE,
     )
 }
 

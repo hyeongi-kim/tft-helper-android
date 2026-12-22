@@ -24,6 +24,12 @@ data class DetectedGameState(
     val augmentOffers: List<String> = emptyList(),
     /** v3.1: 모루(유물/빛나는 아이템) 3~4지선다에서 엄격 매칭된 실데이터 아이템 이름. 2개 이상일 때만 채운다. */
     val anvilOffers: List<String> = emptyList(),
+    /** v3.2: 상점 5칸 이어 스트립에서 엄격 매칭된 챔피언 한글 이름(슬롯 순서). */
+    val shopOffers: List<String> = emptyList(),
+    /** v3.2: 우측 기물 정보창(대기석/보드 기물 탭)에서 읽은 기물 한글 이름. */
+    val unitInfoName: String? = null,
+    /** v3.2: 조각 모루 4지선다에서 엄격 매칭된 조각 이름(예: 거인의 허리띠/연습용 장갑/쇠사슬 조끼/곡궁). 2개 이상일 때만 채운다. */
+    val componentAnvilOffers: List<String> = emptyList(),
     /** 스카우팅으로 관찰한 상대 보드/특성 (v2 ContestTracker 입력). */
     val opponents: List<OpponentObservation> = emptyList(),
     /** 0.0~1.0 인식 신뢰도(선택). */
@@ -377,6 +383,19 @@ interface OcrHooks {
     /** v3.1: `anvil_cards` 크롭(모루/빛나는 아이템 3~4지선다)에서 엄격 매칭된 아이템 이름. */
     fun readAnvilOffers(crop: Bitmap): List<String> = emptyList()
 
+    /** v3.2: `anvil_cards` 크롭 한 번의 OCR 로 (유물/빛나는 아이템, 조각 모루 4지선다) 를 함께 읽는다. */
+    fun readAnvilOffersBoth(crop: Bitmap): Pair<List<String>, List<String>> =
+        readAnvilOffers(crop) to emptyList()
+
+    /** v3.2: `shop_cards` 크롭(상점 5칸 이어 스트립)에서 엄격 매칭된 챔피언 한글 이름. */
+    fun readShopOffers(crop: Bitmap): List<String> = emptyList()
+
+    /** v3.2: `unit_info_panel` 크롭(기물 정보창 이어 스트립)에서 엄격 매칭된 기물 한글 이름 1개. */
+    fun readUnitInfoName(crop: Bitmap): String? = null
+
+    /** v3.2: `anvil_cards` 크롭(조각 모루 4지선다)에서 엄격 매칭된 조각 이름. */
+    fun readComponentOffers(crop: Bitmap): List<String> = emptyList()
+
     /** v3: 피해량 창 헤더(닉네임/체력) 크롭의 텍스트. 패널 소유자 판별([PanelOwnershipResolver])에 쓴다. */
     fun readHeaderText(crop: Bitmap): String? = null
 
@@ -456,10 +475,14 @@ class MlKitFrameAnalyzer(
         val stage = rois.crop(frame, RoiNames.STAGE_ROUND)?.let { ocrHooks.readStageRound(it) }
         if (stage != null) confidences.add(0.8f) else notes.add("stage_round 미인식")
 
-        val level = rois.crop(frame, RoiNames.LEVEL_XP)?.let { ocrHooks.readLevel(it) }
+        // v3.2: 레벨은 좌하단 레벨 배지 숫자 원(level_badge)을 우선, 없으면 기존 level_xp 크롭으로 폴백
+        val level = (rois.crop(frame, RoiNames.LEVEL_BADGE)?.let { ocrHooks.readLevel(it) })
+            ?: rois.crop(frame, RoiNames.LEVEL_XP)?.let { ocrHooks.readLevel(it) }
         if (level != null) confidences.add(0.8f) else notes.add("level_xp 미인식")
 
-        val gold = rois.crop(frame, RoiNames.GOLD_STREAK)?.let { ocrHooks.readGold(it) }
+        // v3.2: 골드는 우하단 동전 숫자(gold_value)를 우선, 없으면 기존 gold_streak 크롭으로 폴백
+        val gold = (rois.crop(frame, RoiNames.GOLD_VALUE)?.let { ocrHooks.readGold(it) })
+            ?: rois.crop(frame, RoiNames.GOLD_STREAK)?.let { ocrHooks.readGold(it) }
         if (gold != null) confidences.add(0.7f) else notes.add("gold_streak 미인식")
 
         val synergyCrop = rois.crop(frame, RoiNames.SYNERGY_PANEL)
@@ -517,10 +540,11 @@ class MlKitFrameAnalyzer(
             notes.add(oppScanSummary)
         }
 
-        // 증강 선택 화면(3장) — 증강은 2-1 / 3-2 / 4-2 에만 나오므로 그 스테이지(또는 스테이지 미인식)일 때만 OCR 한다.
-        // (매 프레임 중앙 영역 OCR 부담을 줄이고, 다른 스테이지의 잡음 매칭을 막는다)
-        val augmentOffers = if (stage == null || stage in AUGMENT_STAGES) {
-            rois.crop(frame, RoiNames.AUGMENT_CARDS)?.let { ocrHooks.readAugmentOffers(it) } ?: emptyList()
+        // v3.2: 증강 선택 화면(3장) — v3.1 의 스테이지(2-1/3-2/4-2) 제한은 톡톡이의 시험(1-5 증강)을 놓쳐서 제거하고,
+        // 카드 영역이 어두운 모달 배경인지(픽셀 게이트)로만 거른다. 모달이 없으면 OCR 자체를 하지 않는다.
+        val augmentCrop = rois.crop(frame, RoiNames.AUGMENT_CARDS)
+        val augmentOffers = if (augmentCrop != null && VisionGates.looksLikeAugmentModal(augmentCrop.toRgbImage())) {
+            ocrHooks.readAugmentOffers(augmentCrop)
         } else {
             emptyList()
         }
@@ -529,18 +553,49 @@ class MlKitFrameAnalyzer(
             notes.add("증강 선택 감지: ${augmentOffers.joinToString(", ")}")
         }
 
-        // v3.1: 모루(유물/빛나는 아이템) 선택 화면 — 같은 중앙 모달 영역을 OCR 하고,
-        // lolchess 실데이터 유물/빛나는 아이템 한국어 이름과 엄격 일치하는 2개 이상이 잡힐 때만 채택한다.
-        // (ROI anvil_cards 는 실스샷이 없어 휴리스틱/미보정 — 오매칭 방지를 위해 후보가 2개 미만이면 버린다)
-        val anvilRaw = if (augmentOffers.isEmpty()) {
-            rois.crop(frame, RoiNames.ANVIL_CARDS)?.let { ocrHooks.readAnvilOffers(it) } ?: emptyList()
+        // v3.2: 모루 모달(상단 하프, 65263) — 한 번의 OCR 로 유물/빛나는 아이템(엄격)과 조각 모루 4지선다(엄격)를 함께 읽는다.
+        // 픽셀 게이트(어두운 모달 배경)를 통과하고, 증강 모달이 아닐 때만 시도.
+        var anvilOffers: List<String> = emptyList()
+        var componentAnvilOffers: List<String> = emptyList()
+        if (augmentOffers.isEmpty()) {
+            val anvilCrop = rois.crop(frame, RoiNames.ANVIL_CARDS)
+            if (anvilCrop != null && VisionGates.looksLikeAnvilModal(anvilCrop.toRgbImage())) {
+                val (specialRaw, componentRaw) = ocrHooks.readAnvilOffersBoth(anvilCrop)
+                anvilOffers = if (specialRaw.size >= 2) specialRaw else emptyList()
+                componentAnvilOffers = if (componentRaw.size >= 2) componentRaw else emptyList()
+            }
+        }
+        if (anvilOffers.isNotEmpty()) {
+            confidences.add(0.6f)
+            notes.add("모루/빛나는 아이템 선택 감지: ${anvilOffers.joinToString(", ")}")
+        }
+        if (componentAnvilOffers.isNotEmpty()) {
+            confidences.add(0.6f)
+            notes.add("조각 모루 선택 감지: ${componentAnvilOffers.joinToString(", ")}")
+        }
+
+        // v3.2: 상점 5칸 이어 스트립(65255) — 픽셀 게이트 통과 시에만 엄격 한국어 챔피언 이름 OCR
+        val shopCrop = rois.crop(frame, RoiNames.SHOP_CARDS)
+        val shopOffers = if (shopCrop != null && VisionGates.looksLikeShopStrip(shopCrop.toRgbImage())) {
+            ocrHooks.readShopOffers(shopCrop)
         } else {
             emptyList()
         }
-        val anvilOffers = if (anvilRaw.size >= 2) anvilRaw else emptyList()
-        if (anvilOffers.isNotEmpty()) {
+        if (shopOffers.isNotEmpty()) {
             confidences.add(0.6f)
-            notes.add("모루/빛나는 아이템 선택 감지(휴리스틱 ROI): ${anvilOffers.joinToString(", ")}")
+            notes.add("상점 감지: ${shopOffers.joinToString(", ")}")
+        }
+
+        // v3.2: 우측 기물 정보창(대기석/보드 기물 탭, 65271/65273) — 픽셀 게이트 통과 시에만 엄격 이름 OCR
+        val unitInfoCrop = rois.crop(frame, RoiNames.UNIT_INFO_PANEL)
+        val unitInfoName = if (unitInfoCrop != null && VisionGates.looksLikeUnitInfoStrip(unitInfoCrop.toRgbImage())) {
+            ocrHooks.readUnitInfoName(unitInfoCrop)
+        } else {
+            null
+        }
+        if (unitInfoName != null) {
+            confidences.add(0.65f)
+            notes.add("기물 정보창 감지: $unitInfoName")
         }
 
         val units = (synergyUnits + boardUnits).distinct()
@@ -548,6 +603,24 @@ class MlKitFrameAnalyzer(
 
         if (units.isEmpty() && items.isEmpty() && components.isEmpty() && stage == null && level == null && gold == null) {
             notes.add("OCR 결과가 비어 있어요 — 화면을 TFT로 전환하거나 데모 모드를 확인하세요")
+        }
+
+        // v3.2: 상대 보드 관찰은 상대 닉네임이 실제로 읽혔을 때만(진짜 PvP).
+        // 양쪽 헤더가 '가한 피해량'뿐인 PvE/연습 모드(65265 등)의 좌우 열을 상대 보드로 오인하지 않는다.
+        val opponentNickname = ownership.opponentNickname?.takeIf { it.isNotBlank() }
+        val opponents = if (opponentUnits.isEmpty() || opponentNickname == null) {
+            if (opponentUnits.isNotEmpty()) {
+                notes.add("상대 닉네임 미감지 → 상대 보드 관찰에서 제외 (PvE/연습 모드 추정)")
+            }
+            emptyList()
+        } else {
+            listOf(
+                OpponentObservation(
+                    nickname = opponentNickname,
+                    units = opponentUnits,
+                    stage = stage,
+                )
+            )
         }
 
         return DetectedGameState(
@@ -560,13 +633,10 @@ class MlKitFrameAnalyzer(
             traits = traits.distinct(),
             augmentOffers = augmentOffers.distinct(),
             anvilOffers = anvilOffers.distinct(),
-            opponents = if (opponentUnits.isEmpty()) emptyList() else listOf(
-                OpponentObservation(
-                    nickname = ownership.opponentNickname ?: "관찰 상대",
-                    units = opponentUnits,
-                    stage = stage,
-                )
-            ),
+            shopOffers = shopOffers.distinct(),
+            unitInfoName = unitInfoName,
+            componentAnvilOffers = componentAnvilOffers.distinct(),
+            opponents = opponents,
             confidence = confidence,
             source = name,
             notes = notes,

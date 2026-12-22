@@ -203,8 +203,15 @@ class AugmentAdvisor(private val book: AugmentBook) {
     fun matchOne(raw: String, strict: Boolean = false): AugmentInfo? {
         val key = AugmentBook.normalize(raw)
         if (key.isEmpty()) return null
-        if (key.length < 3) return null
         book.byId(raw.trim())?.let { return it }
+        if (key.length < 3) {
+            // v3.2: 2글자 증강 이름(예: "돈독" — 65269 실스샷)도 정확 일치하면 채택한다.
+            // (부분 포함·퍼지 매칭은 막아 오매칭을 방지)
+            for ((candidateKey, info) in book.entries()) {
+                if (candidateKey == key) return info
+            }
+            return null
+        }
         var best: AugmentInfo? = null
         var bestScore = 0.0
         for ((candidateKey, info) in book.entries()) {

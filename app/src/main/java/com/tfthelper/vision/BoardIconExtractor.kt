@@ -15,6 +15,8 @@ data class PanelScanResult(
     val boxes: List<PixelBox>,
     /** 박스 순서대로의 매칭 결과(임계값 미달 포함). */
     val matches: List<IconMatch>,
+    /** v3.2: ROI 에 피해량 패널 헤더(짙은 청록 배경)가 있는지. false 면 패널이 닫혔거나 모달에 가려진 것. */
+    val panelPresent: Boolean = true,
 ) {
     val accepted: List<IconMatch> get() = matches.filter { it.accepted }
     val rejected: List<IconMatch> get() = matches.filter { !it.accepted }
@@ -39,12 +41,17 @@ data class ItemBenchScanResult(
  * v3: 게임 화면 ROI(픽셀 버퍼)에서 **2D 초상화 카드 / 아이템 슬롯을 찾아내고**(검출),
  * 각각을 잘라 [IconTemplateMatcher] 로 매칭한다. 순수 Kotlin(Android 의존성 없음).
  *
- * 검출 규칙 (실스샷 2048×945 4장에서 확인·튜닝)
- *  - 피해량 창(damage_left/damage_right): 패널 배경(어두운 청록 RGB 18,33,36)과 다른 픽셀을 "내용"으로 보고
- *    ① 가로 0.16×ROI폭 크기의 창을 슬라이드해 세로로 가장 길게 내용이 찬 x(초상화 열)를 찾고
- *    ② 그 열에서 상하로 이어진 내용 밴드를 초상화 박스로 본다.
- *    → 애니메이션 중이라 행 높이가 35~47px 로 들쭉날쭉해도(스크린샷 222) 박스 위치를 고정 좌표 없이 찾는다.
- *  - 아이템 창(item_bench): 슬롯의 **금색 테두리**(수평선 → 세로 테두리 열)를 찾아 2열×5행 슬롯을 복원한다.
+ * 검출 규칙 (실스샷 2048×945 4장 + v3.2 신규 10장에서 확인·튜닝)
+ *  - 피해량 창(damage_left/damage_right):
+ *    ⓪ **패널 헤더 게이트**([hasPanelHeader]): ROI 상단 밴드의 짙은 청록 배경 비율이 0.70 이상일 때만 패널이 열린 것으로 본다.
+ *       (상점/점수판/기물 정보창을 피해량 창으로 오인해 초상화를 잘못 읽는 것을 막는다)
+ *    ① 헤더 밴드(상위 12.5%)를 마스킹한 "내용" 마스크로 가로 0.16×ROI폭 창을 슬라이드해 세로로 가장 길게 찬 x(초상화 열)를 찾고
+ *    ② 전체 열 run 중 폭이 ROI 폭의 8~40% 인 것에서 창과 겹침이 가장 큰 run(초상화 열)을 고른다.
+ *    ③ 그 열에서 상하로 이어진 내용 밴드를 초상화 박스로 본다. 두 줄이 맞닿아 병합된 밴드(높이 > 1.32×열폭)는
+ *       내용이 가장 적은 행(계곡)에서 재귀적으로 쪼갠다(65265 2·3행, 65265 좌측 1·2행).
+ *  - 모달에 가려 어둡게 변한 패널(증강 모달 65267)은 헤더 배경 밝기에서 추정한 배율(scale < 0.90)로
+ *    내용 임계값을 낮춘다(adaptive).
+ *  - 아이템 창(item_bench): 슬롯의 **금색 테두리**(수평선 → 세로 테두리 열)를 찾아 1열×5행 / 2열×5행 슬롯을 복원한다.
  *    (아이템 창 뒤 게임 배경이 밝은 하늘인 스크린샷 218 에서도 동작)
  *  - 초상화 크롭: 테두리 4.5% 안쪽, 위쪽 62% 구간(성급 ★ 배지 제외)을 변형 3개(세로 시작 0/18/30%)로 자른다.
  *  - 아이템 크롭: 테두리 5% 안쪽 전체(아이콘이 그대로 들어옴).
@@ -53,40 +60,160 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
 
     // ------------------------------------------------------------------ 피해량 창
 
+    /** v3.2: ROI 상단 밴드(높이 1.5%~11.5%, 가로 5%~95%)의 짙은 청록 패널 배경 비율. */
+    fun panelHeaderTealFraction(roi: RgbImage): Float {
+        val w = roi.width
+        val h = roi.height
+        if (w < 16 || h < 16) return 0f
+        val y0 = (0.015f * h).toInt().coerceIn(0, h - 1)
+        val y1 = (0.115f * h).toInt().coerceIn(y0 + 1, h)
+        val x0 = (0.05f * w).toInt().coerceIn(0, w - 1)
+        val x1 = (0.95f * w).toInt().coerceIn(x0 + 1, w)
+        var teal = 0
+        var total = 0
+        for (y in y0 until y1) {
+            val base = y * w
+            for (x in x0 until x1) {
+                if (isPanelTeal(roi.pixels[base + x])) teal++
+                total++
+            }
+        }
+        return if (total == 0) 0f else teal.toFloat() / total
+    }
+
+    /** v3.2: 피해량 패널 헤더(짙은 청록 배경)가 보이는지. 상점/정보창/닫힘 화면은 false. */
+    fun hasPanelHeader(roi: RgbImage): Boolean {
+        val header = panelHeaderTealFraction(roi)
+        if (header >= PANEL_HEADER_MIN_TEAL) return true
+        // v3.1 이하 왼쪽 열 크롭 호환: ROI 왼쪽에 게임 배경이 일부 끼어 헤더 비율이 낮아진 경우
+        // (헤더 55% 이상 + ROI 전체의 짙은 청록 비율 40% 이상이면 패널로 본다)
+        return header >= LEGACY_HEADER_MIN_TEAL && panelTealFraction(roi) >= LEGACY_FULL_MIN_TEAL
+    }
+
+    /** v3.2: ROI 전체의 짙은 청록 패널 배경 비율. */
+    fun panelTealFraction(roi: RgbImage): Float {
+        val n = roi.pixels.size
+        if (n == 0) return 0f
+        var teal = 0
+        for (p in roi.pixels) if (isPanelTeal(p)) teal++
+        return teal.toFloat() / n
+    }
+
+    /**
+     * v3.2: 헤더 밴드의 패널 배경 밝기 배율(1.0 = 정상 21,32,34 · 0.79 = 증강 모달에 어둡게 가림).
+     * 청록 픽셀이 거의 없으면 1.0.
+     */
+    internal fun panelDimScale(roi: RgbImage): Float {
+        val w = roi.width
+        val h = roi.height
+        if (w < 16 || h < 16) return 1f
+        val y0 = (0.015f * h).toInt().coerceIn(0, h - 1)
+        val y1 = (0.115f * h).toInt().coerceIn(y0 + 1, h)
+        val x0 = (0.05f * w).toInt().coerceIn(0, w - 1)
+        val x1 = (0.95f * w).toInt().coerceIn(x0 + 1, w)
+        val scales = ArrayList<Float>()
+        for (y in y0 until y1) {
+            val base = y * w
+            for (x in x0 until x1) {
+                val c = roi.pixels[base + x]
+                if (isPanelTeal(c)) {
+                    val r = (c shr 16) and 0xFF
+                    val g = (c shr 8) and 0xFF
+                    val b = c and 0xFF
+                    scales.add((r + g + b) / 87f)
+                }
+            }
+        }
+        if (scales.size < 10) return 1f
+        scales.sort()
+        return scales[scales.size / 2]
+    }
+
+    /** v3.2: 패널 배경 기준 내용 마스크(모달에 가려 어두우면 그만큼 임계값을 낮춘다). */
+    private fun buildContentMask(roi: RgbImage): BooleanArray {
+        val w = roi.width
+        val h = roi.height
+        val out = BooleanArray(w * h)
+        val scale = panelDimScale(roi)
+        if (scale < DIM_SCALE_THRESHOLD) {
+            val bg = panelHeaderBackground(roi) ?: intArrayOf(BG_R, BG_G, BG_B)
+            val diffTh = CONTENT_DIFF * scale
+            val maxTh = CONTENT_MAX * scale
+            for (i in out.indices) {
+                val c = roi.pixels[i]
+                val r = (c shr 16) and 0xFF
+                val g = (c shr 8) and 0xFF
+                val b = c and 0xFF
+                out[i] = abs(r - bg[0]) + abs(g - bg[1]) + abs(b - bg[2]) > diffTh || maxOf(r, g, b) > maxTh
+            }
+        } else {
+            for (i in out.indices) out[i] = isContent(roi.pixels[i])
+        }
+        return out
+    }
+
+    private fun panelHeaderBackground(roi: RgbImage): IntArray? {
+        val w = roi.width
+        val h = roi.height
+        if (w < 16 || h < 16) return null
+        val y0 = (0.015f * h).toInt().coerceIn(0, h - 1)
+        val y1 = (0.115f * h).toInt().coerceIn(y0 + 1, h)
+        val x0 = (0.05f * w).toInt().coerceIn(0, w - 1)
+        val x1 = (0.95f * w).toInt().coerceIn(x0 + 1, w)
+        val rs = ArrayList<Int>()
+        val gs = ArrayList<Int>()
+        val bs = ArrayList<Int>()
+        for (y in y0 until y1) {
+            val base = y * w
+            for (x in x0 until x1) {
+                val c = roi.pixels[base + x]
+                if (isPanelTeal(c)) {
+                    rs.add((c shr 16) and 0xFF)
+                    gs.add((c shr 8) and 0xFF)
+                    bs.add(c and 0xFF)
+                }
+            }
+        }
+        if (rs.size < 10) return null
+        rs.sort()
+        gs.sort()
+        bs.sort()
+        val mid = rs.size / 2
+        return intArrayOf(rs[mid], gs[mid], bs[mid])
+    }
+
     fun detectPortraitBoxes(roi: RgbImage): List<PixelBox> {
         val w = roi.width
         val h = roi.height
-        val content = BooleanArray(w * h)
-        for (y in 0 until h) {
+        val content = buildContentMask(roi)
+        // v3.2: 헤더 밴드(상위 12.5%)는 초상화 탐색에서 제외한다(가한 피해량 텍스트 오검출 방지)
+        val headerRows = (HEADER_MASK_FRAC * h).toInt().coerceIn(0, h)
+        for (y in 0 until headerRows) {
             val rowBase = y * w
-            for (x in 0 until w) {
-                if (isContent(roi.pixels[rowBase + x])) content[rowBase + x] = true
-            }
+            for (x in 0 until w) content[rowBase + x] = false
         }
         val bw = (0.16f * w).roundToInt().coerceAtLeast(8)
         if (bw >= w) return emptyList()
 
-        // 행별 누적합 → 창 합산
-        val prefix = IntArray(h * (w + 1))
-        for (y in 0 until h) {
-            var acc = 0
-            val pBase = y * (w + 1)
-            val cBase = y * w
-            for (x in 0 until w) {
-                if (content[cBase + x]) acc++
-                prefix[pBase + x + 1] = acc
-            }
-        }
         val need = ceil(DENS * bw).toInt()
         val windows = w - bw + 1
+        // 창 x0 별 행별 내용 수
+        val cnts = Array(windows) { IntArray(h) }
+        for (x0 in 0 until windows) {
+            val arr = cnts[x0]
+            for (y in 0 until h) {
+                val base = y * w
+                var c = 0
+                for (x in x0 until x0 + bw) if (content[base + x]) c++
+                arr[y] = c
+            }
+        }
         var bestX = 0
         var bestScore = -1
         for (x0 in 0 until windows) {
             var cnt = 0
-            for (y in 0 until h) {
-                val pBase = y * (w + 1)
-                if (prefix[pBase + x0 + bw] - prefix[pBase + x0] >= need) cnt++
-            }
+            val arr = cnts[x0]
+            for (y in 0 until h) if (arr[y] >= need) cnt++
             if (cnt > bestScore) {
                 bestScore = cnt
                 bestX = x0
@@ -94,70 +221,64 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         }
         if (bestScore <= 0) return emptyList()
 
-        // x0 열에서 내용이 찬 행들
+        // bestX 창에서 내용이 찬 행들
         val rows = ArrayList<Int>()
-        for (y in 0 until h) {
-            val pBase = y * (w + 1)
-            if (prefix[pBase + bestX + bw] - prefix[pBase + bestX] >= need) rows.add(y)
-        }
+        for (y in 0 until h) if (cnts[bestX][y] >= need) rows.add(y)
         if (rows.isEmpty()) return emptyList()
 
-        // 열 범위 정제: 내용이 있는 열들(colCnt >= 30% rows) 중 창과 가장 겹치는 연속 구간
+        // v3.2: 전체 ROI 의 열 run 중 폭이 8%~40% 인 것에서 창과 겹침이 가장 큰 run 을 초상화 열로 채택
         val colCnt = IntArray(w)
         for (y in rows) {
             val cBase = y * w
             for (x in 0 until w) if (content[cBase + x]) colCnt[x]++
         }
-        val minCol = (0.30f * rows.size).toInt().coerceAtLeast(1)
-        val lo = maxOf(0, bestX - 8)
-        val hi = minOf(w, bestX + bw + 8)
+        val minCol = (0.45f * rows.size).toInt().coerceAtLeast(1)
+        val minRunW = maxOf(8, (0.08f * w).toInt())
+        val maxRunW = maxOf(minRunW + 1, (0.40f * w).toInt())
         var bestRunStart = -1
         var bestRunEnd = -1
         var bestOverlap = -1
         var bestCenterDist = Int.MAX_VALUE
         var runStart = -1
-        var x = lo
-        while (x <= hi) {
-            if (x < hi && colCnt[x] >= minCol) {
+        for (x in 0..w) {
+            val on = x < w && colCnt[x] >= minCol
+            if (on) {
                 if (runStart < 0) runStart = x
             } else if (runStart >= 0) {
                 val runEnd = x
-                val overlap = maxOf(0, minOf(runEnd, bestX + bw) - maxOf(runStart, bestX))
-                val centerDist = abs((runStart + runEnd) / 2 - (bestX + bw / 2))
-                if (overlap > bestOverlap || (overlap == bestOverlap && centerDist < bestCenterDist)) {
-                    bestOverlap = overlap
-                    bestCenterDist = centerDist
-                    bestRunStart = runStart
-                    bestRunEnd = runEnd
+                val rw = runEnd - runStart
+                if (rw in minRunW until maxRunW) {
+                    val overlap = maxOf(0, minOf(runEnd, bestX + bw) - maxOf(runStart, bestX))
+                    val centerDist = abs((runStart + runEnd) / 2 - (bestX + bw / 2))
+                    if (overlap > bestOverlap || (overlap == bestOverlap && centerDist < bestCenterDist)) {
+                        bestOverlap = overlap
+                        bestCenterDist = centerDist
+                        bestRunStart = runStart
+                        bestRunEnd = runEnd
+                    }
                 }
                 runStart = -1
             }
-            x++
         }
         if (bestRunStart < 0) return emptyList()
-        var x1 = bestRunStart
-        var x2 = bestRunEnd
-        if (x2 - x1 > 1.15f * bw) {
-            val c = bestX + bw / 2
-            val half = (0.52f * bw).roundToInt()
-            x1 = maxOf(x1, c - half)
-            x2 = minOf(x2, c - half + 2 * half)
-        }
+        val x1 = bestRunStart
+        val x2 = bestRunEnd
         val boxW = x2 - x1
         if (boxW < 8) return emptyList()
 
-        // 행 밴드 (간격 ≤ 2px 인 밴드는 합침)
+        // 행별 내용 수(선택한 열 안)
+        val rc = IntArray(h)
+        for (y in 0 until h) {
+            val base = y * w
+            var c = 0
+            for (x in x1 until x2) if (content[base + x]) c++
+            rc[y] = c
+        }
         val rowNeed = DENS * boxW
         val bands = ArrayList<IntArray>()
         var bandStart = -1
         for (y in 0..h) {
-            var on = false
-            if (y < h) {
-                var cnt = 0
-                val cBase = y * w
-                for (xx in x1 until x2) if (content[cBase + xx]) cnt++
-                on = cnt >= rowNeed
-            }
+            val on = y < h && rc[y] >= rowNeed
             if (on) {
                 if (bandStart < 0) bandStart = y
             } else if (bandStart >= 0) {
@@ -173,10 +294,38 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         }
         val boxes = ArrayList<PixelBox>()
         for (band in bands) {
-            val hh = band[1] - band[0]
-            if (hh >= 0.55f * boxW && hh <= 1.5f * boxW) boxes.add(PixelBox(x1, band[0], x2, band[1]))
+            for (seg in splitTallBand(band[0], band[1], boxW, rc)) {
+                val hh = seg[1] - seg[0]
+                if (hh >= 0.60f * boxW && hh <= 1.55f * boxW) boxes.add(PixelBox(x1, seg[0], x2, seg[1]))
+            }
         }
         return boxes
+    }
+
+    /**
+     * v3.2: 높이가 열폭의 1.32배를 넘는 밴드(두 줄이 성급 배지 등으로 맞닿아 병합됨)를
+     * 가운데 구간의 내용 최소 행(계곡)에서 재귀적으로 쪼갠다.
+     */
+    private fun splitTallBand(top: Int, bottom: Int, boxW: Int, rc: IntArray): List<IntArray> {
+        val height = bottom - top
+        if (height <= 1.32f * boxW) return listOf(intArrayOf(top, bottom))
+        val margin = (0.65f * boxW).roundToInt()
+        val m0 = top + margin
+        val m1 = bottom - margin
+        if (m1 <= m0) return listOf(intArrayOf(top, bottom))
+        var cut = m0
+        var minVal = Int.MAX_VALUE
+        for (y in m0 until m1) {
+            if (rc[y] < minVal) {
+                minVal = rc[y]
+                cut = y
+            }
+        }
+        if (minVal >= 0.80f * boxW) return listOf(intArrayOf(top, bottom))
+        val out = ArrayList<IntArray>(2)
+        out.addAll(splitTallBand(top, cut + 1, boxW, rc))
+        out.addAll(splitTallBand(cut + 1, bottom, boxW, rc))
+        return out
     }
 
     /** 초상화 박스 → 세로 변형 3개(시작 0% / 18% / 30%, 높이 62%×안쪽 폭) 크롭. */
@@ -199,12 +348,16 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
     }
 
     fun scanDamagePanel(roi: RgbImage): PanelScanResult {
+        // v3.2: 패널 헤더가 없으면(상점/점수판/정보창/닫힘) 초상화를 찾지 않는다.
+        if (!hasPanelHeader(roi)) {
+            return PanelScanResult(emptyList(), emptyList(), panelPresent = false)
+        }
         val boxes = detectPortraitBoxes(roi)
         val matches = ArrayList<IconMatch>(boxes.size)
         for (b in boxes) {
             matcher.matchChampion(portraitVariantCrops(roi, b))?.let { matches.add(it) }
         }
-        return PanelScanResult(boxes, matches)
+        return PanelScanResult(boxes, matches, panelPresent = true)
     }
 
     // ------------------------------------------------------------------ 아이템 창
@@ -367,6 +520,16 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
     private fun isGold(r: Int, g: Int, b: Int): Boolean =
         r > 95 && g > 70 && (r - b) >= 40 && (g - b) >= 15 && r >= g - 10 && b < 160
 
+    /** v3.2: 피해량 패널 배경(정상 21,32,34 / 모달에 가린 상태 19,25,25) 판별. */
+    private fun isPanelTeal(argb: Int): Boolean {
+        val r = (argb shr 16) and 0xFF
+        val g = (argb shr 8) and 0xFF
+        val b = argb and 0xFF
+        val normal = abs(r - 21) <= 16 && abs(g - 32) <= 16 && abs(b - 34) <= 16
+        val dimmed = abs(r - 19) <= 10 && abs(g - 25) <= 10 && abs(b - 26) <= 10
+        return normal || dimmed
+    }
+
     data class VariantSpec(val start: Float, val height: Float)
 
     companion object {
@@ -379,6 +542,17 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         const val DENS = 0.55f
         const val INSET_FRAC = 0.045f
         const val GAP = 6
+
+        /** v3.2: 패널 헤더 게이트 임계값(헤더 밴드의 청록 배경 비율). */
+        const val PANEL_HEADER_MIN_TEAL = 0.70f
+        /** v3.2: v3.1 이하 왼쪽 열 크롭 호환용 임계값(헤더 밴드). */
+        const val LEGACY_HEADER_MIN_TEAL = 0.55f
+        /** v3.2: v3.1 이하 왼쪽 열 크롭 호환용 임계값(ROI 전체). */
+        const val LEGACY_FULL_MIN_TEAL = 0.40f
+        /** v3.2: 헤더 밴드 중 초상화 탐색에서 제외할 상단 비율. */
+        const val HEADER_MASK_FRAC = 0.125f
+        /** v3.2: 이 배율 미만이면 모달에 가려 어두워진 패널로 보고 내용 임계값을 낮춘다. */
+        const val DIM_SCALE_THRESHOLD = 0.90f
 
         /** 챔피언 초상화 세로 변형(시작 비율, 높이 비율) — `build_icon_templates.py` 의 CHAMPION_VARIANTS 와 동일 순서. */
         val CHAMPION_VARIANTS: List<VariantSpec> = listOf(

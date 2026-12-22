@@ -54,6 +54,11 @@ class AndroidIconHooks(
         return try {
             val img = crop.toRgbImage()
             val res = extractor.scanDamagePanel(img)
+            if (!res.panelPresent) {
+                // v3.2: 헤더 게이트 — 피해량 창이 닫혔거나 모달/상점에 가려진 프레임
+                summary = "$label: 피해량 창 없음(닫힘/가려짐)"
+                return emptyList()
+            }
             val acceptedText = if (res.accepted.isEmpty()) "없음" else res.accepted.joinToString(", ") { it.nameKo }
             summary = "$label: 초상화 ${res.boxes.size}개 · 채택 ${res.accepted.size} (${acceptedText})"
             if (res.matches.isNotEmpty()) {

@@ -109,11 +109,17 @@ object OcrTextParser {
         val hits = LinkedHashMap<String, TraitHit>()
         for (line in lines) {
             val normLine = normalize(line)
-            if (normLine.length < 2) continue
+            if (normLine.isEmpty()) continue
             for ((normName, key) in traitIndex) {
-                if (normName.length < 2) continue
+                if (normName.isEmpty()) continue
                 if (hits.containsKey(key)) continue
-                if (normLine.contains(normName)) {
+                // v3.2: 1글자 특성 이름(예: "락" — 65255 실스샷)은 줄 전체가 정확히 같을 때만 허용
+                val matched = if (normName.length >= 2) {
+                    normLine.contains(normName)
+                } else {
+                    normLine == normName
+                }
+                if (matched) {
                     val m = COUNT_RE.find(line)
                     val count = m?.groupValues?.get(1)?.toIntOrNull()
                     hits[key] = TraitHit(key, traitNameKo(key), count)
@@ -197,6 +203,67 @@ object OcrTextParser {
         }
         return best
     }
+
+    /**
+     * v3.2: 상점 이름 스트립 / 기물 정보창 / 조각 모루 4지선다에서 **엄격 일치**하는 이름만 뽑는다.
+     *
+     * - 정규화 줄 전체가 이름과 정확히 같거나, 이름 앞부분 + 남는 글자 1자 이하(OCR 꼬리표, 예 "타릭 1")일 때만 채택.
+     * - 한 줄에 여러 이름이 붙어 읽히면(예 "니코 1 올라프 1 카타리나 1") 공백 토큰 1~3개 묶음을 좌→우로 훑어 찾는다.
+     *
+     * @param nameIndex (정규화 이름 → 표시 이름) 목록
+     */
+    fun parseStrictNameOffers(lines: List<String>, nameIndex: List<Pair<String, String>>): List<String> {
+        if (nameIndex.isEmpty()) return emptyList()
+        val map = HashMap<String, String>(nameIndex.size)
+        for ((name, display) in nameIndex) {
+            if (name.length >= 2) map.putIfAbsent(name, display)
+        }
+        if (map.isEmpty()) return emptyList()
+        val found = LinkedHashSet<String>()
+        for (raw in lines) {
+            val line = raw.trim()
+            if (line.isEmpty()) continue
+            val whole = strictNameMatch(line, map)
+            if (whole != null) {
+                found.add(whole)
+                continue
+            }
+            val tokens = line.split(Regex("\\s+")).filter { it.isNotBlank() }
+            var i = 0
+            while (i < tokens.size) {
+                var matched = false
+                val maxN = minOf(3, tokens.size - i)
+                for (n in maxN downTo 1) {
+                    val cand = tokens.subList(i, i + n).joinToString(" ")
+                    val hit = strictNameMatch(cand, map)
+                    if (hit != null) {
+                        found.add(hit)
+                        i += n
+                        matched = true
+                        break
+                    }
+                }
+                if (!matched) i++
+            }
+        }
+        return found.toList()
+    }
+
+    private fun strictNameMatch(candidate: String, map: Map<String, String>): String? {
+        val n = normalize(candidate)
+        if (n.length < 2) return null
+        map[n]?.let { return it }
+        var best: String? = null
+        var bestLen = 0
+        for ((name, display) in map) {
+            if (name.length < 2) continue
+            if (n.startsWith(name) && n.length - name.length <= 1 && name.length > bestLen) {
+                best = display
+                bestLen = name.length
+            }
+        }
+        return best
+    }
 }
 
 /**
@@ -264,6 +331,7 @@ class KoreanMlKitOcrHooks(
     private val guideProvider: () -> BuildGuide? = { null },
     private val augmentMatcher: (String) -> String? = { null },
     private val anvilNameIndexProvider: () -> List<Pair<String, String>> = { emptyList() },
+    private val itemCatalogProvider: () -> com.tfthelper.item.ItemCatalog? = { null },
 ) : OcrHooks {
 
     @Volatile
@@ -319,6 +387,56 @@ class KoreanMlKitOcrHooks(
         if (idx.isEmpty()) return emptyList()
         val lines = engine.recognize(crop).lines
         return OcrTextParser.parseAnvilOffers(lines, idx)
+    }
+
+    /**
+     * v3.2: 모루 크롭 한 번의 OCR 로 유물/빛나는 아이템(엄격)과 조각 모루 4지선다(엄격)를 함께 읽는다.
+     */
+    override fun readAnvilOffersBoth(crop: Bitmap): Pair<List<String>, List<String>> {
+        val lines = engine.recognize(crop).lines
+        val special = if (anvilNameIndexProvider().isNotEmpty()) {
+            OcrTextParser.parseAnvilOffers(lines, anvilNameIndexProvider())
+        } else {
+            emptyList()
+        }
+        val compIdx = componentDisplayIndex()
+        val comp = if (compIdx.isNotEmpty()) OcrTextParser.parseStrictNameOffers(lines, compIdx) else emptyList()
+        return special to comp
+    }
+
+    /** v3.2: 상점 5칸 이름 스트립 OCR — Set 19 실제 챔피언 한글 이름과 엄격 일치만(슬롯 순서대로). */
+    override fun readShopOffers(crop: Bitmap): List<String> {
+        val idx = championDisplayIndex()
+        if (idx.isEmpty()) return emptyList()
+        val lines = engine.recognize(crop).lines
+        return OcrTextParser.parseStrictNameOffers(lines, idx)
+    }
+
+    /** v3.2: 우측 기물 정보창 이름 스트립 OCR — 엄격 일치 1개(없으면 null). */
+    override fun readUnitInfoName(crop: Bitmap): String? {
+        val idx = championDisplayIndex()
+        if (idx.isEmpty()) return null
+        val lines = engine.recognize(crop).lines
+        return OcrTextParser.parseStrictNameOffers(lines, idx).firstOrNull()
+    }
+
+    /** v3.2: 조각 모루 4지선다 OCR — Set 19 실제 조각 10종 한국어 이름과 엄격 일치만. */
+    override fun readComponentOffers(crop: Bitmap): List<String> {
+        val idx = componentDisplayIndex()
+        if (idx.isEmpty()) return emptyList()
+        val lines = engine.recognize(crop).lines
+        return OcrTextParser.parseStrictNameOffers(lines, idx)
+    }
+
+    private fun championDisplayIndex(): List<Pair<String, String>> {
+        val g = guideProvider() ?: return emptyList()
+        return g.championNameIndex().map { (norm, key) -> norm to (g.champion(key)?.nameKo ?: key) }
+    }
+
+    private fun componentDisplayIndex(): List<Pair<String, String>> {
+        val c = itemCatalogProvider() ?: return emptyList()
+        return c.components.map { com.tfthelper.item.ItemCatalog.normalize(it.nameKo) to it.nameKo }
+            .filter { it.first.isNotEmpty() }
     }
 
     /** v3: 피해량 창 헤더(닉네임 등) 한 줄 텍스트. 줄들을 공백으로 이어 돌려준다. */
