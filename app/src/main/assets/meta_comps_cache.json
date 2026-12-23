@@ -5,15 +5,15 @@
   "set": 19,
   "set_name_ko": "세트 19",
   "region": "KR",
-  "fetched_at": "2026-12-23T00:10:37Z",
+  "fetched_at": "2026-12-23T23:57:05Z",
   "source_url": "https://lolchess.gg/meta",
   "source": "lolchess.gg /meta (__NEXT_DATA__ · dehydratedState.queries · getGuideDecks)",
   "source_meta": {
     "patch_number": 1902,
     "revision": 1,
     "season_raw": "set19",
-    "stats_updated_at": "2026-12-22T23:44:37Z",
-    "stats_matches": 618256,
+    "stats_updated_at": "2026-12-23T23:44:42Z",
+    "stats_matches": 620739,
     "stats_source_days": 2,
     "stats_shard": "global",
     "guide_decks_in_source": 40
