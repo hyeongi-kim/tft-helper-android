@@ -224,21 +224,20 @@
             android:textSize="8sp"
             android:visibility="gone" />
 
-        <!-- 조합 가능 아이템 강조 칩 + 상태 칩 (동적) -->
-        <HorizontalScrollView
+        <!-- 조합 가능 아이템 강조 칩 + 상태 칩 (동적) · v3.6: 가로 스크롤 대신 줄바꿈(FlowChipLayout)이라
+             오른쪽 끝 칩(`⚠ unknown 5`)이 패널 밖으로 잘리지 않는다 (실기기 65416). -->
+        <LinearLayout
             android:id="@+id/chipScroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="3dp"
-            android:scrollbars="none">
+            android:orientation="vertical">
 
-            <LinearLayout
+            <com.tfthelper.service.FlowChipLayout
                 android:id="@+id/chipContainer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
 
         <!-- 운영 한 줄 힌트 -->
         <TextView
@@ -406,21 +405,20 @@
                 android:textSize="9sp"
                 android:visibility="gone" />
 
-            <!-- v3.4: 보유/탭 기물 1탭 × 제거 칩 (장착템·복사 장수 추적) -->
-            <HorizontalScrollView
+            <!-- v3.4: 보유/탭 기물 1탭 × 제거 칩 (장착템·복사 장수 추적) · v3.6: 줄바꿈(FlowChipLayout) -->
+            <LinearLayout
                 android:id="@+id/ownedChipScroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="3dp"
-                android:scrollbars="none"
+                android:orientation="vertical"
                 android:visibility="gone">
 
-                <LinearLayout
+                <com.tfthelper.service.FlowChipLayout
                     android:id="@+id/ownedChipContainer"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
 
             <!-- v3.4: 1루트 vs 2루트 — 킵(공통) · 틀 때 판매 후보 · IF 전환 조건 -->
             <TextView
@@ -473,21 +471,20 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="9sp" />
 
-            <!-- v3.4: 보유/선택 증강 1탭 체크 칩 (팝업 OCR 자동 기록과 함께 ownedAugments 에 반영) -->
-            <HorizontalScrollView
+            <!-- v3.4: 보유/선택 증강 1탭 체크 칩 (팝업 OCR 자동 기록과 함께 ownedAugments 에 반영) · v3.6: 줄바꿈 -->
+            <LinearLayout
                 android:id="@+id/ownedAugmentScroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="3dp"
-                android:scrollbars="none"
+                android:orientation="vertical"
                 android:visibility="gone">
 
-                <LinearLayout
+                <com.tfthelper.service.FlowChipLayout
                     android:id="@+id/ownedAugmentContainer"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/augmentContainer"

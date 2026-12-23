@@ -55,6 +55,22 @@ BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR.parent / "app" / "src" / "main" / "assets"
 DEFAULT_CACHE_DIR = Path(os.environ.get("TFT_ICON_CACHE", str(Path.home() / ".cache" / "tft_icon_templates")))
 
+# v3.6: 소모품(아이템 제거기 · 챔피언 복제기 · 재조합기 등) — 소지품 칸에서 완성 아이템과 구분한다.
+# lolchess itemRefs 에는 일반/유물/상징/조각 외에 "소모품"(isNormal/isArtifact/isRadiant/isEmblem/isFromItem 이 모두 없는)
+# 항목들이 따로 있고, 실기기 아이템 창에서 이 소모품들이 미인식(unknown)으로 남던 문제를 해결한다.
+CONSUMABLE_KEYS = [
+    "ChampionDuplicator",
+    "ChampionDuplicator1",
+    "LesserChampionDuplicator",
+    "GoldenItemRemover",
+    "ItemRemover",
+    "Reforger",
+    "ScissorSalvager",
+    "LuckyItemChest",
+    "RadiantLuckyItemChest",
+    "MasterworkUpgrade",
+]
+
 # meta_comps_cache.json 의 components 별칭(영문 표시명) → lolchess itemRefs key
 COMPONENT_KEY_MAP = {
     "B.F. Sword": "BFSword",
@@ -226,8 +242,22 @@ def build(meta_path: Path, cache_dir: Path, html_file: Path | None, offline: boo
             continue
         entries.append(dict(kind="component", key=lkey, alias_key=disp, name_ko=ref.get("name") or disp, name_en=disp, url=url, data=data))
 
-    # 템플릿 정렬: champion(키 알파벳) → item(키) → component(표시명)
-    order = {"champion": 0, "item": 1, "component": 2}
+    # 4) v3.6 소모품(아이템 제거기 · 챔피언 복제기 · 재조합기 · 상자 등)
+    for lkey in CONSUMABLE_KEYS:
+        ref = items_ref.get(lkey)
+        if not ref or not ref.get("imageUrl"):
+            missing.append(("consumable", lkey))
+            continue
+        url = ref["imageUrl"]
+        data = get_image(f"item_{lkey}.img", url)
+        if data is None:
+            missing.append(("consumable", lkey))
+            continue
+        name_ko = ref.get("name") or lkey
+        entries.append(dict(kind="consumable", key=lkey, alias_key=name_ko, name_ko=name_ko, name_en=lkey, url=url, data=data))
+
+    # 템플릿 정렬: champion(키 알파벳) → item(키) → component(표시명) → consumable(표시명)
+    order = {"champion": 0, "item": 1, "component": 2, "consumable": 3}
     entries.sort(key=lambda e: (order[e["kind"]], e["alias_key"]))
 
     blob = bytearray()
@@ -279,6 +309,7 @@ def build(meta_path: Path, cache_dir: Path, html_file: Path | None, offline: boo
             "champion": sum(1 for t in templates if t["kind"] == "champion"),
             "item": sum(1 for t in templates if t["kind"] == "item"),
             "component": sum(1 for t in templates if t["kind"] == "component"),
+            "consumable": sum(1 for t in templates if t["kind"] == "consumable"),
         },
         "templates": templates,
     }
@@ -298,7 +329,7 @@ def main() -> int:
     index, bin_bytes, missing = build(args.meta, args.cache_dir, args.html_file, args.offline)
     c = index["counts"]
     print(
-        f"[build] champion={c['champion']} item={c['item']} component={c['component']} "
+        f"[build] champion={c['champion']} item={c['item']} component={c['component']} consumable={c.get('consumable', 0)} "
         f"bin={index['binBytes']} bytes sha256={index['binSha256'][:16]}… missing={len(missing)}"
     )
     if missing:

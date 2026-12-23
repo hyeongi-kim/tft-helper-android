@@ -32,7 +32,9 @@ object TempoAdvisor {
 
     private fun parseStage(stage: String?): Pair<Int?, Int?> {
         if (stage == null) return null to null
-        val m = Regex("([1-7])\\s*-\\s*([1-7])").find(stage) ?: return null to null
+        // v3.6: 1-9 / 1-10 같은 두 자리 라운드를 못 읽어 major=null → "Lv.4 슬로우롤 구간" 이
+        //       스테이지 1 PVE 에서 나오던 문제 수정(OcrTextParser.STAGE_RE 와 같은 규칙).
+        val m = Regex("([1-7])\\s*-\\s*(10|[1-9])").find(stage) ?: return null to null
         return m.groupValues[1].toIntOrNull() to m.groupValues[2].toIntOrNull()
     }
 
@@ -40,6 +42,12 @@ object TempoAdvisor {
         val (major, minor) = parseStage(stage)
         val stageLabel = if (major != null && minor != null) "$major-$minor" else (stage?.takeIf { it.isNotBlank() } ?: "스테이지 ?")
         val lvLabel = if (level != null) "Lv.$level" else "Lv.?"
+
+        // v3.6: 스테이지 1(1-1~1-10)은 전부 PVE — 아키타입과 무관하게 3성 리롤 구간이 아니다.
+        //       초반 PVE 에서는 페어와 핵심 기물을 모으고 이자(10·20·30골드)를 준비하는 구간이다.
+        if (major == 1) {
+            return "$stageLabel · $lvLabel 초반 PVE · 페어/핵심 기물 모으기 · 이자 준비"
+        }
 
         when (archetype) {
             "slowroll" -> {

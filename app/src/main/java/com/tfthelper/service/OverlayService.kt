@@ -30,7 +30,6 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -187,10 +186,10 @@ class OverlayService : Service() {
     private var tvChecklist: TextView? = null
     /** v3.4: 임시 착용 / 넘길 타이밍 카드 (추천 탭) */
     private var tvTransitionCard: TextView? = null
-    private var ownedChipScroll: HorizontalScrollView? = null
-    private var ownedChipContainer: LinearLayout? = null
-    private var ownedAugmentScroll: HorizontalScrollView? = null
-    private var ownedAugmentContainer: LinearLayout? = null
+    private var ownedChipScroll: View? = null
+    private var ownedChipContainer: FlowChipLayout? = null
+    private var ownedAugmentScroll: View? = null
+    private var ownedAugmentContainer: FlowChipLayout? = null
     /** v3.4: 빌드업·해금 탭 필수/핵심 증강 줄 */
     private var tvBuildAugments: TextView? = null
     /** v3.4: 1루트 vs 2루트 전환/판매 IF 조건 (추천 탭) */
@@ -198,8 +197,8 @@ class OverlayService : Service() {
     private var lastPivotAdvice: PivotRouteAdvisor.Advice? = null
     private var tvBuildPosition: TextView? = null
     private var positionGridContainer: LinearLayout? = null
-    private var chipScroll: HorizontalScrollView? = null
-    private var chipContainer: LinearLayout? = null
+    private var chipScroll: View? = null
+    private var chipContainer: FlowChipLayout? = null
     private var tvTempoTip: TextView? = null
     private var tvContestBadge: TextView? = null
     private var tvContestReset: TextView? = null
@@ -536,17 +535,44 @@ class OverlayService : Service() {
     private fun resetMatch() {
         contestTracker?.reset()
         lastAugmentKey = ""
-        // v3.2: 스티키 상태·탭 기물·덱 전환 히스테리시스도 새 판으로 초기화한다.
+        // v3.2/v3.6: 스티키 상태·탭 기물·보유 장수·장착 아이템·선택 증강·상점 스냅샷까지 전부 새 판으로 초기화한다.
         stateStabilizer.reset()
         compHysteresis.reset()
         val meta = loadedMeta
-        if (serviceMode == Mode.CAPTURE) {
-            triggerAnalysis("새 판")
-        } else {
-            val state = lastState
-            if (state != null && meta != null) {
-                recomputeAndBind(state, meta)
+        // v3.6: 화면이 펼쳐져 있는 채로 `새 판`을 누르면 분석이 정지(펼침 캡처 차단)돼 있어
+        //       stateStabilizer.reset() 만으로는 표시가 갱신되지 않았다. 누적 표시를 즉시 비운다.
+        val prev = lastState
+        val cleared = prev?.copy(
+            units = emptyList(),
+            items = emptyList(),
+            components = emptyList(),
+            consumables = emptyList(),
+            traits = emptyList(),
+            augmentOffers = emptyList(),
+            augmentSlots = emptyList(),
+            augmentModalVisible = false,
+            anvilOffers = emptyList(),
+            componentAnvilOffers = emptyList(),
+            shopOffers = emptyList(),
+            shopSlots = emptyList(),
+            unitInfoName = null,
+            equippedSlots = emptyList(),
+            equippedItemsByUnit = emptyMap(),
+            ownedCountsByUnit = emptyMap(),
+            ownedAugments = emptyList(),
+            chosenAugmentName = null,
+            sellGoldCue = null,
+            opponents = emptyList(),
+            notes = emptyList(),
+        )
+        if (cleared != null) {
+            lastState = cleared
+            if (meta != null && (serviceMode != Mode.CAPTURE || !isCollapsed)) {
+                recomputeAndBind(cleared, meta)
             }
+        }
+        if (serviceMode == Mode.CAPTURE && isCollapsed) {
+            triggerAnalysis("새 판")
         }
         Toast.makeText(this, R.string.msg_reset_match_sent, Toast.LENGTH_SHORT).show()
     }
@@ -1528,10 +1554,10 @@ class OverlayService : Service() {
                 setTextColor(getColor(R.color.text_secondary))
                 setBackgroundResource(R.drawable.bg_icon_button)
                 setPadding(dp(6), dp(2), dp(6), dp(2))
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                ).apply { marginEnd = dp(4) }
+                layoutParams = ViewGroup.MarginLayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                )
                 setOnClickListener { onManualRemove(unit) }
             }
             container.addView(chip)
@@ -1570,10 +1596,10 @@ class OverlayService : Service() {
                 setTextColor(getColor(if (owned) R.color.status_ok else R.color.text_secondary))
                 setBackgroundResource(R.drawable.bg_icon_button)
                 setPadding(dp(6), dp(2), dp(6), dp(2))
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                ).apply { marginEnd = dp(4) }
+                layoutParams = ViewGroup.MarginLayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                )
                 setOnClickListener { onToggleOwnedAugment(name) }
             }
             container.addView(chip)
@@ -2226,7 +2252,7 @@ class OverlayService : Service() {
         })
     }
 
-    private fun addChip(container: LinearLayout, text: String, bgRes: Int, textColor: Int) {
+    private fun addChip(container: ViewGroup, text: String, bgRes: Int, textColor: Int) {
         val tv = TextView(this)
         tv.text = text
         tv.textSize = 9f
@@ -2234,11 +2260,10 @@ class OverlayService : Service() {
         tv.setTypeface(null, Typeface.BOLD)
         tv.setBackgroundResource(bgRes)
         tv.setPadding(dp(6), dp(3), dp(6), dp(3))
-        val lp = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-        ).apply { marginEnd = dp(4) }
-        tv.layoutParams = lp
+        tv.layoutParams = ViewGroup.MarginLayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+        )
         container.addView(tv)
     }
 
@@ -2293,7 +2318,7 @@ class OverlayService : Service() {
         val stage = state.stage ?: "-"
         val level = state.level?.toString() ?: "-"
         val gold = state.gold?.toString() ?: "-"
-        val base = getString(
+        val base0 = getString(
             R.string.overlay_state_fmt,
             modeLabel,
             stage,
@@ -2303,6 +2328,10 @@ class OverlayService : Service() {
             result.input.items.size,
             result.input.components.size,
         )
+        // v3.6: 아이템 창의 소모품(제거기·복제기·재조합기)은 완성 아이템/조각과 따로 표시한다.
+        val base = if (state.consumables.isNotEmpty()) {
+            base0 + getString(R.string.overlay_state_consumable_suffix, state.consumables.size)
+        } else base0
         val note = state.notes.firstOrNull()
         return if (note.isNullOrBlank()) base else "$base · $note"
     }

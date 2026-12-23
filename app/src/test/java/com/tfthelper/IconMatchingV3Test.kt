@@ -52,16 +52,18 @@ class IconMatchingV3Test {
         val champs = library.championTemplates
         val items = library.itemTemplates.filter { it.kind == IconKind.ITEM }
         val comps = library.itemTemplates.filter { it.kind == IconKind.COMPONENT }
+        val consumables = library.consumableTemplates
         assertEquals(104, champs.size)
         assertEquals(40, items.size)
         assertEquals(10, comps.size)
+        assertEquals(10, consumables.size)
         assertEquals(19, library.set)
         assertEquals("19.2b", library.patch)
         assertEquals(8, library.featureSize)
         assertEquals(192, library.bytesPerVariant)
-        // 104*3*192 + 50*192 = 69,504 bytes
-        assertEquals(69504, library.bin.size)
-        assertEquals(champs.size + items.size + comps.size, library.templates.size)
+        // 104*3*192 + 50*192 + 10*192(소모품 v3.6) = 69,504 + 1,920 = 71,424 bytes
+        assertEquals(71424, library.bin.size)
+        assertEquals(champs.size + items.size + comps.size + consumables.size, library.templates.size)
         assertEquals(library.templates.size, library.templates.map { it.id }.toSet().size)
         assertTrue(champs.all { it.variants == 3 })
         assertTrue(items.all { it.variants == 1 })
@@ -74,6 +76,7 @@ class IconMatchingV3Test {
         assertEquals("스웨인", library.entry("champion:Swain")?.nameKo)
         assertEquals("여신의 눈물", library.entry("component:Tear of the Goddess")?.nameKo)
         assertEquals("무한의 대검", library.entry("item:InfinityEdge")?.nameKo)
+        assertEquals("재조합기", library.entry("consumable:재조합기")?.nameKo)
         assertTrue(library.entry("champion:Swain")!!.sourceUrl.startsWith("https://cdn.lolchess.gg/"))
         // 모든 템플릿 범위가 bin 안에 있고 겹치지 않는다
         val sorted = library.templates.sortedBy { it.offset }
@@ -152,16 +155,16 @@ class IconMatchingV3Test {
     fun scanDamagePanel_220_left_acceptedMatches() {
         val res = extractor.scanDamagePanel(fixture("damage_left_220.png"))
         assertEquals(6, res.matches.size)
-        // 채택(점수≥0.68 & 마진≥0.07): 1행 스웨인 / 3행 유나라 / 4행 브라이어
-        assertEquals(listOf("스웨인", "유나라", "브라이어"), res.acceptedNames)
-        assertEquals(3, res.rejected.size)
-        // 점수·마진 확인(실측: 스웨인 0.89 / 유나라 0.98 / 브라이어 0.88)
+        // v3.6: 채택(점수≥0.68 & 마진≥0.07) — 1행 스웨인 / 3행 유나라 / 4행 브라이어 + 5행 애니(0.80)
+        assertEquals(listOf("스웨인", "유나라", "브라이어", "애니"), res.acceptedNames)
+        assertEquals(2, res.rejected.size)
+        // 점수·마진 확인(실측: 스웨인 0.88 / 유나라 0.98 / 브라이어 0.95 / 애니 0.80)
         assertTrue(res.accepted[0].score >= 0.85f)
         assertTrue(res.accepted[1].score >= 0.95f)
-        assertTrue(res.accepted[2].score >= 0.80f)
+        assertTrue(res.accepted[2].score >= 0.90f)
         assertTrue(res.accepted.all { it.margin >= 0.07f })
         // 6행은 어떤 챔피언도 임계값을 넘지 못했다
-        assertTrue(res.matches[5].score < 0.60f)
+        assertTrue(res.matches[5].score < 0.65f)
         assertTrue(!res.matches[5].accepted)
     }
 
@@ -169,35 +172,35 @@ class IconMatchingV3Test {
     fun scanDamagePanel_220_right_onlyHighConfidenceRowAccepted() {
         val res = extractor.scanDamagePanel(fixture("damage_right_220.png"))
         assertEquals(6, res.matches.size)
-        // 우측(내 팀) 220: 1행(세라핀 슈퍼스타, 아트가 확대돼 있어 점수 0.48)은 거부,
-        // 4행 잭스(0.63)·5행 올라프(0.76,마진0.06)·6행 릴리아(0.76,마진0.09)
-        // → 임계값(0.68·0.07) 통과는 6행 릴리아 하나뿐.
-        assertEquals(listOf("릴리아"), res.acceptedNames)
-        assertEquals(5, res.rejected.size)
-        assertTrue(res.matches[0].score < library.championMinScore)
+        // v3.6: 1행 세라핀 (슈퍼스타) 0.88 · 2행 케넨 0.91 · 6행 릴리아 0.90 채택.
+        //      3·4행(타릭 추정 0.62/0.61)·5행(올라프 추정 0.73, 마진 0.02)은 여전히 거부.
+        assertEquals(listOf("세라핀 (슈퍼스타)", "케넨", "릴리아"), res.acceptedNames)
+        assertEquals(3, res.rejected.size)
+        assertTrue(res.matches[2].score < library.championMinScore)
     }
 
     @Test
     fun scanDamagePanel_222_left_acceptedMatches() {
         val res = extractor.scanDamagePanel(fixture("damage_left_222.png"))
         assertEquals(6, res.matches.size)
+        // v3.6: 2행 베인 0.95 도 채택되어 6/6
         assertEquals(
-            listOf("드레이븐", "카이사", "브라움", "일라오이", "지옥의 우상"),
+            listOf("드레이븐", "베인", "카이사", "브라움", "일라오이", "지옥의 우상"),
             res.acceptedNames,
         )
-        assertEquals(1, res.rejected.size) // 2행(잔나 0.65)은 임계값 미달로 거부
-        assertTrue(res.accepted[2].score >= 0.90f) // 브라움 0.94
-        assertTrue(res.rejected[0].score < library.championMinScore)
+        assertEquals(0, res.rejected.size)
+        assertTrue(res.accepted[3].score >= 0.90f) // 브라움 0.96
     }
 
     @Test
     fun scanDamagePanel_222_right_acceptedMatches() {
         val res = extractor.scanDamagePanel(fixture("damage_right_222.png"))
         assertEquals(5, res.matches.size)
-        assertEquals(listOf("세라핀 (슈퍼스타)", "케넨"), res.acceptedNames)
-        assertEquals(3, res.rejected.size)
-        assertTrue(res.matches[1].score >= 0.80f) // 2행 세라핀 슈퍼스타 0.82
-        assertTrue(res.matches[3].score >= 0.69f) // 4행 케넨 0.699 (마진 0.072 로 간신히 통과)
+        // v3.6: 1행 레오나 0.76 · 4행 케넨 0.91 · 5행 릴리아 0.90 도 채택 (3행 유나라는 마진 0.03 로 거부)
+        assertEquals(listOf("레오나", "세라핀 (슈퍼스타)", "케넨", "릴리아"), res.acceptedNames)
+        assertEquals(1, res.rejected.size)
+        assertTrue(res.matches[1].score >= 0.80f) // 2행 세라핀 슈퍼스타 0.83
+        assertTrue(res.matches[3].score >= 0.90f) // 4행 케넨 0.91
     }
 
     @Test

@@ -133,9 +133,10 @@ class RealDeviceV33Test {
         assertEquals(50, res.slots.first().left)
         assertEquals(18, res.slots.first().top)
         assertEquals(86, res.slots.first().width)
-        // 채택 3조각 + 거부 2(금색 큐브 0.797 < 0.80 정직하게 거부, 미등록 구슬 0.497)
+        // v3.6: 금색 큐브 → 황금 아이템 제거기 0.96, 미등록 구슬 → 하급 챔피언 복제기 0.95 로 분류(소모품)
         assertEquals(listOf("음전자 망토", "거인의 허리띠", "여신의 눈물"), res.componentNames)
-        assertEquals(2, res.rejectedCount)
+        assertEquals(listOf("황금 아이템 제거기", "하급 챔피언 복제기"), res.consumableNames)
+        assertEquals(0, res.rejectedCount)
         assertTrue(res.accepted.all { it.score >= 0.90f })
         println("65278 bench: " + res.matches.joinToString(" | ") { describe(it) })
     }
@@ -148,7 +149,9 @@ class RealDeviceV33Test {
         println("65284 bench: " + res.matches.joinToString(" | ") { describe(it) })
         assertEquals(7, names.size)
         assertTrue(names.containsAll(listOf("음전자 망토", "거인의 허리띠", "쓸데없이 큰 지팡이", "쇠사슬 조끼", "여신의 눈물")))
-        assertEquals(3, res.rejectedCount) // 금색 큐브 0.797 · 미등록 구슬 0.497 · 미등록 보라 용 0.384
+        // v3.6: 금색 큐브(황금 아이템 제거기 0.96) · 미등록 구슬(하급 챔피언 복제기 0.95) · 소형 복제기 0.83 → 소모품 3칸
+        assertEquals(listOf("황금 아이템 제거기", "하급 챔피언 복제기", "소형 챔피언 복제기"), res.consumableNames)
+        assertEquals(0, res.rejectedCount)
         // 65280(증강 모달로 어두워진 아이템 창)은 게이트가 아니라 슬롯이 0 — 정직하게 미검출
         assertTrue(extractor.scanItemBench(fixture("65280_item_bench.png")).slots.isEmpty())
     }

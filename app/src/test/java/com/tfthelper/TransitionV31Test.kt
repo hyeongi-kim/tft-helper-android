@@ -490,14 +490,16 @@ class TransitionV31Test {
 
     @Test
     fun v31_assetsDemoScenariosAndMetaUpdaterEndToEnd() {
-        // 41덱 중 40덱에 실제 슬롯 아이템 배정, 1덱은 폴백(정직 표시)
-        assertEquals(41, cacheDoc.comps.size)
-        assertEquals(40, cacheDoc.comps.count { it.unitItems.isNotEmpty() })
-        val legacy = cacheDoc.comps.first { it.id == "lc_f3899d5ee4" }
+        // v3.6: 2026-12-23 일일 메타 갱신(5eda71b) 후 롤체지지 /meta 덱 40개 — 모두 실제 슬롯 아이템 배정 포함
+        //       (이전 41덱 중 폴백 1덱 lc_f3899d5ee4 는 lolchess 쪽에서 사라졌다)
+        assertEquals(40, cacheDoc.comps.size)
+        assertEquals(cacheDoc.comps.size, cacheDoc.comps.count { it.unitItems.isNotEmpty() })
+        // 기물별 아이템 배정이 없는 덱(폴백)은 데이터에서 사라졌으므로 사본으로 폴백 경로 자체를 검증한다
+        val legacy = cacheDoc.comps.first().copy(unitItems = emptyMap())
         assertTrue(legacy.unitItems.isEmpty())
         val legacyReport = analyze(legacy, PlayerState(level = 8, stage = "4-1"))
         assertFalse(legacyReport.hasPerUnitData)
-        assertEquals("RenataGlasc", legacyReport.mainCarry?.unitKey)
+        assertNotNull(legacyReport.mainCarry)
         assertTrue(legacyReport.notesKo.any { it.contains("기물별 아이템 배정 데이터가 없어") })
         assertTrue(legacyReport.targets.isNotEmpty())
 

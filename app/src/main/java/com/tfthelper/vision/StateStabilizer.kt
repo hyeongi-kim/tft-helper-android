@@ -316,6 +316,7 @@ class StateStabilizer(
             unitInfoName = unitInfo,
             notes = notes,
             equippedItemsByUnit = equippedMap,
+            consumables = incoming.consumables,
             ownedCountsByUnit = LinkedHashMap(counts),
             ownedAugments = augments.toList(),
             chosenAugmentName = incoming.chosenAugmentName,

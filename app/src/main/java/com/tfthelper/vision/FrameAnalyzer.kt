@@ -60,6 +60,8 @@ data class DetectedGameState(
     val equippedItemsByUnit: Map<String, List<String>> = emptyMap(),
     /** v3.4: 이미 선택/보유한 증강 이름 목록(팝업 OCR + 사용자 1탭 체크). */
     val ownedAugments: List<String> = emptyList(),
+    /** v3.6: 아이템 창에서 읽은 소모품(아이템 제거기 · 챔피언 복제기 · 재조합기 등). 완성 아이템/조각과 분리. */
+    val consumables: List<String> = emptyList(),
 ) {
     val isEmpty: Boolean
         get() = units.isEmpty() && items.isEmpty() && components.isEmpty() && stage == null && level == null && gold == null
@@ -480,6 +482,9 @@ interface PortraitHooks {
     /** `item_bench` 크롭: 보유 조각(component) 이름 목록. */
     fun matchComponents(crop: Bitmap): List<String>
 
+    /** v3.6: `item_bench` 크롭: 소모품(아이템 제거기·복제기·재조합기·상자) 이름 목록. 기본 빈 목록. */
+    fun matchConsumables(crop: Bitmap): List<String> = emptyList()
+
     /** v3.4: 우측 기물 정보창의 장착 슬롯 1칸 크롭에서 아이템 이름 1개(빈 슬롯·임계 미달이면 null). */
     fun matchEquippedSlot(crop: Bitmap): String? = null
 
@@ -636,18 +641,28 @@ class MlKitFrameAnalyzer(
         val items = safely("items", {
             benchCrop?.let { crop ->
                 val matched = portraitHooks.matchItems(crop)
-                if (matched.isEmpty()) ocrHooks.readItemBenchText(crop) else matched
+                // v3.6: 템플릿 훅이 연결돼 있으면 OCR 원문을 아이템 이름으로 쓰지 않는다.
+                //       (이전에는 완성 아이템이 0개인 프레임마다 아이템 창 OCR 원문이 items 로 들어가
+                //        `⚠ unknown 3~5` 경고를 만들었다 — 실기기 65404/65410/65414/65426)
+                if (matched.isEmpty() && portraitHooks === PortraitHooks.Empty) ocrHooks.readItemBenchText(crop) else matched
             } ?: emptyList()
         }, emptyList())
         val components = safely("components", { benchCrop?.let { portraitHooks.matchComponents(it) } ?: emptyList() }, emptyList())
+        val consumables = safely("consumables", { benchCrop?.let { portraitHooks.matchConsumables(it) } ?: emptyList() }, emptyList())
         val benchSummary = portraitHooks.scanSummary()
-        if (items.isNotEmpty() || components.isNotEmpty()) {
+        if (items.isNotEmpty() || components.isNotEmpty() || consumables.isNotEmpty()) {
             confidences.add(0.7f)
-            notes.add("아이템 창(2D): ${(items + components).distinct().joinToString(", ")}")
+            val parts = ArrayList<String>()
+            if (items.isNotEmpty()) parts.add(items.joinToString(", "))
+            if (components.isNotEmpty()) parts.add("조각 " + components.joinToString(", "))
+            if (consumables.isNotEmpty()) parts.add("소모품 " + consumables.joinToString(", "))
+            notes.add("아이템 창(2D): " + parts.joinToString(" / "))
         } else if (benchSummary != null) {
             notes.add(benchSummary)
         }
-        diag.add("item ${items.size}+${components.size}조각")
+        diag.add(
+            "item ${items.size}+${components.size}조각" + if (consumables.isNotEmpty()) "+${consumables.size}소모품" else ""
+        )
 
         val opponentUnits = safely("oppBoard", {
             if (occludedRoi(rois, oppRoi, 0.5f)) emptyList() else rois.crop(frame, oppRoi)?.let { portraitHooks.matchOpponentBoard(it) } ?: emptyList()
@@ -835,6 +850,7 @@ class MlKitFrameAnalyzer(
             units = units,
             items = items.distinct(),
             components = components.distinct(),
+            consumables = consumables.distinct(),
             stage = stage,
             level = level,
             gold = gold,

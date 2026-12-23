@@ -44,9 +44,12 @@ class AndroidIconHooks(
 
     override fun matchOpponentBoard(crop: Bitmap): List<String> = scanPanel(crop, "상대 보드")
 
-    override fun matchItems(crop: Bitmap): List<String> = scanBench(crop).first
+    override fun matchItems(crop: Bitmap): List<String> = scanBench(crop).items
 
-    override fun matchComponents(crop: Bitmap): List<String> = scanBench(crop).second
+    override fun matchComponents(crop: Bitmap): List<String> = scanBench(crop).components
+
+    /** v3.6: 소모품(아이템 제거기·복제기·재조합기 등) — 아이템/조각과 별도 분류. */
+    override fun matchConsumables(crop: Bitmap): List<String> = scanBench(crop).consumables
 
     /** v3.4: 장착 슬롯 1칸 — 빈 어두운 슬롯은 null, 아이콘이면 0.80 이상 매칭만 이름 반환. */
     override fun matchEquippedSlot(crop: Bitmap): String? {
@@ -88,20 +91,35 @@ class AndroidIconHooks(
         }
     }
 
-    private fun scanBench(crop: Bitmap): Pair<List<String>, List<String>> {
+    private data class BenchScan(val items: List<String>, val components: List<String>, val consumables: List<String>)
+
+    @Volatile
+    private var lastBenchCrop: Bitmap? = null
+
+    @Volatile
+    private var lastBenchScan: BenchScan? = null
+
+    private fun scanBench(crop: Bitmap): BenchScan {
+        // FrameAnalyzer 가 같은 프레임의 같은 크롭으로 matchItems → matchComponents → matchConsumables 를
+        // 연달아 부르므로 같은 비트맵이면 한 번만 스캔한다.
+        val cached = lastBenchScan
+        if (cached != null && crop === lastBenchCrop) return cached
         return try {
             val img = crop.toRgbImage()
             val res = extractor.scanItemBench(img)
             summary = "아이템 창: 슬롯 ${res.slots.size}개 · 완성 ${res.acceptedItems.size} / 조각 ${res.acceptedComponents.size}" +
-                " / 거부 ${res.rejectedCount}"
+                " / 소모품 ${res.acceptedConsumables.size} / 거부 ${res.rejectedCount}"
             if (res.matches.isNotEmpty()) {
                 Log.d(TAG, "아이템 매칭: " + res.matches.joinToString(" | ") { it.describe() })
             }
-            res.itemNames to res.componentNames
+            BenchScan(res.itemNames, res.componentNames, res.consumableNames).also {
+                lastBenchCrop = crop
+                lastBenchScan = it
+            }
         } catch (t: Throwable) {
             summary = "아이템 매칭 오류: ${t.message ?: t.javaClass.simpleName}"
             Log.w(TAG, "아이템 매칭 오류", t)
-            emptyList<String>() to emptyList()
+            BenchScan(emptyList(), emptyList(), emptyList())
         }
     }
 

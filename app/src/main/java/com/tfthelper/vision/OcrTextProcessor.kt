@@ -392,6 +392,15 @@ object OcrTextParser {
                 if (!matched) i++
             }
         }
+        // v3.6: 카드 이름이 두 줄로 쪼개져 읽힌 경우("쓸데없이 큰" / "지팡이") 인접 두 줄을 합쳐서도 찾는다.
+        //       (실기기 65408 조각 모루 4지선다에서 카드 이름이 작아 한 줄로 안 읽히던 문제 보완)
+        if (lines.size >= 2) {
+            for (i in 0 until lines.size - 1) {
+                val merged = lines[i].trim() + " " + lines[i + 1].trim()
+                if (merged.isBlank()) continue
+                strictNameMatch(merged, map)?.let { found.add(it) }
+            }
+        }
         return found.toList()
     }
 
@@ -565,23 +574,29 @@ class KoreanMlKitOcrHooks(
     override fun readAnvilOffers(crop: Bitmap): List<String> {
         val idx = anvilNameIndexProvider()
         if (idx.isEmpty()) return emptyList()
-        val lines = engine.recognize(crop).lines
+        val lines = recognizeUpscaled(crop, ANVIL_MIN_WIDTH).lines
         return OcrTextParser.parseAnvilOffers(lines, idx)
     }
 
     /**
      * v3.2: 모루 크롭 한 번의 OCR 로 유물/빛나는 아이템(엄격)과 조각 모루 4지선다(엄격)를 함께 읽는다.
+     *
+     * v3.6: 상단 하프 4장 카드 이름이 작아 원본 크기 OCR 로는 2개 미만만 읽히던 문제(실기기 65408
+     *       `쓸데없이 큰 지팡이 / 여신의 눈물 / 음전자 망토 / 연습용 장갑`) → 2배 확대 OCR 을 먼저 하고,
+     *       부족하면 원본 크기 OCR 결과를 합친다(합집합).
      */
     override fun readAnvilOffersBoth(crop: Bitmap): Pair<List<String>, List<String>> {
-        val lines = engine.recognize(crop).lines
-        val special = if (anvilNameIndexProvider().isNotEmpty()) {
-            OcrTextParser.parseAnvilOffers(lines, anvilNameIndexProvider())
-        } else {
-            emptyList()
-        }
+        val specialIdx = anvilNameIndexProvider()
         val compIdx = componentDisplayIndex()
-        val comp = if (compIdx.isNotEmpty()) OcrTextParser.parseStrictNameOffers(lines, compIdx) else emptyList()
-        return special to comp
+        fun parse(lines: List<String>): Pair<List<String>, List<String>> {
+            val special = if (specialIdx.isNotEmpty()) OcrTextParser.parseAnvilOffers(lines, specialIdx) else emptyList()
+            val comp = if (compIdx.isNotEmpty()) OcrTextParser.parseStrictNameOffers(lines, compIdx) else emptyList()
+            return special to comp
+        }
+        val upscaled = parse(recognizeUpscaled(crop, ANVIL_MIN_WIDTH).lines)
+        if (upscaled.first.size + upscaled.second.size >= 2) return upscaled
+        val raw = parse(engine.recognize(crop).lines)
+        return (upscaled.first + raw.first).distinct() to (upscaled.second + raw.second).distinct()
     }
 
     /** v3.2: 상점 5칸 이름 스트립 OCR — Set 19 실제 챔피언 한글 이름과 엄격 일치만(슬롯 순서대로). */
@@ -604,7 +619,7 @@ class KoreanMlKitOcrHooks(
     override fun readComponentOffers(crop: Bitmap): List<String> {
         val idx = componentDisplayIndex()
         if (idx.isEmpty()) return emptyList()
-        val lines = engine.recognize(crop).lines
+        val lines = recognizeUpscaled(crop, ANVIL_MIN_WIDTH).lines
         return OcrTextParser.parseStrictNameOffers(lines, idx)
     }
 
@@ -682,6 +697,8 @@ class KoreanMlKitOcrHooks(
         const val BADGE_MIN_WIDTH = 240
         const val STRIP_MIN_WIDTH = 700
         const val AUGMENT_MIN_WIDTH = 1213
+        /** v3.6: 상단 하프 모루 4지선다(카드 이름 글씨가 작다) — 2048×945 기준 1393px → 2배 확대. */
+        const val ANVIL_MIN_WIDTH = 2000
         const val MAX_OCR_SCALE = 4
     }
 }

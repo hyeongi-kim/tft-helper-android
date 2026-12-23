@@ -161,10 +161,11 @@ class RealScreenshotsV32Test {
         assertTrue(right.accepted[2].score >= 0.90f) // 올라프 0.95+
 
         // PvE 좌측 열 4명도 검출은 되지만(관찰용) — 상대 닉네임이 없으면 ContestTracker 로 넘기지 않는다(MlKitFrameAnalyzer 규칙)
+        // v3.6: 4행이 올라프(0.60)로 잘못 잡히던 것을 니코(0.93, 눈으로 대조)로 바로잡았다 — 인셋 12% + 변형 교차 비교
         val left = extractor.scanDamagePanel(fixture("65265_damage_left.png"))
         assertTrue(left.panelPresent)
         assertEquals(4, left.boxes.size)
-        assertEquals(listOf("릴리아", "케넨", "나르", "올라프"), left.acceptedNames)
+        assertEquals(listOf("릴리아", "케넨", "나르", "니코"), left.acceptedNames)
         println("65265 R: " + right.matches.joinToString(" | ") { describe(it) })
         println("65265 L: " + left.matches.joinToString(" | ") { describe(it) })
     }
@@ -174,10 +175,9 @@ class RealScreenshotsV32Test {
         val right = extractor.scanDamagePanel(fixture("65267_damage_right.png"))
         assertTrue(right.panelPresent)
         assertEquals(4, right.boxes.size)
-        // 어두워진 패널: 3명 채택 + 1명 거부(정직하게 미채택)
-        assertEquals(listOf("카이사", "올라프", "바드"), right.acceptedNames)
-        assertEquals(1, right.rejected.size)
-        assertTrue(right.rejected[0].score < library.championMinScore)
+        // 어두워진 패널: v3.6 향상된 크롭으로 4명 모두 채택 (2행 나르 0.90)
+        assertEquals(listOf("카이사", "나르", "올라프", "바드"), right.acceptedNames)
+        assertEquals(0, right.rejected.size)
 
         // 증강 모달이 덮은 왼쪽 열은 패널이 아니다
         val left = extractor.scanDamagePanel(fixture("65267_damage_left.png"))
@@ -207,18 +207,20 @@ class RealScreenshotsV32Test {
 
     @Test
     fun v32_itemBench_1column_65261_and_65263() {
-        // 65261: 1열 2칸 — 첫 칸은 조각 모루(미등록 아이콘, 거부) + 곡궁 1개
+        // 65261: 1열 2칸 — 첫 칸은 소모품(황금 아이템 제거기) + 곡궁 1개 (v3.6: 소모품 인식)
         val b61 = extractor.scanItemBench(fixture("65261_item_bench.png"))
         assertEquals(2, b61.slots.size)
-        assertEquals(1, b61.rejectedCount)
+        assertEquals(0, b61.rejectedCount)
         assertTrue(b61.acceptedItems.isEmpty())
         assertEquals(listOf("곡궁"), b61.componentNames)
+        assertEquals(listOf("황금 아이템 제거기"), b61.consumableNames)
 
-        // 65263: 1열 5칸 — 조각 모루 + 곡궁 + 미등록 구슬(거부) + B.F. 대검 + 거인의 허리띠
+        // 65263: 1열 5칸 — 황금 아이템 제거기 + 곡궁 + 하급 챔피언 복제기 + B.F. 대검 + 거인의 허리띠
         val b63 = extractor.scanItemBench(fixture("65263_item_bench.png"))
         assertEquals(5, b63.slots.size)
-        assertEquals(2, b63.rejectedCount)
+        assertEquals(0, b63.rejectedCount)
         assertEquals(listOf("곡궁", "B.F. 대검", "거인의 허리띠"), b63.componentNames)
+        assertEquals(listOf("황금 아이템 제거기", "하급 챔피언 복제기"), b63.consumableNames)
         assertTrue(b63.accepted.all { it.score >= 0.90f })
         println("65263 bench: " + b63.matches.joinToString(" | ") { describe(it) })
     }
@@ -228,13 +230,15 @@ class RealScreenshotsV32Test {
         for (name in listOf("65265_item_bench.png", "65271_item_bench.png")) {
             val res = extractor.scanItemBench(fixture(name))
             assertEquals(name, 8, res.slots.size)
-            assertEquals(name, 2, res.rejectedCount) // 조각 모루 + 미등록 구슬 1칸
+            // v3.6: 거부 0 — 금색 큐브·미등록 구슬은 소모품 2칸(황금 아이템 제거기 / 하급 챔피언 복제기)으로 분류
+            assertEquals(name, 0, res.rejectedCount)
             assertTrue(name, res.acceptedItems.isEmpty())
             assertEquals(
                 name,
                 listOf("곡궁", "곡궁", "여신의 눈물", "연습용 장갑", "B.F. 대검", "거인의 허리띠"),
                 res.componentNames,
             )
+            assertEquals(name, listOf("황금 아이템 제거기", "하급 챔피언 복제기"), res.consumableNames)
             assertTrue(name, res.accepted.all { it.score >= 0.90f })
         }
         // 65255 상점 열림 → 아이템 창 없음

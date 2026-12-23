@@ -215,15 +215,16 @@ class RealDeviceV34Test {
         val s1 = box(RoiNames.UNIT_EQUIPPED_SLOT1)
         val s2 = box(RoiNames.UNIT_EQUIPPED_SLOT2)
         val s3 = box(RoiNames.UNIT_EQUIPPED_SLOT3)
-        assertEquals(listOf(0.848f, 0.462f, 0.886f, 0.548f), listOf(s1.left, s1.top, s1.right, s1.bottom))
-        assertEquals(listOf(0.899f, 0.462f, 0.937f, 0.548f), listOf(s2.left, s2.top, s2.right, s2.bottom))
-        assertEquals(listOf(0.949f, 0.462f, 0.987f, 0.548f), listOf(s3.left, s3.top, s3.right, s3.bottom))
-        // 3칸이 같은 높이·비슷한 폭으로 왼→오 순서, 우측 정보창(x 0.84~0.99 · y 0.45~0.56) 안
+        // v3.6 확장: 세로 0.452~0.572 (니코처럼 특성이 많은 정보창은 아이콘이 더 아래에 온다)
+        assertEquals(listOf(0.848f, 0.452f, 0.886f, 0.572f), listOf(s1.left, s1.top, s1.right, s1.bottom))
+        assertEquals(listOf(0.899f, 0.452f, 0.937f, 0.572f), listOf(s2.left, s2.top, s2.right, s2.bottom))
+        assertEquals(listOf(0.949f, 0.452f, 0.987f, 0.572f), listOf(s3.left, s3.top, s3.right, s3.bottom))
+        // 3칸이 같은 높이·비슷한 폭으로 왼→오 순서, 우측 정보창(x 0.84~0.99 · y 0.45~0.58) 안
         assertTrue(s1.left < s2.left && s2.left < s3.left)
         assertTrue(kotlin.math.abs(s1.top - s2.top) < 1e-4f && kotlin.math.abs(s2.top - s3.top) < 1e-4f)
         val w1 = s1.right - s1.left
         assertTrue(kotlin.math.abs((s2.right - s2.left) - w1) < 0.005f)
-        assertTrue(s1.left >= 0.84f && s3.right <= 0.99f && s1.top >= 0.45f && s3.bottom <= 0.56f)
+        assertTrue("s1=$s1 s3=$s3", s1.left >= 0.84f && s3.right <= 0.99f && s1.top >= 0.45f && s3.bottom <= 0.58f)
         for (n in listOf(RoiNames.UNIT_EQUIPPED_SLOT1, RoiNames.UNIT_EQUIPPED_SLOT2, RoiNames.UNIT_EQUIPPED_SLOT3)) {
             assertTrue(roiProfile.verifiedNames.contains(n))
         }

@@ -66,6 +66,7 @@
     <string name="overlay_state_demo">데모</string>
     <string name="overlay_state_capture">캡처</string>
     <string name="overlay_state_fmt">%1$s · %2$s · Lv.%3$s · G%4$s · 기물 %5$d · 아이템 %6$d(+조각 %7$d)</string>
+    <string name="overlay_state_consumable_suffix">·소모품 %1$d</string>
     <string name="overlay_warning_prefix">⚠ </string>
     <string name="overlay_no_recommendations">표시할 추천이 없어요.</string>
     <string name="overlay_meta_info_fmt">세트 %1$s · %2$s · %3$s</string>

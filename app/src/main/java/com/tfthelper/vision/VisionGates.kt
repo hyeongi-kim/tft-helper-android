@@ -47,9 +47,14 @@ object VisionGates {
     fun looksLikeShopStrip(roi: RgbImage): Boolean =
         darkFraction(roi) >= 0.70f && brightFraction(roi) >= 0.015f
 
-    /** 우측 기물 정보창 이름 스트립(어두운 패널 + 흰 이름 글자)인지. */
+    /**
+     * 우측 기물 정보창 이름 스트립(어두운 패널 + 흰 이름 글자)인지.
+     * v3.6: 65412 `니코` 정보창처럼 이름이 짧은 정보창은 흰 글자(min>190) 비율이 0.012 로
+     *       기존 임계 0.015 에 걸려 통째로 빠졌다. 실측: 정보창 0.031~0.054 / 비-정보창 ≤0.001
+     *       (min>140 기준) → 임계 0.02 로 낮춰도 여유가 크다.
+     */
     fun looksLikeUnitInfoStrip(roi: RgbImage): Boolean =
-        darkFraction(roi) >= 0.70f && brightFraction(roi) >= 0.015f
+        darkFraction(roi) >= 0.70f && brightFraction(roi, 140) >= 0.02f
 
     /**
      * v3.4: 증강 선택 후 단일 `증강` 팝업(65284) 영역인지.

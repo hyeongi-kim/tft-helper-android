@@ -1,9 +1,17 @@
-# 📱 TFT 메타 도우미 v3.5 — Android Kotlin 앱
+# 📱 TFT 메타 도우미 v3.6 — Android Kotlin 앱
 
 롤토체스(TFT) 모바일 화면을 Android 공식 화면 캡처(`MediaProjection`)로 읽어,
 **메타 덱 Top 3 · 캐리별 템/초밥 조각 · 하위 캐리 이행 · 해금 징검다리 · 특수 아이템/모루 선택 · 증강 집기/리롤 루트 · 운영 한 줄 힌트 · 빈집 우회/카운터 팁**을 떠 있는 오버레이 카드로 보여주는
 개인용 도우미입니다.
 
+- **v3.6 (versionCode 9 / versionName "3.6")** — 실기기 스크린샷 12장(65404~65426)에서 확인한 **6개 버그 수정**
+  - 🧰 **소모품 인식(아이템 제거기·챔피언 복제기·재조합기·상자 10종)**: lolchess `itemRefs` 실제 아이콘으로 `consumable` 템플릿 10종 추가(`icon_templates_19_2.bin` 69,504 → 71,424 bytes, 기존 154개 템플릿은 바이트 그대로). 아이템·조각 매칭이 임계 미달일 때만 소모품 풀을 보조로 비교 → 아이템 창 미인식(`rejected`) 2~4칸이 **0** 으로 정리(65414/65422/65426: 황금 아이템 제거기 0.96 · 하급/소형 챔피언 복제기 0.95/0.81~0.83 · 재조합기 0.98). 템플릿 훅이 붙은 실기기에서는 아이템 창 OCR 원문이 완성 아이템으로 들어가던 폴백을 제거해 `⚠ unknown 3~5` 원인을 없앴다 · 상태줄 `아이템 N(+조각 M·소모품 K)`
+  - 🪄 **장착 `공허의 지팡이` 누락(65412 니코)**: 정보창 이름 게이트를 `bright(min>140) ≥ 0.02` 로 보정(니코 이름 스트립은 0.012 로 빠졌다) + 장착 슬롯 ROI 세로 확장(0.462~0.548 → 0.452~0.572 — 특성이 많은 긴 정보창은 아이콘이 y 466~528까지 내려온다) + 밝은 행 밴드(높이 24~84px, 아래 스탯 아이콘 줄 제외)만 골라 정사각형 크롭 → **공허의 지팡이 0.87** 인식, 빈 슬롯 0오탐 유지(65299 2/2 · 빈 슬롯 9칸 0). 니코 정보창에서 장착이 추적돼 `조합 가능` · `CraftableEquipAdvisor` 에서 빠진다
+  - 🧰 **조각 모루 4지선다 미반응(65408)**: 모루 OCR 2배 확대(`ANVIL_MIN_WIDTH 2000`, 부족하면 1× 결과와 합집합) + 카드 이름이 두 줄로 쪼개져 읽혀도 인접 줄 병합 매칭 → `쓸데없이 큰 지팡이 / 여신의 눈물 / 음전자 망토 / 연습용 장갑` 4/4 → `🧰 모루: …`
+  - 🎯 **`흡수한 피해량` 패널 2/4 → 4/4(65422/65424)**: 초상화 크롭 안쪽 여백 4.5% → 12% + 크롭 변형 ↔ 템플릿 변형 교차 비교 → 65422 `그라가스 0.84 · 에코 0.85 · 니코 0.87 · 릴리아 0.89`, 65424 4/4, 65416/65420 3/3. 기존 픽스처에서도 누락됐던 챔피언이 회복됐고, 65265 좌 4행은 잘못 잡히던 올라프(0.60)에서 니코(0.93)로 정정
+  - 💾 **1탭 `새 판` 완전 초기화**: `StateStabilizer.reset()` 으로 보유 장수·탭 기물·장착 아이템·선택 증강·상점 스냅샷 전부 비우고, 펼친 채 눌러도(`isExpanded` 분석 정지 중) 화면 칩을 즉시 비우도록 `resetMatch()` 보강
+  - ⏱️ **스테이지 1 PVE 운영 문구**: `TempoAdvisor.parseStage` 가 `1-9`/`1-10` 을 못 읽어 `Lv.4 슬로우롤 구간 · 핵심 기물 3성 리롤` 이 뜨던 문제 수정 — 스테이지 1 은 아키타입과 무관하게 `1-9 · Lv.4 초반 PVE · 페어/핵심 기물 모으기 · 이자 준비`
+  - 📐 **칩 줄 잘림(65416)**: 펼친 패널의 칩 줄을 가로 스크롤에서 줄바꿈 `FlowChipLayout` 으로 교체(보유 기물 칩·증강 체크 칩도 동일) → 오른쪽 끝 `⚠ unknown 5` 가 패널 밖으로 잘리지 않음. 펼침 캡처 정지(v3.4)는 그대로 유지
 - **v3.5 (versionCode 8 / versionName "3.5")** — 접힌 알약이 게임 인식 ROI 를 가리면 **경고 + 1탭 안전 복귀**
   - ⚠️ **ROI 가림 경고**(`OverlayOverlapGuard`, 순수 Kotlin · JVM 테스트): 접힌 알약이 항상 쓰는 인식 ROI 8종(`stage_round`·`item_bench`·`damage_left`·`damage_right`·`synergy_panel`·`unit_info_panel`·`gold_value`·`shop_cards`)을 의미 있게(겹친 폭·높이 ≥8px·면적 ≥150px², 2048×945 기준) 덮으면 접힌 알약 테두리가 **호박색(1곳) · 빨간색(2곳 이상)** 으로 바뀌고 같은 줄에 `⚠ 아이템 창 가림` · `⚠ 스테이지 가림` · `⚠ 피해량 창 가림` · `⚠ 피해량 창·상점 가림` 태그가 붙는다 (1~2px 스침은 무시 · `item_bench`/`synergy_panel` 좌측 창 박스는 아이템 창 하나로, `damage_left`/`damage_right` 는 피해량 창 하나로 합침)
   - ⌂ **1탭 복귀 버튼**: 접힌 알약 오른쪽에 항상 작게 있는 `⌂` 를 누르면 `PillDodgePlanner.defaultSpot`(v3.4 바닥-중앙 스위트 스팟 왼쪽 0.346·위 0.614)으로 즉시 돌아가고 경고가 지워진다 (모달 중이면 v3.4 자동 비킴 자리로 바로 비켜 가 경고가 남지 않음)
@@ -49,6 +57,12 @@
 - **컴퓨터 없이 폰만으로 APK 빌드**: GitHub Actions 워크플로 포함 (`.github/workflows/build-apk.yml`)
 - **매일 자동 메타 수집**: GitHub Actions 워크플로 포함 (`.github/workflows/daily-meta-update.yml` · 매일 05:00 KST + 수동 Run workflow)
 - TFT를 켜지 않아도 **"데모 추천 보기"** 로 8개 시나리오(겹침·빈집·증강 3장·카운터 팁 + v3.1 하위캐리 이행·모루 3지선다)를 바로 테스트 가능
+
+> ✅ **v3.6 빌드 검증 완료** (2026-12-23)
+> - `gradle clean testDebugUnitTest assembleDebug` (JDK 17 + Gradle 8.2 + Android SDK 34) → **BUILD SUCCESSFUL, 경고 0**
+> - APK `/workspace/downloads/tft-helper-v3.6-debug.apk` = **24,498,558 bytes (약 24.50MB)** · sha256 `7f3559570cb2c8dc16226ad55527cdd4173df550eec511ced20edfead0d1082f`
+> - `aapt2 dump badging`: `package=com.tfthelper`, **versionCode=9 / versionName=3.6**, `sdkVersion=26`, `targetSdkVersion=34`, `native-code: arm64-v8a, armeabi-v7a`, 라벨 `TFT 메타 도우미`
+> - JVM 단위 테스트 **131개 중 130개 통과, 0개 실패, 1개 skip** — v2 14 + v3 19 + v3.1 14 + v3.2 25 + v3.3 18 + v3.4 23 + v3.5 8 유지 + **v3.6 `RealDeviceV36Test` 10개 신규** (실스샷 픽스처 26장 = `app/src/test/resources/fixtures/v36/`, provenance 포함 · 65408 조각 모루·65412 니코 장착·65414/65422/65424/65426 아이템 창·흡수한 피해량·스테이지 1 PVE·새 판 초기화)
 
 > ✅ **v3.5 빌드 검증 완료** (2026-12-23)
 > - `gradle clean testDebugUnitTest assembleDebug` (JDK 17 + Gradle 8.2 + Android SDK 34) → **BUILD SUCCESSFUL, 경고 0**

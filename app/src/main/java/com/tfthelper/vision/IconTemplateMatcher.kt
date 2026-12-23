@@ -19,7 +19,10 @@ import kotlin.math.sqrt
 enum class IconKind(val jsonName: String) {
     CHAMPION("champion"),
     ITEM("item"),
-    COMPONENT("component");
+    COMPONENT("component"),
+
+    /** v3.6: 소모품(아이템 제거기 · 챔피언 복제기 · 재조합기 등) — 완성 아이템/조각과 따로 분류한다. */
+    CONSUMABLE("consumable");
 
     companion object {
         fun fromJson(value: String?): IconKind? = entries.firstOrNull { it.jsonName == value }
@@ -82,7 +85,11 @@ class IconTemplateLibrary(
     val championTemplates: List<IconTemplateEntry> get() = templates.filter { it.kind == IconKind.CHAMPION }
 
     /** 아이템·조각은 한 번의 매칭에서 함께 비교한다(같은 48×48 아이콘 계열). */
-    val itemTemplates: List<IconTemplateEntry> get() = templates.filter { it.kind != IconKind.CHAMPION }
+    val itemTemplates: List<IconTemplateEntry> get() =
+        templates.filter { it.kind == IconKind.ITEM || it.kind == IconKind.COMPONENT }
+
+    /** v3.6: 소모품(제거기·복제기·재조합기 등)은 아이템과 섞지 않고 따로 매칭한다. */
+    val consumableTemplates: List<IconTemplateEntry> get() = templates.filter { it.kind == IconKind.CONSUMABLE }
 
     fun entry(id: String): IconTemplateEntry? = templates.firstOrNull { it.id == id }
 
@@ -160,6 +167,12 @@ class IconTemplateMatcher(val library: IconTemplateLibrary) {
         vectorFromBin(itemEntries[i].offset)
     }
 
+    /** v3.6: 소모품 템플릿(10종). items/조각 풀과 별도로 비교해 오탐/점수 변화 없이 분류만 한다. */
+    private val consumableEntries: List<IconTemplateEntry> = library.consumableTemplates
+    private val consumableVectors: Array<FloatArray> = Array(consumableEntries.size) { i ->
+        vectorFromBin(consumableEntries[i].offset)
+    }
+
     private fun vectorFromBin(offset: Int): FloatArray {
         val v = FloatArray(dim)
         for (i in 0 until dim) {
@@ -184,10 +197,14 @@ class IconTemplateMatcher(val library: IconTemplateLibrary) {
         for (ti in championEntries.indices) {
             val vecs = championVectors[ti]
             var s = -2f
-            val count = minOf(feats.size, vecs.size)
-            for (v in 0 until count) {
-                val c = dot(feats[v], vecs[v])
-                if (c > s) s = c
+            // v3.6: 크롭 변형(세로 시작 0/18/30%)을 같은 순번의 템플릿 변형에만 비교하던 것을
+            //       템플릿 변형 전체와 비교해 최댓값을 쓰도록 넓혔다 — 실기기 초상화는 원본 아트와
+            //       세로 정렬이 조금씩 달라 65422/65424 흡수한 피해량 패널에서 니코가 0.66 으로 거부됐다.
+            for (f in feats) {
+                for (vec in vecs) {
+                    val c = dot(f, vec)
+                    if (c > s) s = c
+                }
             }
             if (s > bestScore) {
                 secondScore = bestScore
@@ -245,6 +262,42 @@ class IconTemplateMatcher(val library: IconTemplateLibrary) {
             nameKo = e.nameKo,
             score = bestScore,
             secondNameKo = if (secondIdx >= 0) itemEntries[secondIdx].nameKo else "",
+            secondScore = secondScore,
+            minScore = library.itemMinScore,
+            minMargin = library.itemMinMargin,
+        )
+    }
+
+    /** v3.6: 소모품 아이콘 매칭(아이템·조각이 이미 임계 미달일 때만 보조로 호출). */
+    fun matchConsumable(crop: RgbImage): IconMatch? {
+        if (consumableEntries.isEmpty()) return null
+        val f = featureVector(crop, size)
+        var bestIdx = -1
+        var secondIdx = -1
+        var bestScore = -2f
+        var secondScore = -2f
+        for (ti in consumableEntries.indices) {
+            val s = dot(f, consumableVectors[ti])
+            if (s > bestScore) {
+                secondScore = bestScore
+                secondIdx = bestIdx
+                bestScore = s
+                bestIdx = ti
+            } else if (s > secondScore) {
+                secondScore = s
+                secondIdx = ti
+            }
+        }
+        if (bestIdx < 0) return null
+        val e = consumableEntries[bestIdx]
+        return IconMatch(
+            id = e.id,
+            kind = e.kind,
+            key = e.key,
+            aliasKey = e.aliasKey,
+            nameKo = e.nameKo,
+            score = bestScore,
+            secondNameKo = if (secondIdx >= 0) consumableEntries[secondIdx].nameKo else "",
             secondScore = secondScore,
             minScore = library.itemMinScore,
             minMargin = library.itemMinMargin,

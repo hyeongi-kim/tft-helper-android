@@ -32,8 +32,12 @@ data class ItemBenchScanResult(
     val accepted: List<IconMatch> get() = matches.filter { it.accepted }
     val acceptedItems: List<IconMatch> get() = accepted.filter { it.kind == IconKind.ITEM }
     val acceptedComponents: List<IconMatch> get() = accepted.filter { it.kind == IconKind.COMPONENT }
+
+    /** v3.6: 소모품(제거기·복제기·재조합기·상자) — 완성 아이템/조각과 분리. */
+    val acceptedConsumables: List<IconMatch> get() = accepted.filter { it.kind == IconKind.CONSUMABLE }
     val itemNames: List<String> get() = acceptedItems.map { it.nameKo }
     val componentNames: List<String> get() = acceptedComponents.map { it.nameKo }
+    val consumableNames: List<String> get() = acceptedConsumables.map { it.nameKo }
     val rejectedCount: Int get() = matches.count { !it.accepted }
 }
 
@@ -331,7 +335,9 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
     /** 초상화 박스 → 세로 변형 3개(시작 0% / 18% / 30%, 높이 62%×안쪽 폭) 크롭. */
     fun portraitVariantCrops(roi: RgbImage, box: PixelBox): List<RgbImage> {
         val w = box.width
-        val ins = maxOf(1, (INSET_FRAC * w).roundToInt())
+        // v3.6: 초상화 테두리·광택 여백을 더 안쪽으로 잘라낸다(12%). 실기기 65422/65424 `흡수한 피해량`
+        //       패널에서 4.5% 인셋은 테두리/광택이 섞여 에코 0.64 · 니코 0.66 으로 임계 미달이 됐다.
+        val ins = maxOf(1, (PORTRAIT_INSET_FRAC * w).roundToInt())
         val innerW = w - 2 * ins
         val innerH = box.height - 2 * ins
         if (innerW < 6 || innerH < 6) return emptyList()
@@ -499,7 +505,18 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         val slots = detectItemSlots(roi)
         val matches = ArrayList<IconMatch>(slots.size)
         for (s in slots) {
-            matcher.matchItem(itemInnerCrop(roi, s))?.let { matches.add(it) }
+            val crop = itemInnerCrop(roi, s)
+            val m = matcher.matchItem(crop)
+            // v3.6: 아이템·조각 풀에서 임계 미달이면 소모품(제거기·복제기·재조합기·상자)인지 한 번 더 본다.
+            //       (실기기 65414/65426 아이템 창에서 소모품 2~4칸이 계속 미인식으로 남던 문제)
+            if (m == null || !m.accepted) {
+                val c = matcher.matchConsumable(crop)
+                if (c != null && c.accepted && (m == null || c.score >= m.score)) {
+                    matches.add(c)
+                    continue
+                }
+            }
+            if (m != null) matches.add(m)
         }
         return ItemBenchScanResult(slots, matches)
     }
@@ -536,29 +553,81 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         val h = roi.height
         val n = w * h
         if (w < 8 || h < 8 || n == 0) return null
-        var minX = w
-        var minY = h
-        var maxX = -1
-        var maxY = -1
-        var bright = 0
+        // v3.6: 밝은 픽셀(max≥70)을 행 밴드로 나눈다.
+        //  - 슬롯 ROI 를 아래로 확장(0.452~0.572)해 니코처럼 세로로 긴 정보창(아이콘 y 466~528)도 담는다.
+        //  - 확장한 아래쪽에 붙어 있는 스탯 아이콘 줄(65299 등)은 20px 이상 떨어진 별도 밴드라
+        //    "높이 24~84px 이면서 밝은 픽셀이 가장 많은 밴드"만 아이콘으로 고른다(오탐/점수 저하 방지).
+        val bright = BooleanArray(n)
+        var totalBright = 0
+        for (i in 0 until n) {
+            val p = roi.pixels[i]
+            val r = (p shr 16) and 0xFF
+            val g = (p shr 8) and 0xFF
+            val b = p and 0xFF
+            if (maxOf(r, g, b) >= EQUIPPED_BRIGHT_MIN) {
+                bright[i] = true
+                totalBright++
+            }
+        }
+        if (totalBright == 0) return null
+        if (totalBright.toFloat() / n < EQUIPPED_MIN_BRIGHT_FRACTION) return null
+
+        // 행 밴드(행별 밝은 픽셀 수 > 0, 2px 이하 간격 병합)
+        val rowCount = IntArray(h)
         for (y in 0 until h) {
             val base = y * w
-            for (x in 0 until w) {
-                val p = roi.pixels[base + x]
-                val r = (p shr 16) and 0xFF
-                val g = (p shr 8) and 0xFF
-                val b = p and 0xFF
-                if (maxOf(r, g, b) >= EQUIPPED_BRIGHT_MIN) {
-                    bright++
-                    if (x < minX) minX = x
-                    if (x > maxX) maxX = x
-                    if (y < minY) minY = y
-                    if (y > maxY) maxY = y
+            var c = 0
+            for (x in 0 until w) if (bright[base + x]) c++
+            rowCount[y] = c
+        }
+        var bestBandTop = -1
+        var bestBandBottom = -1
+        var bestBandCount = -1
+        var y = 0
+        while (y < h) {
+            if (rowCount[y] == 0) { y++; continue }
+            var top = y
+            var bottom = y
+            var count = rowCount[y]
+            y++
+            while (y < h) {
+                if (rowCount[y] > 0) {
+                    bottom = y
+                    count += rowCount[y]
+                    y++
+                } else {
+                    // 2px 이하 빈 행은 같은 밴드로 병합
+                    var gap = 0
+                    while (y + gap < h && gap <= 2 && rowCount[y + gap] == 0) gap++
+                    if (gap <= 2 && y + gap < h && rowCount[y + gap] > 0) {
+                        y += gap
+                    } else break
                 }
+            }
+            val bh = bottom - top + 1
+            if (bh in EQUIPPED_BAND_MIN_H..EQUIPPED_BAND_MAX_H && count > bestBandCount) {
+                bestBandCount = count
+                bestBandTop = top
+                bestBandBottom = bottom
+            }
+        }
+        if (bestBandTop < 0) return null
+
+        var minX = w
+        var maxX = -1
+        var minY = bestBandBottom
+        var maxY = bestBandTop
+        for (yy in bestBandTop..bestBandBottom) {
+            val base = yy * w
+            for (x in 0 until w) {
+                if (!bright[base + x]) continue
+                if (x < minX) minX = x
+                if (x > maxX) maxX = x
+                if (yy < minY) minY = yy
+                if (yy > maxY) maxY = yy
             }
         }
         if (maxX < minX || maxY < minY) return null
-        if (bright.toFloat() / n < EQUIPPED_MIN_BRIGHT_FRACTION) return null
         val bw = maxX - minX + 1
         val bh = maxY - minY + 1
         val side = maxOf(bw, bh) + EQUIPPED_CROP_PAD
@@ -645,10 +714,15 @@ class BoardIconExtractor(private val matcher: IconTemplateMatcher) {
         const val EQUIPPED_MIN_SCORE = 0.80f
         /** v3.4: 장착 아이콘 픽셀 기준 — 빈 슬롯(최대 57) 제외, 실제 아이콘(150+)만. */
         const val EQUIPPED_BRIGHT_MIN = 70
-        /** v3.4: 아이콘 밝은 픽셀 최소 비율(빈 슬롯/노이즈 차단). */
-        const val EQUIPPED_MIN_BRIGHT_FRACTION = 0.15f
+        /** v3.4(→v3.6 확장 ROI 에 맞춰 0.15→0.12): 아이콘 밝은 픽셀 최소 비율(빈 슬롯/노이즈 차단). */
+        const val EQUIPPED_MIN_BRIGHT_FRACTION = 0.12f
         /** v3.4: 아이콘 경계 상자에 더하는 정사각형 여백(px). */
         const val EQUIPPED_CROP_PAD = 4
+        /** v3.6: 장착 아이콘으로 인정할 밝은 행 밴드 높이 범위(px). 스탯 아이콘 줄(≈18px)은 제외. */
+        const val EQUIPPED_BAND_MIN_H = 24
+        const val EQUIPPED_BAND_MAX_H = 84
+        /** v3.6: 피해량 창 초상화 크롭의 안쪽 여백 비율(기존 4.5% → 12%). */
+        const val PORTRAIT_INSET_FRAC = 0.12f
 
         /** 챔피언 초상화 세로 변형(시작 비율, 높이 비율) — `build_icon_templates.py` 의 CHAMPION_VARIANTS 와 동일 순서. */
         val CHAMPION_VARIANTS: List<VariantSpec> = listOf(

@@ -2,7 +2,7 @@
  "schema": 1,
  "set": 19,
  "patch": "19.2b",
- "generatedAt": "2026-12-22T11:00:37+00:00",
+ "generatedAt": "2026-12-23T01:25:22+00:00",
  "source": "https://lolchess.gg/meta __NEXT_DATA__ (championRefs.imageUrl / itemRefs.imageUrl)",
  "feature": {
   "size": 8,
@@ -41,12 +41,13 @@
   }
  },
  "binFile": "icon_templates_19_2.bin",
- "binBytes": 69504,
- "binSha256": "97aa0380325fb7ebae6c4392bef0382c0b13f7e586a30bbd347baf08b25d78f5",
+ "binBytes": 71424,
+ "binSha256": "07baf3c77797fe05a8efb9ccd979b6e78205c0a1c038cdd820e05b9bc7b48e82",
  "counts": {
   "champion": 104,
   "item": 40,
-  "component": 10
+  "component": 10,
+  "consumable": 10
  },
  "templates": [
   {
@@ -1896,6 +1897,126 @@
    "bytes": 192,
    "variants": 1,
    "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/Tearofthegoddess_1640059037.png"
+  },
+  {
+   "id": "consumable:걸작 업그레이드",
+   "kind": "consumable",
+   "key": "MasterworkUpgrade",
+   "aliasKey": "걸작 업그레이드",
+   "nameKo": "걸작 업그레이드",
+   "nameEn": "MasterworkUpgrade",
+   "offset": 69504,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/MasterworkUpgrade_1794996303-T_MasterworkUpgrade.jpg"
+  },
+  {
+   "id": "consumable:소형 챔피언 복제기",
+   "kind": "consumable",
+   "key": "ChampionDuplicator1",
+   "aliasKey": "소형 챔피언 복제기",
+   "nameKo": "소형 챔피언 복제기",
+   "nameEn": "ChampionDuplicator1",
+   "offset": 69696,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/ChampionDuplicator1_1794996472-T_Consumable_TinyChampionDuplicator.jpg"
+  },
+  {
+   "id": "consumable:아이템 제거기",
+   "kind": "consumable",
+   "key": "ItemRemover",
+   "aliasKey": "아이템 제거기",
+   "nameKo": "아이템 제거기",
+   "nameEn": "ItemRemover",
+   "offset": 69888,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/ItemRemover_1794996150-T_Consumable_ItemRemover.jpg"
+  },
+  {
+   "id": "consumable:재조합기",
+   "kind": "consumable",
+   "key": "Reforger",
+   "aliasKey": "재조합기",
+   "nameKo": "재조합기",
+   "nameEn": "Reforger",
+   "offset": 70080,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/Reforger_1794996388-T_Reforger.jpg"
+  },
+  {
+   "id": "consumable:재활용 전문가",
+   "kind": "consumable",
+   "key": "ScissorSalvager",
+   "aliasKey": "재활용 전문가",
+   "nameKo": "재활용 전문가",
+   "nameEn": "ScissorSalvager",
+   "offset": 70272,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/ScissorSalvager_1794996408-T_ScissorSalvager.jpg"
+  },
+  {
+   "id": "consumable:찬란한 행운의 아이템 상자",
+   "kind": "consumable",
+   "key": "RadiantLuckyItemChest",
+   "aliasKey": "찬란한 행운의 아이템 상자",
+   "nameKo": "찬란한 행운의 아이템 상자",
+   "nameEn": "RadiantLuckyItemChest",
+   "offset": 70464,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/RadiantLuckyItemChest_1794996371-T_LuckyItemChest.jpg"
+  },
+  {
+   "id": "consumable:챔피언 복제기",
+   "kind": "consumable",
+   "key": "ChampionDuplicator",
+   "aliasKey": "챔피언 복제기",
+   "nameKo": "챔피언 복제기",
+   "nameEn": "ChampionDuplicator",
+   "offset": 70656,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/ChampionDuplicator_1794995977-T_Consumable_ChampionDuplicator.jpg"
+  },
+  {
+   "id": "consumable:하급 챔피언 복제기",
+   "kind": "consumable",
+   "key": "LesserChampionDuplicator",
+   "aliasKey": "하급 챔피언 복제기",
+   "nameKo": "하급 챔피언 복제기",
+   "nameEn": "LesserChampionDuplicator",
+   "offset": 70848,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/LesserChampionDuplicator_1794996257-T_Consumable_LesserChampionDuplicator.jpg"
+  },
+  {
+   "id": "consumable:행운의 아이템 상자",
+   "kind": "consumable",
+   "key": "LuckyItemChest",
+   "aliasKey": "행운의 아이템 상자",
+   "nameKo": "행운의 아이템 상자",
+   "nameEn": "LuckyItemChest",
+   "offset": 71040,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/LuckyItemChest_1794996286-T_LuckyItemChest.jpg"
+  },
+  {
+   "id": "consumable:황금 아이템 제거기",
+   "kind": "consumable",
+   "key": "GoldenItemRemover",
+   "aliasKey": "황금 아이템 제거기",
+   "nameKo": "황금 아이템 제거기",
+   "nameEn": "GoldenItemRemover",
+   "offset": 71232,
+   "bytes": 192,
+   "variants": 1,
+   "sourceUrl": "https://cdn.lolchess.gg/upload/images/items/GoldenItemRemover_1794996079-T_Consumable_GoldenItemRemover.jpg"
   }
  ]
 }
