@@ -5,18 +5,18 @@
   "set": 19,
   "set_name_ko": "세트 19",
   "region": "KR",
-  "fetched_at": "2026-12-22T10:51:55Z",
+  "fetched_at": "2026-12-23T00:10:37Z",
   "source_url": "https://lolchess.gg/meta",
   "source": "lolchess.gg /meta (__NEXT_DATA__ · dehydratedState.queries · getGuideDecks)",
   "source_meta": {
     "patch_number": 1902,
     "revision": 1,
     "season_raw": "set19",
-    "stats_updated_at": "2026-12-22T09:50:01Z",
-    "stats_matches": 641876,
+    "stats_updated_at": "2026-12-22T23:44:37Z",
+    "stats_matches": 618256,
     "stats_source_days": 2,
     "stats_shard": "global",
-    "guide_decks_in_source": 41
+    "guide_decks_in_source": 40
   },
   "data_note_ko": "롤체지지 /meta 페이지의 서버사이드 JSON 에서 자동 생성한 캐시입니다. 가이드 덱(getGuideDecks)을 매처 스키마로 변환했고, 통계 기반 덱(getMetaDeckExalted)은 코어 기물 구성이 달라 직접 연결하지 않아 avg_place/top4_rate 는 null 입니다(null 이면 매처가 티어 중심으로 채점).",
   "aliases": {
@@ -543,8 +543,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 66 · 주력 캐리: Evelynn, Qiyana, Aurora · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "97635f91dc0a3eb9a300f92edeb9c4f4894b5f87",
       "unit_items": {
         "Qiyana": [
           "HandofJustice",
@@ -587,7 +585,9 @@
         "간 큰 도박",
         "사이버네틱 이식술",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 66 · 주력 캐리: Evelynn, Qiyana, Aurora · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "97635f91dc0a3eb9a300f92edeb9c4f4894b5f87"
     },
     {
       "id": "lc_f989a09ce9",
@@ -632,8 +632,6 @@
           "Recurve Bow"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 72 · 주력 캐리: KaiSa, Draven, Braum · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "f989a09ce99cb24e364e59985261664f0f4e3df2",
       "unit_items": {
         "Braum": [
           "IronWill",
@@ -656,7 +654,6 @@
         "Illaoi": 2,
         "Swain": 2,
         "Olaf": 2,
-        "InfernalIdol": 1,
         "KaiSa": 3,
         "Draven": 3,
         "TwistedFate": 2,
@@ -671,7 +668,9 @@
         "예비 활",
         "프리즘 티켓",
         "사이버네틱 이식술"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 72 · 주력 캐리: KaiSa, Draven, Braum · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "f989a09ce99cb24e364e59985261664f0f4e3df2"
     },
     {
       "id": "lc_9ad9e2d801",
@@ -717,8 +716,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 99 · 주력 캐리: Kayle, Mel, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "9ad9e2d8012723a57861af212e2a60c4c2cc03e9",
       "unit_items": {
         "Yorick": [
           "IronWill",
@@ -750,7 +747,6 @@
         "Swain": 2,
         "Locke": 2,
         "Galio": 2,
-        "InfernalIdol": 1,
         "Kayle": 2,
         "Smeech": 2,
         "Mel": 2,
@@ -765,7 +761,9 @@
         "재빠른 더블 킬",
         "서사적 새로고침",
         "초월"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 99 · 주력 캐리: Kayle, Mel, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "9ad9e2d8012723a57861af212e2a60c4c2cc03e9"
     },
     {
       "id": "lc_8c5d66f780",
@@ -811,8 +809,6 @@
           "B.F. Sword"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 87 · 주력 캐리: Vayne, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "8c5d66f780a4487af72a21708a69467051cdbc4b",
       "unit_items": {
         "Zac": [
           "IronWill",
@@ -844,7 +840,6 @@
         "Graves": 2,
         "Gnar": 2,
         "Olaf": 2,
-        "InfernalIdol": 1,
         "TwistedFate": 2,
         "Vayne": 2
       },
@@ -857,7 +852,9 @@
         "재빠른 더블 킬",
         "대출 선지급+",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 87 · 주력 캐리: Vayne, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "8c5d66f780a4487af72a21708a69467051cdbc4b"
     },
     {
       "id": "lc_a2aa4a8111",
@@ -902,8 +899,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d",
       "unit_items": {
         "Nasus": [
           "WarmogsArmor",
@@ -943,7 +938,9 @@
         "교환의 장",
         "휴대용 대장간",
         "보석 연꽃"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d"
     },
     {
       "id": "lc_2de13f9d96",
@@ -988,8 +985,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f",
       "unit_items": {
         "Annie": [
           "IronWill",
@@ -1026,7 +1021,9 @@
         "난도질",
         "교환의 장+",
         "사이버네틱 통신"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f"
     },
     {
       "id": "lc_760131acc9",
@@ -1072,8 +1069,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 117 · 주력 캐리: Janna, Xayah, LeeSin · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "760131acc99623db568020b660ea72ab513f0cd6",
       "unit_items": {
         "LeeSin": [
           "GuardianAngel",
@@ -1116,7 +1111,9 @@
         "경호대 훈련",
         "서사적 새로고침",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 117 · 주력 캐리: Janna, Xayah, LeeSin · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "760131acc99623db568020b660ea72ab513f0cd6"
     },
     {
       "id": "lc_7f017db2aa",
@@ -1162,8 +1159,6 @@
           "B.F. Sword"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Jhin, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d",
       "unit_items": {
         "Thresh": [
           "IronWill",
@@ -1206,7 +1201,9 @@
         "불멸로 남을 무대",
         "서사적 새로고침",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Jhin, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d"
     },
     {
       "id": "lc_98271c2420",
@@ -1252,8 +1249,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Yuumi, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "98271c2420a4a52fb6e8ca2eda01b2a72be2ee62",
       "unit_items": {
         "Garen": [
           "IronWill",
@@ -1299,55 +1294,9 @@
         "마법사 수습생",
         "사이버네틱 통신",
         "유리 대포 II"
-      ]
-    },
-    {
-      "id": "lc_f3899d5ee4",
-      "name_ko": "레넥톤 레나타 리롤",
-      "name_en": "RenataGlasc / Renekton / Illaoi",
-      "tier": "A",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "RenataGlasc",
-        "Renekton",
-        "Illaoi"
       ],
-      "all_units": [
-        "Illaoi",
-        "Thresh",
-        "Zac",
-        "Swain",
-        "Renekton",
-        "Braum",
-        "RenataGlasc",
-        "Syndra"
-      ],
-      "core_items": [
-        "LudensEcho",
-        "HextechGunblade",
-        "Morellonomicon"
-      ],
-      "components_hint": {
-        "LudensEcho": [
-          "Needlessly Large Rod",
-          "Tear of the Goddess"
-        ],
-        "HextechGunblade": [
-          "B.F. Sword",
-          "Needlessly Large Rod"
-        ],
-        "Morellonomicon": [
-          "Giant's Belt",
-          "Needlessly Large Rod"
-        ]
-      },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 69 · 주력 캐리: RenataGlasc, Renekton, Illaoi · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "f3899d5ee4109921a7321f41ae4721b2df3b6a52",
-      "augments": [],
-      "augments_ko": []
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Yuumi, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "98271c2420a4a52fb6e8ca2eda01b2a72be2ee62"
     },
     {
       "id": "lc_80cc4da8e3",
@@ -1394,8 +1343,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 141 · 주력 캐리: Rakan, Sona, DrMundo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "80cc4da8e3f627e57aa202b95a1360e4e74636f2",
       "unit_items": {
         "DrMundo": [
           "IronWill",
@@ -1437,7 +1384,9 @@
         "레벨 업!",
         "투자+",
         "지식 다운로드 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 141 · 주력 캐리: Rakan, Sona, DrMundo · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "80cc4da8e3f627e57aa202b95a1360e4e74636f2"
     },
     {
       "id": "lc_91a7bcef7a",
@@ -1483,8 +1432,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Zeri, NunuWillump, Vi · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "91a7bcef7ab954f7cdec0cef2fe4b4f6550d7184",
       "unit_items": {
         "Vi": [
           "Bloodthirster",
@@ -1527,7 +1474,9 @@
         "레벨 업!",
         "생일 모임",
         "후반 성장"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Zeri, NunuWillump, Vi · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "91a7bcef7ab954f7cdec0cef2fe4b4f6550d7184"
     },
     {
       "id": "lc_1b68cebd10",
@@ -1572,8 +1521,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Mel, Aurora, Alistar · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3",
       "unit_items": {
         "Alistar": [
           "Fimbulwinter",
@@ -1599,7 +1546,6 @@
         "Locke": 2,
         "Galio": 2,
         "Swain": 2,
-        "InfernalIdol": 1,
         "Pyke": 2,
         "Bard": 2,
         "Mel": 2,
@@ -1614,7 +1560,9 @@
         "돈독",
         "약속된 보호",
         "지팡이 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Mel, Aurora, Alistar · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3"
     },
     {
       "id": "lc_748b7f15a8",
@@ -1660,8 +1608,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 87 · 주력 캐리: Aphelios, Alune, DrMundo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "748b7f15a870d7d1e566b0b368f677b5618b0c3d",
       "unit_items": {
         "DrMundo": [
           "IronWill",
@@ -1705,6 +1651,8 @@
         "HEARTSTEEL 머리띠",
         "HEARTSTEEL 프리즘 투어+"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 87 · 주력 캐리: Aphelios, Alune, DrMundo · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "748b7f15a870d7d1e566b0b368f677b5618b0c3d",
       "required_augment": {
         "key": "HeartsteelCirclet",
         "name_ko": "HEARTSTEEL 머리띠",
@@ -1756,8 +1704,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Taliyah, Graves, Yuumi · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "cb74846964161825480c1257f3ab4c60636d91c1",
       "unit_items": {
         "Zac": [
           "IronWill",
@@ -1804,6 +1750,8 @@
         "서사적 새로고침",
         "비치 팝 머리띠"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Taliyah, Graves, Yuumi · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "cb74846964161825480c1257f3ab4c60636d91c1",
       "required_augment": {
         "key": "BeachPopCirclet",
         "name_ko": "비치 팝 머리띠",
@@ -1854,8 +1802,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Locke, Kayle, Mordekaiser · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "7e630ee1ef8a9ec888295014312cd047f24d643a",
       "unit_items": {
         "Yorick": [
           "IronWill",
@@ -1883,7 +1829,6 @@
         "Locke": 2,
         "Mordekaiser": 2,
         "Swain": 2,
-        "InfernalIdol": 1,
         "Olaf": 2,
         "Viego": 2,
         "Kayle": 2,
@@ -1899,6 +1844,8 @@
         "고단수 II",
         "남작의 소굴"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Locke, Kayle, Mordekaiser · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "7e630ee1ef8a9ec888295014312cd047f24d643a",
       "required_augment": {
         "key": "PentakillCrown",
         "name_ko": "펜타킬 왕관",
@@ -1950,8 +1897,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Mel, Jinx, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "4dbfd00a2d43b1a52f8af22e0d37229936cd696c",
       "unit_items": {
         "Shyvana": [
           "IronWill",
@@ -1994,7 +1939,9 @@
         "끈질긴 연구",
         "서사적 새로고침",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Mel, Jinx, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "4dbfd00a2d43b1a52f8af22e0d37229936cd696c"
     },
     {
       "id": "lc_a75926b6c3",
@@ -2040,8 +1987,6 @@
           "Needlessly Large Rod"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 111 · 주력 캐리: Gwen, MissFortune, Jinx · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a75926b6c3357e2930930bdcc049acbfbdfae775",
       "unit_items": {
         "Shyvana": [
           "IronWill",
@@ -2084,7 +2029,9 @@
         "영원히 불타는 빛",
         "서사적 새로고침",
         "고단수 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 111 · 주력 캐리: Gwen, MissFortune, Jinx · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "a75926b6c3357e2930930bdcc049acbfbdfae775"
     },
     {
       "id": "lc_ba97be94f9",
@@ -2130,8 +2077,6 @@
           "Needlessly Large Rod"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: TwistedFate, Vayne, Zac · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ba97be94f9a786f4581bc62bd0a7de286adce965",
       "unit_items": {
         "Zac": [
           "IronWill",
@@ -2154,7 +2099,6 @@
       },
       "unit_stars": {
         "Olaf": 2,
-        "InfernalIdol": 1,
         "Braum": 2,
         "Yorick": 2,
         "Zac": 2,
@@ -2173,7 +2117,9 @@
         "경호대 훈련",
         "에스프레소",
         "초월"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: TwistedFate, Vayne, Zac · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "ba97be94f9a786f4581bc62bd0a7de286adce965"
     },
     {
       "id": "lc_504ce7eb27",
@@ -2219,8 +2165,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Alune, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "504ce7eb270af402d3c8deb522df0b55d98d407d",
       "unit_items": {
         "Leona": [
           "Crownguard",
@@ -2265,7 +2209,9 @@
         "마법사 수습생",
         "사이버네틱 통신",
         "유리 대포 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Alune, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "504ce7eb270af402d3c8deb522df0b55d98d407d"
     },
     {
       "id": "lc_6fb00f0924",
@@ -2310,8 +2256,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Seraphine, Neeko, Gragas · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "6fb00f0924d25e33ebb14701fc63daa387acaf2d",
       "unit_items": {
         "Gragas": [
           "IronWill",
@@ -2351,7 +2295,9 @@
         "프리즘 티켓",
         "사이버네틱 통신",
         "지팡이 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Seraphine, Neeko, Gragas · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "6fb00f0924d25e33ebb14701fc63daa387acaf2d"
     },
     {
       "id": "lc_6210a52e05",
@@ -2396,8 +2342,6 @@
           "Chain Vest"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Viego, Draven, TwistedFate · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "6210a52e05c41b23ecf2133a4e0c6cf8dc7dc3d5",
       "unit_items": {
         "Braum": [
           "IronWill",
@@ -2439,7 +2383,9 @@
         "3단계 군단",
         "검 제작자 II",
         "사이버네틱 이식술"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Viego, Draven, TwistedFate · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "6210a52e05c41b23ecf2133a4e0c6cf8dc7dc3d5"
     },
     {
       "id": "lc_66368b098e",
@@ -2484,8 +2430,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Viego, Briar, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "66368b098edc5fee606967b3a732007ff37214a8",
       "unit_items": {
         "Amumu": [
           "IronWill",
@@ -2522,7 +2466,9 @@
         "길을 내라",
         "영웅 꾸러미+",
         "사이버네틱 이식술"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Viego, Briar, Amumu · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "66368b098edc5fee606967b3a732007ff37214a8"
     },
     {
       "id": "lc_78372d7b53",
@@ -2566,8 +2512,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Malzahar, Alune, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "78372d7b533edbd3278341f09811c4b170a49893",
       "unit_items": {
         "Amumu": [
           "IronWill",
@@ -2608,7 +2552,9 @@
         "지팡이 제작자",
         "영웅 꾸러미+",
         "지팡이 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Malzahar, Alune, Amumu · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "78372d7b533edbd3278341f09811c4b170a49893"
     },
     {
       "id": "lc_81777acba1",
@@ -2653,8 +2599,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Ziggs, Teemo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "81777acba188f7df0f5a6bbd3ee5902a2c58b6d2",
       "unit_items": {
         "Kobuko": [
           "IronWill",
@@ -2696,7 +2640,9 @@
         "새로고침.exe",
         "고독한 방패",
         "지팡이 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Ziggs, Teemo · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "81777acba188f7df0f5a6bbd3ee5902a2c58b6d2"
     },
     {
       "id": "lc_79f437336a",
@@ -2742,8 +2688,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Mel, Mordekaiser, Rell · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "79f437336a235cd68cbaa2f18b76b056d939fa73",
       "unit_items": {
         "Rell": [
           "IronWill",
@@ -2789,7 +2733,9 @@
         "끈질긴 연구",
         "서사적 새로고침",
         "초월"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Mel, Mordekaiser, Rell · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "79f437336a235cd68cbaa2f18b76b056d939fa73"
     },
     {
       "id": "lc_ada999833d",
@@ -2835,8 +2781,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 105 · 주력 캐리: Yuumi, Xayah, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ada999833d67cca8cbfdad98c7101f39f9af5dc4",
       "unit_items": {
         "Wukong": [
           "IronWill",
@@ -2879,7 +2823,9 @@
         "경호대 훈련",
         "서사적 새로고침",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 105 · 주력 캐리: Yuumi, Xayah, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "ada999833d67cca8cbfdad98c7101f39f9af5dc4"
     },
     {
       "id": "lc_ff6f176da9",
@@ -2925,8 +2871,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Zeri, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ff6f176da97232acf9942aace8192ce494d8b283",
       "unit_items": {
         "Rell": [
           "IronWill",
@@ -2969,7 +2913,9 @@
         "레벨 업!",
         "생일 모임",
         "후반 성장"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Zeri, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "ff6f176da97232acf9942aace8192ce494d8b283"
     },
     {
       "id": "lc_e2f6add78f",
@@ -3014,8 +2960,6 @@
           "Recurve Bow"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Senna, MissFortune, Ekko · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e2f6add78fedd1c2b875422d17682a3123e8e699",
       "unit_items": {
         "Ekko": [
           "IronWill",
@@ -3065,7 +3009,9 @@
         "고통을 열정으로",
         "영웅 꾸러미+",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Senna, MissFortune, Ekko · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "e2f6add78fedd1c2b875422d17682a3123e8e699"
     },
     {
       "id": "lc_2ad386aaed",
@@ -3110,8 +3056,6 @@
           "Negatron Cloak"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: RenataGlasc, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "2ad386aaed3f2b3381b7a8429136cc2195793f84",
       "unit_items": {
         "Nasus": [
           "SunfireCape",
@@ -3148,7 +3092,9 @@
         "고위천사의 지팡이",
         "사이버네틱 통신",
         "남작의 소굴"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: RenataGlasc, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "2ad386aaed3f2b3381b7a8429136cc2195793f84"
     },
     {
       "id": "lc_33c95566a7",
@@ -3194,8 +3140,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 96 · 주력 캐리: Aurora, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "33c95566a7cb0d85766c4cf9fb2c5f319c05d0de",
       "unit_items": {
         "Zac": [
           "IronWill",
@@ -3238,7 +3182,9 @@
         "끈질긴 연구",
         "서사적 새로고침",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 96 · 주력 캐리: Aurora, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "33c95566a7cb0d85766c4cf9fb2c5f319c05d0de"
     },
     {
       "id": "lc_e6a1447186",
@@ -3283,8 +3229,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Ezreal, Lucian, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e6a14471866ea185c7dbdf4c9d9cd46b8aa04537",
       "unit_items": {
         "Nasus": [
           "IronWill",
@@ -3321,7 +3265,9 @@
         "길을 내라",
         "프리즘 티켓",
         "검 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Ezreal, Lucian, Nasus · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "e6a14471866ea185c7dbdf4c9d9cd46b8aa04537"
     },
     {
       "id": "lc_fe93f034c6",
@@ -3367,8 +3313,6 @@
           "Chain Vest"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 75 · 주력 캐리: Locke, Vayne, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "fe93f034c6162d43ac5753bb254edfcf9c561be0",
       "unit_items": {
         "Locke": [
           "ArcaneGauntlet",
@@ -3394,7 +3338,6 @@
       "unit_stars": {
         "Olaf": 2,
         "Camille": 2,
-        "InfernalIdol": 4,
         "Swain": 2,
         "Locke": 2,
         "Yorick": 2,
@@ -3412,7 +3355,9 @@
         "돈독",
         "대출 선지급+",
         "밤새도록 락"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 75 · 주력 캐리: Locke, Vayne, Pyke · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "fe93f034c6162d43ac5753bb254edfcf9c561be0"
     },
     {
       "id": "lc_748914af14",
@@ -3456,8 +3401,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Bard, Mel, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "748914af14e886521a5808126b64d742bb6cd975",
       "unit_items": {
         "Amumu": [
           "IronWill",
@@ -3493,7 +3436,9 @@
         "3단계 군단",
         "이거나 들어봐",
         "지팡이 제작자 II"
-      ]
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Bard, Mel, Amumu · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "748914af14e886521a5808126b64d742bb6cd975"
     },
     {
       "id": "lc_16291c63c9",
@@ -3538,8 +3483,6 @@
           "Recurve Bow"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Ashe, Renekton, Jax · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "16291c63c90db2bc5983ec8e9d7edbc78b171bc4",
       "unit_items": {
         "Zac": [
           "IronWill",
@@ -3582,6 +3525,8 @@
         "영웅 꾸러미+",
         "검 제작자 II"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Ashe, Renekton, Jax · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "16291c63c90db2bc5983ec8e9d7edbc78b171bc4",
       "required_augment": {
         "key": "Renekton19HeroAugment",
         "name_ko": "안전 요원 근무 중",
@@ -3632,8 +3577,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Olaf, Graves, Taric · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "0197e6cd365f8b7d2ffff7b89e5bf52e8edea7b4",
       "unit_items": {
         "Taric": [
           "Evenshroud",
@@ -3671,6 +3614,8 @@
         "에스프레소",
         "초월"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Olaf, Graves, Taric · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "0197e6cd365f8b7d2ffff7b89e5bf52e8edea7b4",
       "required_augment": {
         "key": "Olaf19HeroAugment",
         "name_ko": "도끼 크레센도",
@@ -3721,8 +3666,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Elise, Gwen, Aurora · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "1f909b7828541f2398dc7cdf4fdab5dff5631b6e",
       "unit_items": {
         "Shyvana": [
           "IronWill",
@@ -3765,6 +3708,8 @@
         "사이버네틱 통신",
         "지팡이 제작자 II"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Elise, Gwen, Aurora · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "1f909b7828541f2398dc7cdf4fdab5dff5631b6e",
       "required_augment": {
         "key": "BiteMarks",
         "name_ko": "물린 자국",
@@ -3815,8 +3760,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Neeko, Lillia · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a9011eb679df6c0c31887459fa65dd0e0854cca4",
       "unit_items": {
         "Lillia": [
           "Bloodthirster",
@@ -3859,6 +3802,8 @@
         "사이버네틱 통신",
         "지팡이 제작자 II"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Neeko, Lillia · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "a9011eb679df6c0c31887459fa65dd0e0854cca4",
       "required_augment": {
         "key": "Lillia19HeroAugment",
         "name_ko": "춤추고 뛰놀기",
@@ -3909,8 +3854,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Kennen, Akali, Leona · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e4ac9c104bba3c9b864041536fe8b77976259df2",
       "unit_items": {
         "Kennen": [
           "ArcaneGauntlet",
@@ -3948,6 +3891,8 @@
         "초월",
         "절정 II"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Kennen, Akali, Leona · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "e4ac9c104bba3c9b864041536fe8b77976259df2",
       "required_augment": {
         "key": "Kennen19HeroAugment",
         "name_ko": "짜릿한 사나이",
@@ -3998,8 +3943,6 @@
           "Tear of the Goddess"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Sett, Aphelios, Leona · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "b632ece222724ac269c892f44717627fca666996",
       "unit_items": {
         "Leona": [
           "IronWill",
@@ -4037,6 +3980,8 @@
         "큰 꾸러미",
         "초월"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 72 · 주력 캐리: Sett, Aphelios, Leona · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "b632ece222724ac269c892f44717627fca666996",
       "required_augment": {
         "key": "Sett19HeroAugment",
         "name_ko": "펀치라인",
@@ -4088,8 +4033,6 @@
           "Sparring Gloves"
         ]
       },
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Annie, Gwen, Shyvana · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "71a8e36bc5aa89912f49b5cb8d1fb12d650c3c50",
       "unit_items": {
         "Shyvana": [
           "IronWill",
@@ -4128,6 +4071,8 @@
         "사이버네틱 통신",
         "지팡이 제작자 II"
       ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Annie, Gwen, Shyvana · 원본 티어 표기 없음 → B로 처리 · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "71a8e36bc5aa89912f49b5cb8d1fb12d650c3c50",
       "required_augment": {
         "key": "Annie19HeroAugment",
         "name_ko": "티버! 무대가 안 보여",
@@ -4135,6 +4080,5 @@
         "basis": "lolchess data.augments[0] = 전용(Hero) 증강"
       }
     }
-  ],
-  "augment_data_note_ko": "augments/augments_ko/required_augment 는 lolchess.gg/meta getGuideDecks data.augments(2026-12-23) + lolchess.gg/augments 한국어 이름에서 추출. required_augment 는 가이드 덱 이름 [증강명] 또는 전용(HeroAugment)/[상징] 덱의 첫 증강으로, 실제 필수 증강 근거가 있는 덱에만 표시."
+  ]
 }
