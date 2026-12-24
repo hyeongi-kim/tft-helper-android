@@ -5,18 +5,18 @@
   "set": 19,
   "set_name_ko": "세트 19",
   "region": "KR",
-  "fetched_at": "2026-12-23T23:57:05Z",
+  "fetched_at": "2026-12-24T23:55:22Z",
   "source_url": "https://lolchess.gg/meta",
   "source": "lolchess.gg /meta (__NEXT_DATA__ · dehydratedState.queries · getGuideDecks)",
   "source_meta": {
     "patch_number": 1902,
     "revision": 1,
     "season_raw": "set19",
-    "stats_updated_at": "2026-12-23T23:44:42Z",
-    "stats_matches": 620739,
+    "stats_updated_at": "2026-12-24T23:43:30Z",
+    "stats_matches": 599899,
     "stats_source_days": 2,
     "stats_shard": "global",
-    "guide_decks_in_source": 40
+    "guide_decks_in_source": 41
   },
   "data_note_ko": "롤체지지 /meta 페이지의 서버사이드 JSON 에서 자동 생성한 캐시입니다. 가이드 덱(getGuideDecks)을 매처 스키마로 변환했고, 통계 기반 덱(getMetaDeckExalted)은 코어 기물 구성이 달라 직접 연결하지 않아 avg_place/top4_rate 는 null 입니다(null 이면 매처가 티어 중심으로 채점).",
   "aliases": {
@@ -766,6 +766,92 @@
       "source_id": "9ad9e2d8012723a57861af212e2a60c4c2cc03e9"
     },
     {
+      "id": "lc_a2aa4a8111",
+      "name_ko": "잭스 세라핀 리롤",
+      "name_en": "Seraphine / Jax / Nasus",
+      "tier": "A",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Seraphine",
+        "Jax",
+        "Nasus"
+      ],
+      "all_units": [
+        "Nasus",
+        "Leona",
+        "KSante",
+        "Vi",
+        "Lillia",
+        "Kennen",
+        "Jax",
+        "Seraphine"
+      ],
+      "core_items": [
+        "Morellonomicon",
+        "VoidStaff",
+        "SpearofShojin"
+      ],
+      "components_hint": {
+        "Morellonomicon": [
+          "Giant's Belt",
+          "Needlessly Large Rod"
+        ],
+        "VoidStaff": [
+          "Recurve Bow",
+          "Tear of the Goddess"
+        ],
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ]
+      },
+      "unit_items": {
+        "Nasus": [
+          "WarmogsArmor",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Vi": [
+          "ThiefsGloves"
+        ],
+        "Jax": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SpearofShojin"
+        ],
+        "Seraphine": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Nasus": 3,
+        "Leona": 2,
+        "KSante": 2,
+        "Vi": 2,
+        "Lillia": 2,
+        "Kennen": 3,
+        "Jax": 3,
+        "Seraphine": 3
+      },
+      "augments": [
+        "TradeSector",
+        "PortableForge",
+        "JeweledLotus"
+      ],
+      "augments_ko": [
+        "교환의 장",
+        "휴대용 대장간",
+        "보석 연꽃"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d"
+    },
+    {
       "id": "lc_8c5d66f780",
       "name_ko": "전쟁기계 베인 그브",
       "name_en": "Vayne / Graves / Pyke",
@@ -855,175 +941,6 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 87 · 주력 캐리: Vayne, Graves, Pyke · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "8c5d66f780a4487af72a21708a69467051cdbc4b"
-    },
-    {
-      "id": "lc_a2aa4a8111",
-      "name_ko": "잭스 세라핀 리롤",
-      "name_en": "Seraphine / Jax / Nasus",
-      "tier": "A",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Seraphine",
-        "Jax",
-        "Nasus"
-      ],
-      "all_units": [
-        "Nasus",
-        "Leona",
-        "KSante",
-        "Vi",
-        "Lillia",
-        "Kennen",
-        "Jax",
-        "Seraphine"
-      ],
-      "core_items": [
-        "Morellonomicon",
-        "VoidStaff",
-        "SpearofShojin"
-      ],
-      "components_hint": {
-        "Morellonomicon": [
-          "Giant's Belt",
-          "Needlessly Large Rod"
-        ],
-        "VoidStaff": [
-          "Recurve Bow",
-          "Tear of the Goddess"
-        ],
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
-        ]
-      },
-      "unit_items": {
-        "Nasus": [
-          "WarmogsArmor",
-          "Redemption",
-          "Crownguard"
-        ],
-        "Vi": [
-          "ThiefsGloves"
-        ],
-        "Jax": [
-          "Bloodthirster",
-          "TitansResolve",
-          "SpearofShojin"
-        ],
-        "Seraphine": [
-          "Morellonomicon",
-          "VoidStaff",
-          "SpearofShojin"
-        ]
-      },
-      "unit_stars": {
-        "Nasus": 3,
-        "Leona": 2,
-        "KSante": 2,
-        "Vi": 2,
-        "Lillia": 2,
-        "Kennen": 3,
-        "Jax": 3,
-        "Seraphine": 3
-      },
-      "augments": [
-        "TradeSector",
-        "PortableForge",
-        "JeweledLotus"
-      ],
-      "augments_ko": [
-        "교환의 장",
-        "휴대용 대장간",
-        "보석 연꽃"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d"
-    },
-    {
-      "id": "lc_2de13f9d96",
-      "name_ko": "룰루 애쉬 리롤",
-      "name_en": "Ashe / Lulu / Annie",
-      "tier": "A",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Ashe",
-        "Lulu",
-        "Annie"
-      ],
-      "all_units": [
-        "Annie",
-        "Yorick",
-        "Taric",
-        "Syndra",
-        "Zac",
-        "Ashe",
-        "Lulu",
-        "Ziggs"
-      ],
-      "core_items": [
-        "LordsEdge",
-        "LastWhisper",
-        "InfinityEdge"
-      ],
-      "components_hint": {
-        "LordsEdge": [
-          "B.F. Sword",
-          "B.F. Sword"
-        ],
-        "LastWhisper": [
-          "Recurve Bow",
-          "Sparring Gloves"
-        ],
-        "InfinityEdge": [
-          "B.F. Sword",
-          "Sparring Gloves"
-        ]
-      },
-      "unit_items": {
-        "Annie": [
-          "IronWill",
-          "IronWill",
-          "Crownguard"
-        ],
-        "Ashe": [
-          "LordsEdge",
-          "LastWhisper",
-          "InfinityEdge"
-        ],
-        "Lulu": [
-          "SpearofShojin",
-          "LudensEcho",
-          "AdaptiveHelm"
-        ]
-      },
-      "unit_stars": {
-        "Annie": 3,
-        "Yorick": 2,
-        "Taric": 2,
-        "Syndra": 2,
-        "Zac": 2,
-        "Ashe": 3,
-        "Lulu": 3,
-        "Ziggs": 2
-      },
-      "augments": [
-        "DeathbyaThousandCuts",
-        "TradeSectorPlus",
-        "CyberneticUplink2"
-      ],
-      "augments_ko": [
-        "난도질",
-        "교환의 장+",
-        "사이버네틱 통신"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f"
     },
     {
       "id": "lc_760131acc9",
@@ -1116,36 +1033,39 @@
       "source_id": "760131acc99623db568020b660ea72ab513f0cd6"
     },
     {
-      "id": "lc_7f017db2aa",
-      "name_ko": "클래식 재즈 진",
-      "name_en": "Jhin / Vladimir / Smeech",
+      "id": "lc_2de13f9d96",
+      "name_ko": "룰루 애쉬 리롤",
+      "name_en": "Ashe / Lulu / Annie",
       "tier": "A",
-      "playstyle": "Fast 8",
-      "archetype": "fast8",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
       "avg_place": null,
       "top4_rate": null,
       "core_units": [
-        "Jhin",
-        "Vladimir",
-        "Smeech"
+        "Ashe",
+        "Lulu",
+        "Annie"
       ],
       "all_units": [
-        "Galio",
-        "KSante",
-        "Nasus",
-        "Thresh",
-        "Vladimir",
-        "Lucian",
-        "Mel",
-        "Smeech",
-        "Jhin"
+        "Annie",
+        "Yorick",
+        "Taric",
+        "Syndra",
+        "Zac",
+        "Ashe",
+        "Lulu",
+        "Ziggs"
       ],
       "core_items": [
+        "LordsEdge",
         "LastWhisper",
-        "InfinityEdge",
-        "LordsEdge"
+        "InfinityEdge"
       ],
       "components_hint": {
+        "LordsEdge": [
+          "B.F. Sword",
+          "B.F. Sword"
+        ],
         "LastWhisper": [
           "Recurve Bow",
           "Sparring Gloves"
@@ -1153,57 +1073,47 @@
         "InfinityEdge": [
           "B.F. Sword",
           "Sparring Gloves"
-        ],
-        "LordsEdge": [
-          "B.F. Sword",
-          "B.F. Sword"
         ]
       },
       "unit_items": {
-        "Thresh": [
+        "Annie": [
           "IronWill",
-          "Redemption",
+          "IronWill",
           "Crownguard"
         ],
-        "Vladimir": [
-          "Morellonomicon",
-          "BlueSentinel",
-          "AdaptiveHelm"
-        ],
-        "Smeech": [
-          "Bloodthirster",
-          "TitansResolve",
-          "SteraksGage"
-        ],
-        "Jhin": [
+        "Ashe": [
+          "LordsEdge",
           "LastWhisper",
-          "InfinityEdge",
-          "LordsEdge"
+          "InfinityEdge"
+        ],
+        "Lulu": [
+          "SpearofShojin",
+          "LudensEcho",
+          "AdaptiveHelm"
         ]
       },
       "unit_stars": {
-        "Galio": 2,
-        "KSante": 2,
-        "Nasus": 2,
-        "Thresh": 2,
-        "Vladimir": 2,
-        "Lucian": 2,
-        "Mel": 2,
-        "Smeech": 2,
-        "Jhin": 2
+        "Annie": 3,
+        "Yorick": 2,
+        "Taric": 2,
+        "Syndra": 2,
+        "Zac": 2,
+        "Ashe": 3,
+        "Lulu": 3,
+        "Ziggs": 2
       },
       "augments": [
-        "ImmortalizedinTheater",
-        "EpicRolldown",
-        "SwordsmithII"
+        "DeathbyaThousandCuts",
+        "TradeSectorPlus",
+        "CyberneticUplink2"
       ],
       "augments_ko": [
-        "불멸로 남을 무대",
-        "서사적 새로고침",
-        "검 제작자 II"
+        "난도질",
+        "교환의 장+",
+        "사이버네틱 통신"
       ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Jhin, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d"
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f"
     },
     {
       "id": "lc_98271c2420",
@@ -1297,6 +1207,182 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 99 · 주력 캐리: Yuumi, Ahri, Garen · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "98271c2420a4a52fb6e8ca2eda01b2a72be2ee62"
+    },
+    {
+      "id": "lc_7f017db2aa",
+      "name_ko": "클래식 재즈 진",
+      "name_en": "Jhin / Vladimir / Smeech",
+      "tier": "A",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Jhin",
+        "Vladimir",
+        "Smeech"
+      ],
+      "all_units": [
+        "Galio",
+        "KSante",
+        "Nasus",
+        "Thresh",
+        "Vladimir",
+        "Lucian",
+        "Mel",
+        "Smeech",
+        "Jhin"
+      ],
+      "core_items": [
+        "LastWhisper",
+        "InfinityEdge",
+        "LordsEdge"
+      ],
+      "components_hint": {
+        "LastWhisper": [
+          "Recurve Bow",
+          "Sparring Gloves"
+        ],
+        "InfinityEdge": [
+          "B.F. Sword",
+          "Sparring Gloves"
+        ],
+        "LordsEdge": [
+          "B.F. Sword",
+          "B.F. Sword"
+        ]
+      },
+      "unit_items": {
+        "Thresh": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Vladimir": [
+          "Morellonomicon",
+          "BlueSentinel",
+          "AdaptiveHelm"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Jhin": [
+          "LastWhisper",
+          "InfinityEdge",
+          "LordsEdge"
+        ]
+      },
+      "unit_stars": {
+        "Galio": 2,
+        "KSante": 2,
+        "Nasus": 2,
+        "Thresh": 2,
+        "Vladimir": 2,
+        "Lucian": 2,
+        "Mel": 2,
+        "Smeech": 2,
+        "Jhin": 2
+      },
+      "augments": [
+        "ImmortalizedinTheater",
+        "EpicRolldown",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "불멸로 남을 무대",
+        "서사적 새로고침",
+        "검 제작자 II"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Jhin, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d"
+    },
+    {
+      "id": "lc_1b68cebd10",
+      "name_ko": "알리스타 오로라",
+      "name_en": "Mel / Aurora / Alistar",
+      "tier": "A",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Mel",
+        "Aurora",
+        "Alistar"
+      ],
+      "all_units": [
+        "Alistar",
+        "Locke",
+        "Galio",
+        "Swain",
+        "Pyke",
+        "Bard",
+        "Mel",
+        "Aurora"
+      ],
+      "core_items": [
+        "Morellonomicon",
+        "VoidStaff",
+        "SpearofShojin"
+      ],
+      "components_hint": {
+        "Morellonomicon": [
+          "Giant's Belt",
+          "Needlessly Large Rod"
+        ],
+        "VoidStaff": [
+          "Recurve Bow",
+          "Tear of the Goddess"
+        ],
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ]
+      },
+      "unit_items": {
+        "Alistar": [
+          "Fimbulwinter",
+          "Fimbulwinter",
+          "Fimbulwinter"
+        ],
+        "Locke": [
+          "ThiefsGloves"
+        ],
+        "Mel": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Aurora": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Alistar": 2,
+        "Locke": 2,
+        "Galio": 2,
+        "Swain": 2,
+        "Pyke": 2,
+        "Bard": 2,
+        "Mel": 2,
+        "Aurora": 2
+      },
+      "augments": [
+        "MoneyHungry",
+        "PromisedProtection",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "돈독",
+        "약속된 보호",
+        "지팡이 제작자 II"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Mel, Aurora, Alistar · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3"
     },
     {
       "id": "lc_80cc4da8e3",
@@ -1479,92 +1565,6 @@
       "source_id": "91a7bcef7ab954f7cdec0cef2fe4b4f6550d7184"
     },
     {
-      "id": "lc_1b68cebd10",
-      "name_ko": "알리스타 오로라",
-      "name_en": "Mel / Aurora / Alistar",
-      "tier": "B",
-      "playstyle": "Fast 8",
-      "archetype": "fast8",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Mel",
-        "Aurora",
-        "Alistar"
-      ],
-      "all_units": [
-        "Alistar",
-        "Locke",
-        "Galio",
-        "Swain",
-        "Pyke",
-        "Bard",
-        "Mel",
-        "Aurora"
-      ],
-      "core_items": [
-        "Morellonomicon",
-        "VoidStaff",
-        "SpearofShojin"
-      ],
-      "components_hint": {
-        "Morellonomicon": [
-          "Giant's Belt",
-          "Needlessly Large Rod"
-        ],
-        "VoidStaff": [
-          "Recurve Bow",
-          "Tear of the Goddess"
-        ],
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
-        ]
-      },
-      "unit_items": {
-        "Alistar": [
-          "Fimbulwinter",
-          "Fimbulwinter",
-          "Fimbulwinter"
-        ],
-        "Locke": [
-          "ThiefsGloves"
-        ],
-        "Mel": [
-          "Morellonomicon",
-          "VoidStaff",
-          "SpearofShojin"
-        ],
-        "Aurora": [
-          "SpearofShojin",
-          "ArcaneGauntlet",
-          "Guardbreaker"
-        ]
-      },
-      "unit_stars": {
-        "Alistar": 2,
-        "Locke": 2,
-        "Galio": 2,
-        "Swain": 2,
-        "Pyke": 2,
-        "Bard": 2,
-        "Mel": 2,
-        "Aurora": 2
-      },
-      "augments": [
-        "MoneyHungry",
-        "PromisedProtection",
-        "StaffsmithII"
-      ],
-      "augments_ko": [
-        "돈독",
-        "약속된 보호",
-        "지팡이 제작자 II"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Mel, Aurora, Alistar · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3"
-    },
-    {
       "id": "lc_748b7f15a8",
       "name_ko": "[상징] Heart 아펠리오스",
       "name_en": "Aphelios / Alune / DrMundo",
@@ -1656,6 +1656,100 @@
       "required_augment": {
         "key": "HeartsteelCirclet",
         "name_ko": "HEARTSTEEL 머리띠",
+        "kind": "emblem",
+        "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
+      }
+    },
+    {
+      "id": "lc_7e630ee1ef",
+      "name_ko": "[상징] 7펜타킬 케일",
+      "name_en": "Locke / Kayle / Mordekaiser",
+      "tier": "B",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Locke",
+        "Kayle",
+        "Mordekaiser"
+      ],
+      "all_units": [
+        "Yorick",
+        "Locke",
+        "Mordekaiser",
+        "Swain",
+        "Olaf",
+        "Viego",
+        "Kayle",
+        "Karthus"
+      ],
+      "core_items": [
+        "PentakillEmblem",
+        "ArcaneGauntlet",
+        "HandofJustice"
+      ],
+      "components_hint": {
+        "PentakillEmblem": [
+          "B.F. Sword",
+          "Spatula"
+        ],
+        "ArcaneGauntlet": [
+          "Needlessly Large Rod",
+          "Sparring Gloves"
+        ],
+        "HandofJustice": [
+          "Sparring Gloves",
+          "Tear of the Goddess"
+        ]
+      },
+      "unit_items": {
+        "Yorick": [
+          "IronWill",
+          "Redemption",
+          "WarmogsArmor"
+        ],
+        "Locke": [
+          "PentakillEmblem",
+          "ArcaneGauntlet",
+          "HandofJustice"
+        ],
+        "Mordekaiser": [
+          "GuardianAngel",
+          "GuinsoosRageblade",
+          "Bloodthirster"
+        ],
+        "Kayle": [
+          "GuinsoosRageblade",
+          "ArcaneGauntlet",
+          "VoidStaff"
+        ]
+      },
+      "unit_stars": {
+        "Yorick": 2,
+        "Locke": 2,
+        "Mordekaiser": 2,
+        "Swain": 2,
+        "Olaf": 2,
+        "Viego": 2,
+        "Kayle": 2,
+        "Karthus": 2
+      },
+      "augments": [
+        "PentakillCrown",
+        "Verticality2",
+        "BaronsLair"
+      ],
+      "augments_ko": [
+        "펜타킬 왕관",
+        "고단수 II",
+        "남작의 소굴"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Locke, Kayle, Mordekaiser · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "7e630ee1ef8a9ec888295014312cd047f24d643a",
+      "required_augment": {
+        "key": "PentakillCrown",
+        "name_ko": "펜타킬 왕관",
         "kind": "emblem",
         "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
       }
@@ -1755,100 +1849,6 @@
       "required_augment": {
         "key": "BeachPopCirclet",
         "name_ko": "비치 팝 머리띠",
-        "kind": "emblem",
-        "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
-      }
-    },
-    {
-      "id": "lc_7e630ee1ef",
-      "name_ko": "[상징] 7펜타킬 케일",
-      "name_en": "Locke / Kayle / Mordekaiser",
-      "tier": "B",
-      "playstyle": "Fast 8",
-      "archetype": "fast8",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Locke",
-        "Kayle",
-        "Mordekaiser"
-      ],
-      "all_units": [
-        "Yorick",
-        "Locke",
-        "Mordekaiser",
-        "Swain",
-        "Olaf",
-        "Viego",
-        "Kayle",
-        "Karthus"
-      ],
-      "core_items": [
-        "PentakillEmblem",
-        "ArcaneGauntlet",
-        "HandofJustice"
-      ],
-      "components_hint": {
-        "PentakillEmblem": [
-          "B.F. Sword",
-          "Spatula"
-        ],
-        "ArcaneGauntlet": [
-          "Needlessly Large Rod",
-          "Sparring Gloves"
-        ],
-        "HandofJustice": [
-          "Sparring Gloves",
-          "Tear of the Goddess"
-        ]
-      },
-      "unit_items": {
-        "Yorick": [
-          "IronWill",
-          "Redemption",
-          "WarmogsArmor"
-        ],
-        "Locke": [
-          "PentakillEmblem",
-          "ArcaneGauntlet",
-          "HandofJustice"
-        ],
-        "Mordekaiser": [
-          "GuardianAngel",
-          "GuinsoosRageblade",
-          "Bloodthirster"
-        ],
-        "Kayle": [
-          "GuinsoosRageblade",
-          "ArcaneGauntlet",
-          "VoidStaff"
-        ]
-      },
-      "unit_stars": {
-        "Yorick": 2,
-        "Locke": 2,
-        "Mordekaiser": 2,
-        "Swain": 2,
-        "Olaf": 2,
-        "Viego": 2,
-        "Kayle": 2,
-        "Karthus": 2
-      },
-      "augments": [
-        "PentakillCrown",
-        "Verticality2",
-        "BaronsLair"
-      ],
-      "augments_ko": [
-        "펜타킬 왕관",
-        "고단수 II",
-        "남작의 소굴"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 78 · 주력 캐리: Locke, Kayle, Mordekaiser · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "7e630ee1ef8a9ec888295014312cd047f24d643a",
-      "required_augment": {
-        "key": "PentakillCrown",
-        "name_ko": "펜타킬 왕관",
         "kind": "emblem",
         "basis": "lolchess guideDeck 이름 \"[상징] …\" + data.augments의 상징(머리띠/왕관) 증강"
       }
@@ -2122,6 +2122,92 @@
       "source_id": "ba97be94f9a786f4581bc62bd0a7de286adce965"
     },
     {
+      "id": "lc_78372d7b53",
+      "name_ko": "신동 말자하",
+      "name_en": "Malzahar / Alune / Amumu",
+      "tier": "B",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Malzahar",
+        "Alune",
+        "Amumu"
+      ],
+      "all_units": [
+        "Amumu",
+        "Ekko",
+        "Braum",
+        "Neeko",
+        "Lux",
+        "Alune",
+        "Malzahar"
+      ],
+      "core_items": [
+        "HextechGunblade",
+        "ArcaneGauntlet",
+        "Guardbreaker"
+      ],
+      "components_hint": {
+        "HextechGunblade": [
+          "B.F. Sword",
+          "Needlessly Large Rod"
+        ],
+        "ArcaneGauntlet": [
+          "Needlessly Large Rod",
+          "Sparring Gloves"
+        ],
+        "Guardbreaker": [
+          "Giant's Belt",
+          "Sparring Gloves"
+        ]
+      },
+      "unit_items": {
+        "Amumu": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Ekko": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Alune": [
+          "SpearofShojin",
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Malzahar": [
+          "HextechGunblade",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Amumu": 3,
+        "Ekko": 3,
+        "Braum": 2,
+        "Neeko": 2,
+        "Lux": 2,
+        "Alune": 2,
+        "Malzahar": 3
+      },
+      "augments": [
+        "Staffsmith",
+        "HeroicGrabBagPlus",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "지팡이 제작자",
+        "영웅 꾸러미+",
+        "지팡이 제작자 II"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Malzahar, Alune, Amumu · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "78372d7b533edbd3278341f09811c4b170a49893"
+    },
+    {
       "id": "lc_504ce7eb27",
       "name_ko": "매니저 아리 알룬",
       "name_en": "Alune / Ahri / Garen",
@@ -2214,28 +2300,119 @@
       "source_id": "504ce7eb270af402d3c8deb522df0b55d98d407d"
     },
     {
-      "id": "lc_6fb00f0924",
-      "name_ko": "K/DA 니코 리롤",
-      "name_en": "Seraphine / Neeko / Gragas",
+      "id": "lc_ff6f176da9",
+      "name_ko": "재즈 블라디미르 제리",
+      "name_en": "Zeri / Vladimir / Smeech",
       "tier": "B",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
       "avg_place": null,
       "top4_rate": null,
       "core_units": [
-        "Seraphine",
-        "Neeko",
-        "Gragas"
+        "Zeri",
+        "Vladimir",
+        "Smeech"
       ],
       "all_units": [
-        "Gragas",
-        "Lillia",
-        "Ekko",
-        "AkaliAP",
-        "Leona",
-        "Evelynn",
-        "Seraphine",
-        "Neeko"
+        "Rell",
+        "KSante",
+        "Nasus",
+        "Vladimir",
+        "Galio",
+        "Swain",
+        "Bard",
+        "Smeech",
+        "Zeri"
+      ],
+      "core_items": [
+        "InfinityEdge",
+        "SpearofShojin",
+        "LastWhisper"
+      ],
+      "components_hint": {
+        "InfinityEdge": [
+          "B.F. Sword",
+          "Sparring Gloves"
+        ],
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ],
+        "LastWhisper": [
+          "Recurve Bow",
+          "Sparring Gloves"
+        ]
+      },
+      "unit_items": {
+        "Rell": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "Vladimir": [
+          "BlueSentinel",
+          "Morellonomicon",
+          "AdaptiveHelm"
+        ],
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Zeri": [
+          "InfinityEdge",
+          "SpearofShojin",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Rell": 2,
+        "KSante": 2,
+        "Nasus": 2,
+        "Vladimir": 2,
+        "Galio": 2,
+        "Swain": 2,
+        "Bard": 2,
+        "Smeech": 2,
+        "Zeri": 2
+      },
+      "augments": [
+        "MaxLevel10",
+        "BirthdayReunion",
+        "LateGameScaling"
+      ],
+      "augments_ko": [
+        "레벨 업!",
+        "생일 모임",
+        "후반 성장"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Zeri, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "ff6f176da97232acf9942aace8192ce494d8b283"
+    },
+    {
+      "id": "lc_ada999833d",
+      "name_ko": "재즈 자야",
+      "name_en": "Yuumi / Xayah / Smeech",
+      "tier": "B",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Yuumi",
+        "Xayah",
+        "Smeech"
+      ],
+      "all_units": [
+        "Galio",
+        "Illaoi",
+        "Rell",
+        "Wukong",
+        "Lucian",
+        "Yone",
+        "Yuumi",
+        "Smeech",
+        "Xayah"
       ],
       "core_items": [
         "Morellonomicon",
@@ -2257,47 +2434,146 @@
         ]
       },
       "unit_items": {
-        "Gragas": [
+        "Wukong": [
           "IronWill",
           "WarmogsArmor",
-          "Crownguard"
+          "Redemption"
         ],
-        "AkaliAP": [
-          "ThiefsGloves"
-        ],
-        "Seraphine": [
+        "Yuumi": [
           "Morellonomicon",
           "VoidStaff",
           "SpearofShojin"
         ],
-        "Neeko": [
-          "SpearofShojin",
-          "ArcaneGauntlet",
-          "Guardbreaker"
+        "Smeech": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ],
+        "Xayah": [
+          "InfinityEdge",
+          "LastWhisper",
+          "SpearofShojin"
         ]
       },
       "unit_stars": {
-        "Gragas": 3,
-        "Lillia": 3,
-        "Ekko": 2,
-        "AkaliAP": 2,
-        "Leona": 2,
-        "Evelynn": 2,
-        "Seraphine": 3,
-        "Neeko": 3
+        "Galio": 2,
+        "Illaoi": 2,
+        "Rell": 2,
+        "Wukong": 2,
+        "Lucian": 2,
+        "Yone": 2,
+        "Yuumi": 2,
+        "Smeech": 2,
+        "Xayah": 2
       },
       "augments": [
-        "GachaAddict",
-        "CyberneticUplink2",
-        "StaffsmithII"
+        "BodyguardTraining",
+        "EpicRolldown",
+        "SwordsmithII"
       ],
       "augments_ko": [
-        "프리즘 티켓",
-        "사이버네틱 통신",
-        "지팡이 제작자 II"
+        "경호대 훈련",
+        "서사적 새로고침",
+        "검 제작자 II"
       ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Seraphine, Neeko, Gragas · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "6fb00f0924d25e33ebb14701fc63daa387acaf2d"
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 105 · 주력 캐리: Yuumi, Xayah, Smeech · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "ada999833d67cca8cbfdad98c7101f39f9af5dc4"
+    },
+    {
+      "id": "lc_e2f6add78f",
+      "name_ko": "True Damage 세나",
+      "name_en": "Senna / MissFortune / Ekko",
+      "tier": "B",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Senna",
+        "MissFortune",
+        "Ekko"
+      ],
+      "all_units": [
+        "Ekko",
+        "Amumu",
+        "Akali",
+        "Senna",
+        "MissFortune",
+        "Yasuo",
+        "Yone",
+        "Kennen"
+      ],
+      "core_items": [
+        "SpearofShojin",
+        "InfinityEdge",
+        "RedBuffItem"
+      ],
+      "components_hint": {
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ],
+        "InfinityEdge": [
+          "B.F. Sword",
+          "Sparring Gloves"
+        ],
+        "RedBuffItem": [
+          "Recurve Bow",
+          "Recurve Bow"
+        ]
+      },
+      "unit_items": {
+        "Ekko": [
+          "IronWill",
+          "Evenshroud",
+          "Crownguard"
+        ],
+        "Amumu": [
+          "IronWill",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Akali": [
+          "ThiefsGloves"
+        ],
+        "Senna": [
+          "SpearofShojin",
+          "InfinityEdge",
+          "SpearofShojin"
+        ],
+        "MissFortune": [
+          "SpearofShojin",
+          "RedBuffItem",
+          "InfinityEdge"
+        ],
+        "Yasuo": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SteraksGage"
+        ]
+      },
+      "unit_stars": {
+        "Ekko": 3,
+        "Amumu": 3,
+        "Akali": 2,
+        "Senna": 3,
+        "MissFortune": 2,
+        "Yasuo": 2,
+        "Yone": 2,
+        "Kennen": 2
+      },
+      "augments": [
+        "PainintoPassion",
+        "HeroicGrabBagPlus",
+        "SwordsmithII"
+      ],
+      "augments_ko": [
+        "고통을 열정으로",
+        "영웅 꾸러미+",
+        "검 제작자 II"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Senna, MissFortune, Ekko · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "e2f6add78fedd1c2b875422d17682a3123e8e699"
     },
     {
       "id": "lc_6210a52e05",
@@ -2471,180 +2747,6 @@
       "source_id": "66368b098edc5fee606967b3a732007ff37214a8"
     },
     {
-      "id": "lc_78372d7b53",
-      "name_ko": "신동 말자하",
-      "name_en": "Malzahar / Alune / Amumu",
-      "tier": "B",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Malzahar",
-        "Alune",
-        "Amumu"
-      ],
-      "all_units": [
-        "Amumu",
-        "Ekko",
-        "Braum",
-        "Neeko",
-        "Lux",
-        "Alune",
-        "Malzahar"
-      ],
-      "core_items": [
-        "HextechGunblade",
-        "ArcaneGauntlet",
-        "Guardbreaker"
-      ],
-      "components_hint": {
-        "HextechGunblade": [
-          "B.F. Sword",
-          "Needlessly Large Rod"
-        ],
-        "ArcaneGauntlet": [
-          "Needlessly Large Rod",
-          "Sparring Gloves"
-        ],
-        "Guardbreaker": [
-          "Giant's Belt",
-          "Sparring Gloves"
-        ]
-      },
-      "unit_items": {
-        "Amumu": [
-          "IronWill",
-          "Redemption",
-          "Crownguard"
-        ],
-        "Ekko": [
-          "IronWill",
-          "Redemption",
-          "Crownguard"
-        ],
-        "Alune": [
-          "SpearofShojin",
-          "Morellonomicon",
-          "VoidStaff"
-        ],
-        "Malzahar": [
-          "HextechGunblade",
-          "ArcaneGauntlet",
-          "Guardbreaker"
-        ]
-      },
-      "unit_stars": {
-        "Amumu": 3,
-        "Ekko": 3,
-        "Braum": 2,
-        "Neeko": 2,
-        "Lux": 2,
-        "Alune": 2,
-        "Malzahar": 3
-      },
-      "augments": [
-        "Staffsmith",
-        "HeroicGrabBagPlus",
-        "StaffsmithII"
-      ],
-      "augments_ko": [
-        "지팡이 제작자",
-        "영웅 꾸러미+",
-        "지팡이 제작자 II"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Malzahar, Alune, Amumu · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "78372d7b533edbd3278341f09811c4b170a49893"
-    },
-    {
-      "id": "lc_81777acba1",
-      "name_ko": "하이퍼팝 직스 세라핀",
-      "name_en": "Seraphine / Ziggs / Teemo",
-      "tier": "B",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Seraphine",
-        "Ziggs",
-        "Teemo"
-      ],
-      "all_units": [
-        "Kobuko",
-        "Swain",
-        "Garen",
-        "Ziggs",
-        "Seraphine",
-        "Teemo",
-        "Lulu",
-        "Tristana"
-      ],
-      "core_items": [
-        "SpearofShojin",
-        "Morellonomicon",
-        "VoidStaff"
-      ],
-      "components_hint": {
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
-        ],
-        "Morellonomicon": [
-          "Giant's Belt",
-          "Needlessly Large Rod"
-        ],
-        "VoidStaff": [
-          "Recurve Bow",
-          "Tear of the Goddess"
-        ]
-      },
-      "unit_items": {
-        "Kobuko": [
-          "IronWill",
-          "IronWill",
-          "Redemption"
-        ],
-        "Ziggs": [
-          "GuinsoosRageblade",
-          "ArcaneGauntlet",
-          "Guardbreaker"
-        ],
-        "Seraphine": [
-          "SpearofShojin",
-          "Morellonomicon",
-          "VoidStaff"
-        ],
-        "Teemo": [
-          "SpearofShojin",
-          "ArcaneGauntlet",
-          "Guardbreaker"
-        ]
-      },
-      "unit_stars": {
-        "Kobuko": 3,
-        "Swain": 2,
-        "Garen": 2,
-        "Ziggs": 3,
-        "Seraphine": 3,
-        "Teemo": 2,
-        "Lulu": 3,
-        "Tristana": 3
-      },
-      "augments": [
-        "rerollexe",
-        "SoloPlate",
-        "StaffsmithII"
-      ],
-      "augments_ko": [
-        "새로고침.exe",
-        "고독한 방패",
-        "지팡이 제작자 II"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Ziggs, Teemo · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "81777acba188f7df0f5a6bbd3ee5902a2c58b6d2"
-    },
-    {
       "id": "lc_79f437336a",
       "name_ko": "펜타킬 모데카이저",
       "name_en": "Mel / Mordekaiser / Rell",
@@ -2738,36 +2840,39 @@
       "source_id": "79f437336a235cd68cbaa2f18b76b056d939fa73"
     },
     {
-      "id": "lc_ada999833d",
-      "name_ko": "재즈 자야",
-      "name_en": "Yuumi / Xayah / Smeech",
+      "id": "lc_81777acba1",
+      "name_ko": "하이퍼팝 직스 세라핀",
+      "name_en": "Seraphine / Ziggs / Teemo",
       "tier": "B",
-      "playstyle": "Fast 8",
-      "archetype": "fast8",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
       "avg_place": null,
       "top4_rate": null,
       "core_units": [
-        "Yuumi",
-        "Xayah",
-        "Smeech"
+        "Seraphine",
+        "Ziggs",
+        "Teemo"
       ],
       "all_units": [
-        "Galio",
-        "Illaoi",
-        "Rell",
-        "Wukong",
-        "Lucian",
-        "Yone",
-        "Yuumi",
-        "Smeech",
-        "Xayah"
+        "Kobuko",
+        "Swain",
+        "Garen",
+        "Ziggs",
+        "Seraphine",
+        "Teemo",
+        "Lulu",
+        "Tristana"
       ],
       "core_items": [
+        "SpearofShojin",
         "Morellonomicon",
-        "VoidStaff",
-        "SpearofShojin"
+        "VoidStaff"
       ],
       "components_hint": {
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ],
         "Morellonomicon": [
           "Giant's Belt",
           "Needlessly Large Rod"
@@ -2775,243 +2880,52 @@
         "VoidStaff": [
           "Recurve Bow",
           "Tear of the Goddess"
-        ],
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
         ]
       },
       "unit_items": {
-        "Wukong": [
+        "Kobuko": [
           "IronWill",
-          "WarmogsArmor",
+          "IronWill",
           "Redemption"
         ],
-        "Yuumi": [
-          "Morellonomicon",
-          "VoidStaff",
-          "SpearofShojin"
+        "Ziggs": [
+          "GuinsoosRageblade",
+          "ArcaneGauntlet",
+          "Guardbreaker"
         ],
-        "Smeech": [
-          "Bloodthirster",
-          "TitansResolve",
-          "SteraksGage"
-        ],
-        "Xayah": [
-          "InfinityEdge",
-          "LastWhisper",
-          "SpearofShojin"
-        ]
-      },
-      "unit_stars": {
-        "Galio": 2,
-        "Illaoi": 2,
-        "Rell": 2,
-        "Wukong": 2,
-        "Lucian": 2,
-        "Yone": 2,
-        "Yuumi": 2,
-        "Smeech": 2,
-        "Xayah": 2
-      },
-      "augments": [
-        "BodyguardTraining",
-        "EpicRolldown",
-        "SwordsmithII"
-      ],
-      "augments_ko": [
-        "경호대 훈련",
-        "서사적 새로고침",
-        "검 제작자 II"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 105 · 주력 캐리: Yuumi, Xayah, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ada999833d67cca8cbfdad98c7101f39f9af5dc4"
-    },
-    {
-      "id": "lc_ff6f176da9",
-      "name_ko": "재즈 블라디미르 제리",
-      "name_en": "Zeri / Vladimir / Smeech",
-      "tier": "B",
-      "playstyle": "Fast 8",
-      "archetype": "fast8",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Zeri",
-        "Vladimir",
-        "Smeech"
-      ],
-      "all_units": [
-        "Rell",
-        "KSante",
-        "Nasus",
-        "Vladimir",
-        "Galio",
-        "Swain",
-        "Bard",
-        "Smeech",
-        "Zeri"
-      ],
-      "core_items": [
-        "InfinityEdge",
-        "SpearofShojin",
-        "LastWhisper"
-      ],
-      "components_hint": {
-        "InfinityEdge": [
-          "B.F. Sword",
-          "Sparring Gloves"
-        ],
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
-        ],
-        "LastWhisper": [
-          "Recurve Bow",
-          "Sparring Gloves"
-        ]
-      },
-      "unit_items": {
-        "Rell": [
-          "IronWill",
-          "WarmogsArmor",
-          "Crownguard"
-        ],
-        "Vladimir": [
-          "BlueSentinel",
-          "Morellonomicon",
-          "AdaptiveHelm"
-        ],
-        "Smeech": [
-          "Bloodthirster",
-          "TitansResolve",
-          "SteraksGage"
-        ],
-        "Zeri": [
-          "InfinityEdge",
+        "Seraphine": [
           "SpearofShojin",
-          "LastWhisper"
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Teemo": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
         ]
       },
       "unit_stars": {
-        "Rell": 2,
-        "KSante": 2,
-        "Nasus": 2,
-        "Vladimir": 2,
-        "Galio": 2,
+        "Kobuko": 3,
         "Swain": 2,
-        "Bard": 2,
-        "Smeech": 2,
-        "Zeri": 2
+        "Garen": 2,
+        "Ziggs": 3,
+        "Seraphine": 3,
+        "Teemo": 2,
+        "Lulu": 3,
+        "Tristana": 3
       },
       "augments": [
-        "MaxLevel10",
-        "BirthdayReunion",
-        "LateGameScaling"
+        "rerollexe",
+        "SoloPlate",
+        "StaffsmithII"
       ],
       "augments_ko": [
-        "레벨 업!",
-        "생일 모임",
-        "후반 성장"
+        "새로고침.exe",
+        "고독한 방패",
+        "지팡이 제작자 II"
       ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 108 · 주력 캐리: Zeri, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "ff6f176da97232acf9942aace8192ce494d8b283"
-    },
-    {
-      "id": "lc_e2f6add78f",
-      "name_ko": "True Damage 세나",
-      "name_en": "Senna / MissFortune / Ekko",
-      "tier": "B",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Senna",
-        "MissFortune",
-        "Ekko"
-      ],
-      "all_units": [
-        "Ekko",
-        "Amumu",
-        "Akali",
-        "Senna",
-        "MissFortune",
-        "Yasuo",
-        "Yone",
-        "Kennen"
-      ],
-      "core_items": [
-        "SpearofShojin",
-        "InfinityEdge",
-        "RedBuffItem"
-      ],
-      "components_hint": {
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
-        ],
-        "InfinityEdge": [
-          "B.F. Sword",
-          "Sparring Gloves"
-        ],
-        "RedBuffItem": [
-          "Recurve Bow",
-          "Recurve Bow"
-        ]
-      },
-      "unit_items": {
-        "Ekko": [
-          "IronWill",
-          "Evenshroud",
-          "Crownguard"
-        ],
-        "Amumu": [
-          "IronWill",
-          "Redemption",
-          "Crownguard"
-        ],
-        "Akali": [
-          "ThiefsGloves"
-        ],
-        "Senna": [
-          "SpearofShojin",
-          "InfinityEdge",
-          "SpearofShojin"
-        ],
-        "MissFortune": [
-          "SpearofShojin",
-          "RedBuffItem",
-          "InfinityEdge"
-        ],
-        "Yasuo": [
-          "Bloodthirster",
-          "TitansResolve",
-          "SteraksGage"
-        ]
-      },
-      "unit_stars": {
-        "Ekko": 3,
-        "Amumu": 3,
-        "Akali": 2,
-        "Senna": 3,
-        "MissFortune": 2,
-        "Yasuo": 2,
-        "Yone": 2,
-        "Kennen": 2
-      },
-      "augments": [
-        "PainintoPassion",
-        "HeroicGrabBagPlus",
-        "SwordsmithII"
-      ],
-      "augments_ko": [
-        "고통을 열정으로",
-        "영웅 꾸러미+",
-        "검 제작자 II"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 84 · 주력 캐리: Senna, MissFortune, Ekko · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "e2f6add78fedd1c2b875422d17682a3123e8e699"
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Ziggs, Teemo · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "81777acba188f7df0f5a6bbd3ee5902a2c58b6d2"
     },
     {
       "id": "lc_2ad386aaed",
@@ -3095,6 +3009,181 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: RenataGlasc, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "2ad386aaed3f2b3381b7a8429136cc2195793f84"
+    },
+    {
+      "id": "lc_21402c3243",
+      "name_ko": "6전쟁기계 유미",
+      "name_en": "Taliyah / Yuumi / Zac",
+      "tier": "C",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Taliyah",
+        "Yuumi",
+        "Zac"
+      ],
+      "all_units": [
+        "Zac",
+        "Yorick",
+        "Taric",
+        "Braum",
+        "Taliyah",
+        "Annie",
+        "Yuumi",
+        "Mel",
+        "Ekko"
+      ],
+      "core_items": [
+        "SpearofShojin",
+        "Morellonomicon",
+        "VoidStaff"
+      ],
+      "components_hint": {
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ],
+        "Morellonomicon": [
+          "Giant's Belt",
+          "Needlessly Large Rod"
+        ],
+        "VoidStaff": [
+          "Recurve Bow",
+          "Tear of the Goddess"
+        ]
+      },
+      "unit_items": {
+        "Zac": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Taliyah": [
+          "SpearofShojin",
+          "Morellonomicon",
+          "VoidStaff"
+        ],
+        "Yuumi": [
+          "LudensEcho",
+          "LudensEcho",
+          "HextechGunblade"
+        ]
+      },
+      "unit_stars": {
+        "Zac": 2,
+        "Yorick": 2,
+        "Taric": 2,
+        "Braum": 2,
+        "Taliyah": 2,
+        "Annie": 2,
+        "Yuumi": 2,
+        "Mel": 2,
+        "Ekko": 2
+      },
+      "augments": [
+        "SeraphimsStaff",
+        "CyberneticUplink2",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "고위천사의 지팡이",
+        "사이버네틱 통신",
+        "지팡이 제작자 II"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Taliyah, Yuumi, Zac · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "21402c3243628f3f443b1c74c5d82946c69c6ee9"
+    },
+    {
+      "id": "lc_fe93f034c6",
+      "name_ko": "락 베인 파이크",
+      "name_en": "Locke / Vayne / Pyke",
+      "tier": "C",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Locke",
+        "Vayne",
+        "Pyke"
+      ],
+      "all_units": [
+        "Olaf",
+        "Camille",
+        "Swain",
+        "Locke",
+        "Yorick",
+        "Pyke",
+        "Varus",
+        "Gnar",
+        "Vayne"
+      ],
+      "core_items": [
+        "ArcaneGauntlet",
+        "HandofJustice",
+        "GuardianAngel"
+      ],
+      "components_hint": {
+        "ArcaneGauntlet": [
+          "Needlessly Large Rod",
+          "Sparring Gloves"
+        ],
+        "HandofJustice": [
+          "Sparring Gloves",
+          "Tear of the Goddess"
+        ],
+        "GuardianAngel": [
+          "B.F. Sword",
+          "Chain Vest"
+        ]
+      },
+      "unit_items": {
+        "Locke": [
+          "ArcaneGauntlet",
+          "HandofJustice",
+          "GuardianAngel"
+        ],
+        "Yorick": [
+          "IronWill",
+          "WarmogsArmor",
+          "Redemption"
+        ],
+        "Pyke": [
+          "Bloodthirster",
+          "GuardianAngel",
+          "InfinityEdge"
+        ],
+        "Vayne": [
+          "GuinsoosRageblade",
+          "RunaansHurricane",
+          "LastWhisper"
+        ]
+      },
+      "unit_stars": {
+        "Olaf": 2,
+        "Camille": 2,
+        "Swain": 2,
+        "Locke": 2,
+        "Yorick": 2,
+        "Pyke": 2,
+        "Varus": 2,
+        "Gnar": 2,
+        "Vayne": 2
+      },
+      "augments": [
+        "MoneyHungry",
+        "AdvancedLoanPlus",
+        "RockAllNite"
+      ],
+      "augments_ko": [
+        "돈독",
+        "대출 선지급+",
+        "밤새도록 락"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 75 · 주력 캐리: Locke, Vayne, Pyke · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "fe93f034c6162d43ac5753bb254edfcf9c561be0"
     },
     {
       "id": "lc_33c95566a7",
@@ -3270,96 +3359,6 @@
       "source_id": "e6a14471866ea185c7dbdf4c9d9cd46b8aa04537"
     },
     {
-      "id": "lc_fe93f034c6",
-      "name_ko": "락 베인 파이크",
-      "name_en": "Locke / Vayne / Pyke",
-      "tier": "C",
-      "playstyle": "Fast 8",
-      "archetype": "fast8",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Locke",
-        "Vayne",
-        "Pyke"
-      ],
-      "all_units": [
-        "Olaf",
-        "Camille",
-        "Swain",
-        "Locke",
-        "Yorick",
-        "Pyke",
-        "Varus",
-        "Gnar",
-        "Vayne"
-      ],
-      "core_items": [
-        "ArcaneGauntlet",
-        "HandofJustice",
-        "GuardianAngel"
-      ],
-      "components_hint": {
-        "ArcaneGauntlet": [
-          "Needlessly Large Rod",
-          "Sparring Gloves"
-        ],
-        "HandofJustice": [
-          "Sparring Gloves",
-          "Tear of the Goddess"
-        ],
-        "GuardianAngel": [
-          "B.F. Sword",
-          "Chain Vest"
-        ]
-      },
-      "unit_items": {
-        "Locke": [
-          "ArcaneGauntlet",
-          "HandofJustice",
-          "GuardianAngel"
-        ],
-        "Yorick": [
-          "IronWill",
-          "WarmogsArmor",
-          "Redemption"
-        ],
-        "Pyke": [
-          "Bloodthirster",
-          "GuardianAngel",
-          "InfinityEdge"
-        ],
-        "Vayne": [
-          "GuinsoosRageblade",
-          "RunaansHurricane",
-          "LastWhisper"
-        ]
-      },
-      "unit_stars": {
-        "Olaf": 2,
-        "Camille": 2,
-        "Swain": 2,
-        "Locke": 2,
-        "Yorick": 2,
-        "Pyke": 2,
-        "Varus": 2,
-        "Gnar": 2,
-        "Vayne": 2
-      },
-      "augments": [
-        "MoneyHungry",
-        "AdvancedLoanPlus",
-        "RockAllNite"
-      ],
-      "augments_ko": [
-        "돈독",
-        "대출 선지급+",
-        "밤새도록 락"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 75 · 주력 캐리: Locke, Vayne, Pyke · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "fe93f034c6162d43ac5753bb254edfcf9c561be0"
-    },
-    {
       "id": "lc_748914af14",
       "name_ko": "아무무 바드 리롤",
       "name_en": "Bard / Mel / Amumu",
@@ -3439,6 +3438,92 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Bard, Mel, Amumu · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "748914af14e886521a5808126b64d742bb6cd975"
+    },
+    {
+      "id": "lc_6fb00f0924",
+      "name_ko": "K/DA 니코 리롤",
+      "name_en": "Seraphine / Neeko / Gragas",
+      "tier": "C",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Seraphine",
+        "Neeko",
+        "Gragas"
+      ],
+      "all_units": [
+        "Gragas",
+        "Lillia",
+        "Ekko",
+        "AkaliAP",
+        "Leona",
+        "Evelynn",
+        "Seraphine",
+        "Neeko"
+      ],
+      "core_items": [
+        "Morellonomicon",
+        "VoidStaff",
+        "SpearofShojin"
+      ],
+      "components_hint": {
+        "Morellonomicon": [
+          "Giant's Belt",
+          "Needlessly Large Rod"
+        ],
+        "VoidStaff": [
+          "Recurve Bow",
+          "Tear of the Goddess"
+        ],
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ]
+      },
+      "unit_items": {
+        "Gragas": [
+          "IronWill",
+          "WarmogsArmor",
+          "Crownguard"
+        ],
+        "AkaliAP": [
+          "ThiefsGloves"
+        ],
+        "Seraphine": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ],
+        "Neeko": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "Guardbreaker"
+        ]
+      },
+      "unit_stars": {
+        "Gragas": 3,
+        "Lillia": 3,
+        "Ekko": 2,
+        "AkaliAP": 2,
+        "Leona": 2,
+        "Evelynn": 2,
+        "Seraphine": 3,
+        "Neeko": 3
+      },
+      "augments": [
+        "GachaAddict",
+        "CyberneticUplink2",
+        "StaffsmithII"
+      ],
+      "augments_ko": [
+        "프리즘 티켓",
+        "사이버네틱 통신",
+        "지팡이 제작자 II"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 63 · 주력 캐리: Seraphine, Neeko, Gragas · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "6fb00f0924d25e33ebb14701fc63daa387acaf2d"
     },
     {
       "id": "lc_16291c63c9",
