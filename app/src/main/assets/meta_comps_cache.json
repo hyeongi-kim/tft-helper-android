@@ -5,17 +5,17 @@
   "set": 19,
   "set_name_ko": "세트 19",
   "region": "KR",
-  "fetched_at": "2026-12-27T23:30:08Z",
+  "fetched_at": "2026-12-29T02:45:55Z",
   "source_url": "https://lolchess.gg/meta",
   "source": "lolchess.gg /meta (__NEXT_DATA__ · dehydratedState.queries · getGuideDecks)",
   "source_meta": {
-    "patch_number": 1902,
-    "revision": 1,
+    "patch_number": null,
+    "revision": null,
     "season_raw": "set19",
-    "stats_updated_at": "2026-12-27T22:57:58Z",
-    "stats_matches": 714708,
-    "stats_source_days": 2,
-    "stats_shard": "global",
+    "stats_updated_at": null,
+    "stats_matches": null,
+    "stats_source_days": null,
+    "stats_shard": null,
     "guide_decks_in_source": 41
   },
   "data_note_ko": "롤체지지 /meta 페이지의 서버사이드 JSON 에서 자동 생성한 캐시입니다. 가이드 덱(getGuideDecks)을 매처 스키마로 변환했고, 통계 기반 덱(getMetaDeckExalted)은 코어 기물 구성이 달라 직접 연결하지 않아 avg_place/top4_rate 는 null 입니다(null 이면 매처가 티어 중심으로 채점).",
@@ -673,6 +673,92 @@
       "source_id": "f989a09ce99cb24e364e59985261664f0f4e3df2"
     },
     {
+      "id": "lc_a2aa4a8111",
+      "name_ko": "잭스 세라핀 리롤",
+      "name_en": "Seraphine / Jax / Nasus",
+      "tier": "A",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Seraphine",
+        "Jax",
+        "Nasus"
+      ],
+      "all_units": [
+        "Nasus",
+        "Leona",
+        "KSante",
+        "Vi",
+        "Lillia",
+        "Kennen",
+        "Jax",
+        "Seraphine"
+      ],
+      "core_items": [
+        "Morellonomicon",
+        "VoidStaff",
+        "SpearofShojin"
+      ],
+      "components_hint": {
+        "Morellonomicon": [
+          "Giant's Belt",
+          "Needlessly Large Rod"
+        ],
+        "VoidStaff": [
+          "Recurve Bow",
+          "Tear of the Goddess"
+        ],
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ]
+      },
+      "unit_items": {
+        "Nasus": [
+          "WarmogsArmor",
+          "Redemption",
+          "Crownguard"
+        ],
+        "Vi": [
+          "ThiefsGloves"
+        ],
+        "Jax": [
+          "Bloodthirster",
+          "TitansResolve",
+          "SpearofShojin"
+        ],
+        "Seraphine": [
+          "Morellonomicon",
+          "VoidStaff",
+          "SpearofShojin"
+        ]
+      },
+      "unit_stars": {
+        "Nasus": 3,
+        "Leona": 2,
+        "KSante": 2,
+        "Vi": 2,
+        "Lillia": 2,
+        "Kennen": 3,
+        "Jax": 3,
+        "Seraphine": 3
+      },
+      "augments": [
+        "TradeSector",
+        "PortableForge",
+        "JeweledLotus"
+      ],
+      "augments_ko": [
+        "교환의 장",
+        "휴대용 대장간",
+        "보석 연꽃"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d"
+    },
+    {
       "id": "lc_9ad9e2d801",
       "name_ko": "재즈 케일 스미치",
       "name_en": "Kayle / Mel / Smeech",
@@ -764,92 +850,6 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 99 · 주력 캐리: Kayle, Mel, Smeech · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "9ad9e2d8012723a57861af212e2a60c4c2cc03e9"
-    },
-    {
-      "id": "lc_a2aa4a8111",
-      "name_ko": "잭스 세라핀 리롤",
-      "name_en": "Seraphine / Jax / Nasus",
-      "tier": "A",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Seraphine",
-        "Jax",
-        "Nasus"
-      ],
-      "all_units": [
-        "Nasus",
-        "Leona",
-        "KSante",
-        "Vi",
-        "Lillia",
-        "Kennen",
-        "Jax",
-        "Seraphine"
-      ],
-      "core_items": [
-        "Morellonomicon",
-        "VoidStaff",
-        "SpearofShojin"
-      ],
-      "components_hint": {
-        "Morellonomicon": [
-          "Giant's Belt",
-          "Needlessly Large Rod"
-        ],
-        "VoidStaff": [
-          "Recurve Bow",
-          "Tear of the Goddess"
-        ],
-        "SpearofShojin": [
-          "B.F. Sword",
-          "Tear of the Goddess"
-        ]
-      },
-      "unit_items": {
-        "Nasus": [
-          "WarmogsArmor",
-          "Redemption",
-          "Crownguard"
-        ],
-        "Vi": [
-          "ThiefsGloves"
-        ],
-        "Jax": [
-          "Bloodthirster",
-          "TitansResolve",
-          "SpearofShojin"
-        ],
-        "Seraphine": [
-          "Morellonomicon",
-          "VoidStaff",
-          "SpearofShojin"
-        ]
-      },
-      "unit_stars": {
-        "Nasus": 3,
-        "Leona": 2,
-        "KSante": 2,
-        "Vi": 2,
-        "Lillia": 2,
-        "Kennen": 3,
-        "Jax": 3,
-        "Seraphine": 3
-      },
-      "augments": [
-        "TradeSector",
-        "PortableForge",
-        "JeweledLotus"
-      ],
-      "augments_ko": [
-        "교환의 장",
-        "휴대용 대장간",
-        "보석 연꽃"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · HOT 덱 · 보드 총 코스트 60 · 주력 캐리: Seraphine, Jax, Nasus · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "a2aa4a81114c3acf588b6e84dcde154b39f2085d"
     },
     {
       "id": "lc_8c5d66f780",
@@ -1031,89 +1031,6 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 117 · 주력 캐리: Janna, Xayah, LeeSin · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "760131acc99623db568020b660ea72ab513f0cd6"
-    },
-    {
-      "id": "lc_2de13f9d96",
-      "name_ko": "룰루 애쉬 리롤",
-      "name_en": "Ashe / Lulu / Annie",
-      "tier": "A",
-      "playstyle": "Slow Roll",
-      "archetype": "slowroll",
-      "avg_place": null,
-      "top4_rate": null,
-      "core_units": [
-        "Ashe",
-        "Lulu",
-        "Annie"
-      ],
-      "all_units": [
-        "Annie",
-        "Yorick",
-        "Taric",
-        "Syndra",
-        "Zac",
-        "Ashe",
-        "Lulu",
-        "Ziggs"
-      ],
-      "core_items": [
-        "LordsEdge",
-        "LastWhisper",
-        "InfinityEdge"
-      ],
-      "components_hint": {
-        "LordsEdge": [
-          "B.F. Sword",
-          "B.F. Sword"
-        ],
-        "LastWhisper": [
-          "Recurve Bow",
-          "Sparring Gloves"
-        ],
-        "InfinityEdge": [
-          "B.F. Sword",
-          "Sparring Gloves"
-        ]
-      },
-      "unit_items": {
-        "Annie": [
-          "IronWill",
-          "IronWill",
-          "Crownguard"
-        ],
-        "Ashe": [
-          "LordsEdge",
-          "LastWhisper",
-          "InfinityEdge"
-        ],
-        "Lulu": [
-          "SpearofShojin",
-          "LudensEcho",
-          "AdaptiveHelm"
-        ]
-      },
-      "unit_stars": {
-        "Annie": 3,
-        "Yorick": 2,
-        "Taric": 2,
-        "Syndra": 2,
-        "Zac": 2,
-        "Ashe": 3,
-        "Lulu": 3,
-        "Ziggs": 2
-      },
-      "augments": [
-        "DeathbyaThousandCuts",
-        "TradeSectorPlus",
-        "CyberneticUplink2"
-      ],
-      "augments_ko": [
-        "난도질",
-        "교환의 장+",
-        "사이버네틱 통신"
-      ],
-      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
-      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f"
     },
     {
       "id": "lc_98271c2420",
@@ -1383,6 +1300,89 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 90 · 주력 캐리: Mel, Aurora, Alistar · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "1b68cebd10a7cfffa16ba6a5bd35dd96bc1e80d3"
+    },
+    {
+      "id": "lc_2de13f9d96",
+      "name_ko": "룰루 애쉬 리롤",
+      "name_en": "Ashe / Lulu / Annie",
+      "tier": "A",
+      "playstyle": "Slow Roll",
+      "archetype": "slowroll",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Ashe",
+        "Lulu",
+        "Annie"
+      ],
+      "all_units": [
+        "Annie",
+        "Yorick",
+        "Taric",
+        "Syndra",
+        "Zac",
+        "Ashe",
+        "Lulu",
+        "Ziggs"
+      ],
+      "core_items": [
+        "LordsEdge",
+        "LastWhisper",
+        "InfinityEdge"
+      ],
+      "components_hint": {
+        "LordsEdge": [
+          "B.F. Sword",
+          "B.F. Sword"
+        ],
+        "LastWhisper": [
+          "Recurve Bow",
+          "Sparring Gloves"
+        ],
+        "InfinityEdge": [
+          "B.F. Sword",
+          "Sparring Gloves"
+        ]
+      },
+      "unit_items": {
+        "Annie": [
+          "IronWill",
+          "IronWill",
+          "Crownguard"
+        ],
+        "Ashe": [
+          "LordsEdge",
+          "LastWhisper",
+          "InfinityEdge"
+        ],
+        "Lulu": [
+          "SpearofShojin",
+          "LudensEcho",
+          "AdaptiveHelm"
+        ]
+      },
+      "unit_stars": {
+        "Annie": 3,
+        "Yorick": 2,
+        "Taric": 2,
+        "Syndra": 2,
+        "Zac": 2,
+        "Ashe": 3,
+        "Lulu": 3,
+        "Ziggs": 2
+      },
+      "augments": [
+        "DeathbyaThousandCuts",
+        "TradeSectorPlus",
+        "CyberneticUplink2"
+      ],
+      "augments_ko": [
+        "난도질",
+        "교환의 장+",
+        "사이버네틱 통신"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 57 · 주력 캐리: Ashe, Lulu, Annie · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "2de13f9d962b7e72eff3ec4b4eeb376eaccc115f"
     },
     {
       "id": "lc_80cc4da8e3",
