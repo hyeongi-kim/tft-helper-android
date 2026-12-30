@@ -5,18 +5,18 @@
   "set": 19,
   "set_name_ko": "세트 19",
   "region": "KR",
-  "fetched_at": "2026-12-29T02:45:55Z",
+  "fetched_at": "2026-12-30T01:12:53Z",
   "source_url": "https://lolchess.gg/meta",
   "source": "lolchess.gg /meta (__NEXT_DATA__ · dehydratedState.queries · getGuideDecks)",
   "source_meta": {
-    "patch_number": null,
-    "revision": null,
+    "patch_number": 1902,
+    "revision": 1,
     "season_raw": "set19",
-    "stats_updated_at": null,
-    "stats_matches": null,
-    "stats_source_days": null,
-    "stats_shard": null,
-    "guide_decks_in_source": 41
+    "stats_updated_at": "2026-12-30T00:20:21Z",
+    "stats_matches": 673981,
+    "stats_source_days": 2,
+    "stats_shard": "global",
+    "guide_decks_in_source": 42
   },
   "data_note_ko": "롤체지지 /meta 페이지의 서버사이드 JSON 에서 자동 생성한 캐시입니다. 가이드 덱(getGuideDecks)을 매처 스키마로 변환했고, 통계 기반 덱(getMetaDeckExalted)은 코어 기물 구성이 달라 직접 연결하지 않아 avg_place/top4_rate 는 null 입니다(null 이면 매처가 티어 중심으로 채점).",
   "aliases": {
@@ -1214,6 +1214,94 @@
       ],
       "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 102 · 주력 캐리: Jhin, Vladimir, Smeech · 운영 성향은 3성 기물 여부로 추정",
       "source_id": "7f017db2aa0dd88beeff0a431af730e368e82f9d"
+    },
+    {
+      "id": "lc_6123ff6ed5",
+      "name_ko": "95 블라디미르 밸류",
+      "name_en": "Vladimir / NunuWillump / Thresh",
+      "tier": "A",
+      "playstyle": "Fast 8",
+      "archetype": "fast8",
+      "avg_place": null,
+      "top4_rate": null,
+      "core_units": [
+        "Vladimir",
+        "NunuWillump",
+        "Thresh"
+      ],
+      "all_units": [
+        "Thresh",
+        "KSante",
+        "Vi",
+        "Jax",
+        "NunuWillump",
+        "Vladimir",
+        "Bard",
+        "Smeech",
+        "Mel"
+      ],
+      "core_items": [
+        "SpearofShojin",
+        "ArcaneGauntlet",
+        "Morellonomicon"
+      ],
+      "components_hint": {
+        "SpearofShojin": [
+          "B.F. Sword",
+          "Tear of the Goddess"
+        ],
+        "ArcaneGauntlet": [
+          "Needlessly Large Rod",
+          "Sparring Gloves"
+        ],
+        "Morellonomicon": [
+          "Giant's Belt",
+          "Needlessly Large Rod"
+        ]
+      },
+      "unit_items": {
+        "Thresh": [
+          "IronWill",
+          "Crownguard",
+          "Redemption"
+        ],
+        "NunuWillump": [
+          "Morellonomicon",
+          "IonicSpark",
+          "AdaptiveHelm"
+        ],
+        "Vladimir": [
+          "SpearofShojin",
+          "ArcaneGauntlet",
+          "SpearofShojin"
+        ],
+        "Smeech": [
+          "ThiefsGloves"
+        ]
+      },
+      "unit_stars": {
+        "Thresh": 2,
+        "KSante": 2,
+        "Vi": 2,
+        "Jax": 2,
+        "NunuWillump": 2,
+        "Vladimir": 2,
+        "Bard": 2,
+        "Smeech": 2,
+        "Mel": 2
+      },
+      "augments": [
+        "LearningFromExperience2",
+        "BigGrabBag",
+        "BoosterPackPlusPlus"
+      ],
+      "augments_ko": [
+        "끈질긴 연구",
+        "큰 꾸러미",
+        "부스터 팩++"
+      ],
+      "notes_ko": "롤체지지(lolchess.gg) 가이드 덱 자동 수집 · 보드 총 코스트 114 · 주력 캐리: Vladimir, NunuWillump, Thresh · 운영 성향은 3성 기물 여부로 추정",
+      "source_id": "6123ff6ed59a9f85e0bd0d4c5ecc3dd755ed3de3"
     },
     {
       "id": "lc_1b68cebd10",
